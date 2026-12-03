@@ -11,5 +11,6 @@ Site público dos apps da Sprachwerk Apps, publicado pelo GitHub Pages.
 - [Início](https://joaoassuncao19869.github.io/sprachwerk-apps/ingles-offline/)
 - [Política de privacidade](https://joaoassuncao19869.github.io/sprachwerk-apps/ingles-offline/privacidade.html)
 - [Suporte](https://joaoassuncao19869.github.io/sprachwerk-apps/ingles-offline/suporte.html)
+- [Termos de uso](https://joaoassuncao19869.github.io/sprachwerk-apps/ingles-offline/termos.html)
 
 Os arquivos de origem ficam na pasta `site/` do repositório de cada app.
