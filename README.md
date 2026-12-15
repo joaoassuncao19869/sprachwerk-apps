@@ -6,6 +6,7 @@ Site público dos apps da Sprachwerk Apps, publicado pelo GitHub Pages.
 - [Início](https://joaoassuncao19869.github.io/sprachwerk-apps/)
 - [Política de privacidade](https://joaoassuncao19869.github.io/sprachwerk-apps/privacidade.html)
 - [Suporte](https://joaoassuncao19869.github.io/sprachwerk-apps/suporte.html)
+- Em inglês: [Privacy](https://joaoassuncao19869.github.io/sprachwerk-apps/en/privacy.html) · [Terms](https://joaoassuncao19869.github.io/sprachwerk-apps/en/terms.html) · [Support](https://joaoassuncao19869.github.io/sprachwerk-apps/en/support.html)
 
 **Inglês Offline** (pasta `ingles-offline/`)
 - [Início](https://joaoassuncao19869.github.io/sprachwerk-apps/ingles-offline/)
