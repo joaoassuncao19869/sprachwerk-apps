@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script>
+/* =========================================================
+   LINK DO APP (único lugar). ID da Apple do Inglês Offline: 6842266007.
+   O link fica SEM o "/br/": assim a Apple abre a loja do país da pessoa.
+   ========================================================= */
+const LINK_APP_STORE = "https://apps.apple.com/app/id6842266007";
+/* Opcional: o número pt= do link de campanha (App Store Connect > Analytics >
+   Gerar link de campanha). Sem ele, a Apple não separa os downloads por campanha. */
+const PROVIDER_TOKEN = "";
+/* Opcional: Páginas de produto personalizadas (código depois de "ppid=").
+   Usadas quando o endereço tem ?p= com o mesmo nome. "" = página normal do app. */
+const PPID = { prova:"", trabalho:"", estudo:"" };
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inglês Offline: simulados da prova de inglês, explicados em português</title>
+<meta name="description" content="Prepare-se para a prova de proficiência em inglês pedida em vagas no exterior, mestrados e vistos: 8 simulados completos com nota de 0 a 9, curso Rumo ao 6.5 e explicações em português. Funciona sem internet. App para iPhone e iPad.">
+<meta name="theme-color" content="#1F4E79">
+<meta name="apple-itunes-app" content="app-id=6842266007">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Treine para a prova de inglês, sem internet">
+<meta property="og:description" content="8 simulados completos com nota de 0 a 9 e explicações em português. Simulado 1 grátis no iPhone e iPad.">
+<meta property="og:image" content="https://joaoassuncao19869.github.io/sprachwerk-apps/img-ingles/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://joaoassuncao19869.github.io/sprachwerk-apps/ingles.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img-ingles/icone.png">
+<link rel="apple-touch-icon" href="img-ingles/icone.png">
+<style>
+:root{
+  --azul:#1F4E79;--azul-esc:#163a5b;--ouro:#F2B705;--ouro-suave:#FFF4CC;--verm:#C8102E;
+  --texto:#1b1f24;--suave:#5a6470;--fundo:#ffffff;--fundo2:#f3f6fa;--borda:#dfe5ec;--card:#ffffff;
+  --link:#1F4E79;--raio:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{--texto:#e9edf2;--suave:#a7b1bd;--fundo:#0f1318;--fundo2:#161c23;--borda:#2a333d;--card:#1a2129;--link:#9cc3ec;--ouro-suave:#3a3112}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.55;font-size:17px}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;scroll-margin-top:12px}
+section.alt{background:var(--fundo2)}
+h1,h2,h3{line-height:1.2;margin:0 0 12px}
+h1{font-size:clamp(30px,7.6vw,52px);letter-spacing:-.02em}
+h2{font-size:clamp(25px,5.6vw,36px);letter-spacing:-.01em}
+h3{font-size:19px}
+p{margin:0 0 14px}
+.lead{font-size:clamp(17px,4.4vw,20px);color:var(--suave)}
+.kicker{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--azul);margin-bottom:8px}
+@media (prefers-color-scheme: dark){.kicker{color:var(--ouro)}}
+.bandeira{display:flex;width:64px;height:5px;border-radius:3px;overflow:hidden;margin:0 0 18px}
+.bandeira i{flex:1}.bandeira i:nth-child(1){background:#111}.bandeira i:nth-child(2){background:var(--verm)}.bandeira i:nth-child(3){background:var(--ouro)}
+
+/* Topo */
+.topo{display:flex;align-items:center;gap:10px;padding:14px 0}
+.topo img{width:40px;height:40px;border-radius:10px}
+.topo strong{font-size:17px}
+.topo .mini{margin-left:auto;font-size:15px;font-weight:700;text-decoration:none;padding:9px 14px;border-radius:999px;background:var(--azul);color:#fff}
+
+/* Herói */
+.heroi{background:linear-gradient(180deg,var(--azul) 0%,var(--azul-esc) 100%);color:#fff;padding:28px 0 0;overflow:hidden}
+.heroi .topo strong{color:#fff}
+.heroi .topo .mini{background:#fff;color:var(--azul)}
+.heroi-grid{display:grid;gap:28px;align-items:end}
+.heroi h1{color:#fff}
+.heroi .lead{color:#d8e4f0}
+.selo{display:inline-flex;align-items:center;gap:8px;background:var(--ouro);color:#2a2100;font-weight:800;font-size:15px;padding:7px 14px;border-radius:999px;margin-bottom:16px}
+.checks{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:8px}
+.checks li{padding-left:30px;position:relative}
+.checks li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--ouro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%232a2100' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.heroi-fone{justify-self:center;width:min(78vw,320px);margin-bottom:-60px}
+.fone{border-radius:28px;border:8px solid #0d1117;background:#0d1117;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden}
+.fone img{border-radius:20px}
+
+/* Botões */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:14px 22px;border-radius:14px;font-size:19px;font-weight:800;text-decoration:none;background:var(--ouro);color:#231b00;box-shadow:0 6px 18px rgba(242,183,5,.35);transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.azul{background:var(--azul);color:#fff;box-shadow:0 6px 18px rgba(31,78,121,.3)}
+@media (prefers-color-scheme: dark){.btn.azul{background:var(--ouro);color:#231b00}}
+.sob-btn{font-size:14px;color:#cfdceb;margin:10px 0 0;text-align:center}
+.sob-btn.esc{color:var(--suave)}
+.cta-box{max-width:440px}
+
+/* Barra de fatos */
+.fatos{padding:84px 0 34px}
+.fatos-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fato{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:16px}
+.fato b{display:block;font-size:22px;color:var(--azul)}
+@media (prefers-color-scheme: dark){.fato b{color:var(--ouro)}}
+.fato span{font-size:15px;color:var(--suave)}
+
+/* Públicos */
+.publicos{display:grid;gap:16px;margin-top:24px}
+.pub{background:var(--card);border:1px solid var(--borda);border-left:6px solid var(--azul);border-radius:var(--raio);padding:20px;scroll-margin-top:16px}
+.pub:target{border-left-color:var(--ouro);box-shadow:0 0 0 3px var(--ouro)}
+.pub h3{display:flex;gap:10px;align-items:center}
+.pub .emo{font-size:24px}
+.pub .nivel{display:inline-block;background:var(--ouro-suave);border-radius:8px;padding:3px 10px;font-weight:700;font-size:15px;margin-bottom:10px}
+.pub p{margin-bottom:8px}
+.pub a.ir{font-weight:700}
+.nota{font-size:13.5px;color:var(--suave)}
+
+/* Passos */
+.passos{display:grid;gap:16px;counter-reset:p;margin-top:24px}
+.passo{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:20px 20px 18px 74px;position:relative}
+.passo::before{counter-increment:p;content:counter(p);position:absolute;left:20px;top:20px;width:40px;height:40px;border-radius:50%;background:var(--azul);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+
+/* Galeria */
+.galeria{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 18px;margin:24px -20px 0;padding-left:20px;padding-right:20px;-webkit-overflow-scrolling:touch}
+.galeria figure{flex:0 0 72%;max-width:280px;margin:0;scroll-snap-align:center}
+.galeria figcaption{margin-top:12px}
+.galeria figcaption b{display:block}
+.galeria figcaption span{font-size:15px;color:var(--suave)}
+.dica-arrastar{font-size:14px;color:var(--suave)}
+
+/* Simulados */
+.sim-grid{display:grid;gap:28px;align-items:center}
+.sim-fone{width:min(72vw,300px);justify-self:center}
+.modos{display:grid;gap:12px;margin:18px 0}
+.modo{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:16px}
+.modo h3{margin-bottom:6px}
+
+/* Grátis x Premium */
+.tabela{width:100%;border-collapse:separate;border-spacing:0;margin-top:20px;background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);overflow:hidden;font-size:15.5px}
+.tabela th,.tabela td{padding:12px 10px;border-bottom:1px solid var(--borda);text-align:left;vertical-align:top}
+.tabela tr:last-child td{border-bottom:0}
+.tabela th{background:var(--azul);color:#fff;font-size:15px}
+.tabela td:nth-child(2),.tabela td:nth-child(3),.tabela th:nth-child(2),.tabela th:nth-child(3){text-align:center;width:24%}
+.sim{color:#1d7a3a;font-weight:800}
+@media (prefers-color-scheme: dark){.sim{color:#6fd391}}
+.nao{color:var(--suave)}
+
+/* Preços */
+.planos{display:grid;gap:16px;margin-top:24px}
+.plano{background:var(--card);border:2px solid var(--borda);border-radius:var(--raio);padding:22px;position:relative}
+.plano.destaque{border-color:var(--ouro);box-shadow:0 10px 30px rgba(242,183,5,.18)}
+.plano .tag{position:absolute;top:-13px;left:20px;background:var(--ouro);color:#231b00;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
+.preco{font-size:34px;font-weight:800;color:var(--azul);margin:4px 0}
+@media (prefers-color-scheme: dark){.preco{color:#fff}}
+.preco small{font-size:16px;font-weight:600;color:var(--suave)}
+.plano ul{padding-left:20px;margin:10px 0 0}
+
+/* FAQ */
+.faq{margin-top:20px;display:grid;gap:10px}
+.faq details{background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:0 18px}
+.faq summary{cursor:pointer;font-weight:700;padding:16px 28px 16px 0;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:12px;font-size:24px;color:var(--azul)}
+@media (prefers-color-scheme: dark){.faq summary::after{color:var(--ouro)}}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding-bottom:6px}
+
+/* CTA final */
+.final{background:linear-gradient(180deg,var(--azul),var(--azul-esc));color:#fff;text-align:center}
+.final h2{color:#fff}
+.final .lead{color:#d8e4f0}
+.final .cta-box{margin:24px auto 0}
+.final img.ic{width:84px;height:84px;border-radius:20px;margin:0 auto 18px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+
+footer{padding:36px 0 110px;font-size:14px;color:var(--suave)}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:14px}
+footer nav a{font-weight:600}
+
+/* Barra fixa no celular */
+.fixa{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--borda);transform:translateY(110%);transition:transform .25s;z-index:20;display:flex;gap:12px;align-items:center}
+@media (prefers-color-scheme: dark){.fixa{background:rgba(15,19,24,.96)}}
+.fixa.on{transform:none}
+.fixa .txt{font-size:13px;line-height:1.3;color:var(--suave);flex:0 0 auto}
+.fixa .txt b{display:block;color:var(--texto);font-size:15px}
+.fixa .btn{min-height:50px;font-size:17px;padding:10px 14px}
+
+/* Demo animado (carrossel em CSS, 3 telas reais) */
+.demo{position:relative}
+.demo-tag{display:block;text-align:center;font-size:13px;font-weight:700;letter-spacing:.04em;color:#cfdceb;margin:0 0 10px}
+.demo .fone{position:relative;display:grid}
+.demo-slide{grid-area:1/1;margin:0;position:relative;opacity:0;animation:demo 12s infinite}
+.demo-slide:nth-child(1){opacity:1;animation-delay:0s}
+.demo-slide:nth-child(2){animation-delay:-8s}
+.demo-slide:nth-child(3){animation-delay:-4s}
+.demo-slide img{border-radius:20px}
+.demo-slide figcaption{position:absolute;left:10px;right:10px;bottom:72px;background:rgba(13,17,23,.88);color:#fff;border-radius:14px;padding:10px 12px;font-size:14.5px;line-height:1.35}
+.demo-slide figcaption b{display:block;color:var(--ouro);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.demo:hover .demo-slide,.demo:focus-within .demo-slide{animation-play-state:paused}
+.demo-pontos{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.demo-pontos i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);animation:ponto 12s infinite}
+.demo-pontos i:nth-child(1){background:#fff;animation-delay:0s}
+.demo-pontos i:nth-child(2){animation-delay:-8s}
+.demo-pontos i:nth-child(3){animation-delay:-4s}
+@keyframes demo{0%,30%{opacity:1;visibility:visible}33.33%,97%{opacity:0;visibility:hidden}100%{opacity:1;visibility:visible}}
+@keyframes ponto{0%,30%{background:#fff}33.33%,97%{background:rgba(255,255,255,.35)}100%{background:#fff}}
+.demo-fixo{display:none}
+@media (prefers-reduced-motion:reduce){
+  .demo-slide,.demo-pontos i{animation:none}
+  .demo-slide:nth-child(n+2){display:none}
+  .demo-pontos{display:none}
+  .demo-fixo{display:block}
+}
+
+/* Quiz de 1 pergunta */
+.quiz{margin:22px 0 0;max-width:520px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:var(--raio);padding:16px}
+.quiz[hidden]{display:none}
+.quiz h2{font-size:18px;color:#fff;margin:0 0 10px}
+.quiz-ops{display:flex;flex-wrap:wrap;gap:8px}
+.quiz-ops button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
+.quiz-ops button:hover{background:rgba(255,255,255,.12)}
+.quiz-ops button:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.quiz-ops button[aria-pressed="true"]{background:var(--ouro);border-color:var(--ouro);color:#231b00}
+.quiz-status{font-size:14px;color:#cfdceb;margin:10px 0 0;min-height:1em}
+.quiz-passo{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ouro);margin:0 0 4px}
+.quiz-voltar{font:inherit;font-size:14px;background:none;border:0;color:#cfdceb;text-decoration:underline;cursor:pointer;padding:8px 0;margin-top:6px;min-height:36px}
+.quiz-res[hidden],.quiz-q[hidden]{display:none}
+.quiz-res .caminho{font-size:22px;font-weight:800;color:#fff;margin:2px 0 8px;line-height:1.3}
+.quiz-res p{font-size:15px;color:#d8e4f0;margin:0 0 10px}
+.quiz-res .btn{min-height:52px;font-size:17px;margin-top:6px}
+.quiz-res a.ir2{display:inline-block;color:#fff;font-weight:700;margin-top:12px;font-size:15px}
+.quiz-res .nota-q{font-size:13px;color:#b9cadb}
+.pub.escolhido{border-left-color:var(--ouro);box-shadow:0 0 0 3px var(--ouro)}
+
+/* Comparação por categoria */
+.comp-wrap{margin-top:22px;background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);overflow:hidden}
+.comp{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.comp th,.comp td{padding:10px 6px;border-bottom:1px solid var(--borda);text-align:center;vertical-align:middle;overflow-wrap:break-word;hyphens:auto}
+.comp thead th{font-size:12.5px;line-height:1.25;background:var(--fundo2);font-weight:800}
+.comp th[scope=row]{text-align:left;font-weight:600;width:31%;font-size:13.5px;line-height:1.3}
+.comp td.nosso{background:var(--ouro-suave);font-weight:800}
+.comp thead th.nosso{background:var(--ouro);color:#231b00}
+.comp tr:last-child th,.comp tr:last-child td{border-bottom:0}
+.comp .s{color:#1d7a3a;font-weight:800}
+@media (prefers-color-scheme: dark){.comp .s{color:#6fd391}}
+.comp .n{color:var(--suave)}
+.comp small{display:block;font-size:11.5px;color:var(--suave);font-weight:500;line-height:1.25}
+html.ext .comp tr.so-br{display:none}
+@media (max-width:619px){
+  .comp,.comp tbody,.comp tr,.comp th,.comp td{display:block;width:auto}
+  .comp thead{display:none}
+  .comp tr{border-bottom:1px solid var(--borda);padding:10px 0 8px}
+  .comp tr:last-child{border-bottom:0}
+  .comp th[scope=row]{width:auto;font-size:16px;font-weight:800;padding:2px 14px 6px;border:0}
+  .comp td{display:flex;justify-content:space-between;gap:12px;text-align:right;border:0;padding:5px 14px;font-size:14.5px}
+  .comp td::before{content:attr(data-l);text-align:left;font-weight:600;color:var(--texto);flex:0 0 46%}
+  .comp td small{display:inline;font-size:12.5px}
+  .comp th,.comp td{hyphens:manual}
+  .comp td>span{text-align:right}
+  .comp td small::before{content:" ("}.comp td small::after{content:")"}
+  .comp td.nosso{border-radius:8px;margin:2px 8px 0;padding:6px 6px}
+  .comp td.nosso::before{font-weight:800}
+  html.ext .comp tr.so-br{display:none}
+}
+
+/* Âncora de preço e dicas */
+.ancora{background:var(--card);border:1px solid var(--borda);border-left:6px solid var(--ouro);border-radius:var(--raio);padding:16px 18px;margin-top:18px;max-width:820px}
+.ancora p{margin:0 0 8px}.ancora p:last-child{margin:0}
+.dica{background:var(--ouro-suave);border-radius:14px;padding:14px 16px;margin-top:16px;max-width:820px;font-size:16px}
+
+/* Desafio de Ano Novo */
+.desafio{background:linear-gradient(160deg,#163a5b,#1F4E79);color:#fff}
+.desafio h2{color:#fff}.desafio .lead{color:#d8e4f0}
+.desafio .kicker{color:var(--ouro)}
+.desafio-datas{display:inline-block;background:var(--ouro);color:#231b00;font-weight:800;border-radius:999px;padding:6px 14px;margin-bottom:14px;font-size:15px}
+.desafio ul{padding-left:20px;margin:0 0 18px}
+.desafio .nota{color:#b9cadb}
+.desafio[hidden]{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pub h3:focus{outline:none}
+
+/* Objeções e teste */
+.objecoes{display:grid;gap:14px;margin-top:24px}
+.obj{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:18px 20px}
+.obj h3{margin-bottom:8px}
+.obj h3 q{quotes:"\201C" "\201D"}
+.obj p{margin:0}
+.teste{display:grid;gap:12px;margin:22px 0 24px;padding:0;list-style:none;counter-reset:t}
+.teste li{background:var(--card);border:2px solid var(--ouro);border-radius:var(--raio);padding:16px 18px 16px 62px;position:relative}
+.teste li::before{counter-increment:t;content:counter(t);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--ouro);color:#231b00;font-weight:800;display:grid;place-items:center}
+.teste li b{display:block}
+
+/* Internacional e Android */
+.so-ext{display:none}
+html.ext .so-br{display:none}
+html.ext .so-ext{display:block}
+.nota-preco{font-size:14px;color:var(--suave);margin:14px 0 0}
+.preco-ext{background:var(--card);border:2px solid var(--ouro);border-radius:var(--raio);padding:22px;margin-top:24px;max-width:820px;font-size:19px;font-weight:700}
+.faixa-android{display:none;background:var(--ouro);color:#231b00;padding:12px 20px;font-weight:700;text-align:center;font-size:16px}
+.faixa-android button{font:inherit;font-size:14px;margin-left:8px;padding:6px 12px;border-radius:999px;border:2px solid #231b00;background:transparent;color:#231b00;cursor:pointer;min-height:36px}
+.so-android{display:none}
+html.android .faixa-android{display:block}
+html.android .so-android{display:block}
+html.android [data-cta],html.android .fixa{display:none!important}
+.aviso-android{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:14px 16px;color:#fff;font-weight:700}
+.aviso-android.esc{background:var(--card);border-color:var(--borda);color:var(--texto)}
+
+@media (min-width:820px){
+  body{font-size:18px}
+  .objecoes{grid-template-columns:1fr 1fr}
+  .demo-slide figcaption{bottom:102px}
+  .heroi-grid{align-items:center}
+  .heroi-fone{align-self:end}
+  .teste{grid-template-columns:repeat(3,1fr)}
+  section{padding:80px 0}
+  .heroi{padding-top:20px}
+  .heroi-grid{grid-template-columns:1.15fr .85fr;gap:48px;padding-top:30px}
+  .heroi-fone{margin-bottom:-90px;width:330px}
+  .heroi-grid>div:first-child{padding-bottom:48px}
+  .fatos{padding:120px 0 40px}
+  .fatos-grid{grid-template-columns:repeat(4,1fr)}
+  .publicos{grid-template-columns:repeat(2,1fr)}
+  .passos{grid-template-columns:repeat(3,1fr)}
+  .galeria{flex-wrap:nowrap;margin:24px 0 0;padding-left:4px;padding-right:4px}
+  .galeria figure{flex:0 0 250px}
+  .sim-grid{grid-template-columns:.8fr 1.2fr;gap:56px}
+  .sim-grid .sim-fone{order:-1}
+  .planos{grid-template-columns:1fr 1fr;max-width:820px}
+  .fixa{display:none}
+  footer{padding-bottom:40px}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fixa,.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="faixa-android" role="status">Por enquanto o app é só para iPhone e iPad. <button type="button" id="copiar-link">Copiar o link para abrir no iPhone</button></div>
+
+<header class="heroi" id="topo">
+  <div class="wrap">
+    <div class="topo">
+      <img src="img-ingles/icone.png" alt="" width="40" height="40">
+      <strong>Inglês Offline</strong>
+      <a class="mini" data-cta href="https://apps.apple.com/app/id6842266007">Baixar grátis</a>
+    </div>
+    <div class="heroi-grid">
+      <div>
+        <span class="selo">Simulado 1 completo grátis</span>
+        <h1 id="titulo-heroi">Treine para a prova de inglês, explicado em português, sem internet</h1>
+        <p class="lead" id="sub-heroi">Vagas no exterior, mestrados, intercâmbios e muitos vistos de trabalho pedem a nota numa prova de proficiência. Treine o formato com 8 simulados completos, nota de 0 a 9 e o curso "Rumo ao 6.5".</p>
+        <ul class="checks">
+          <li>Listening, Reading, Writing e Speaking, com cronômetro</li>
+          <li>Versões Academic e General Training</li>
+          <li>Funciona 100% offline, sem cadastro e sem coleta de dados</li>
+        </ul>
+        <div class="cta-box">
+          <a class="btn" data-cta href="https://apps.apple.com/app/id6842266007">Baixar grátis na App Store</a>
+          <p class="sob-btn">Grátis para baixar. O Simulado 1 completo e os 3 primeiros módulos do curso são liberados. Para iPhone e iPad.</p>
+          <p class="aviso-android so-android">Por enquanto o app é só para iPhone e iPad. Abra esta página num iPhone ou iPad para baixar.</p>
+        </div>
+      </div>
+      <div class="heroi-fone">
+        <div class="demo" aria-label="Demonstração com 3 telas reais do app" role="region">
+          <span class="demo-tag">Telas reais do app</span>
+          <div class="fone">
+            <figure class="demo-slide">
+              <img src="img-ingles/02-prova.jpg" alt="Simulado de Reading no modo prova, com cronômetro" width="600" height="1327" fetchpriority="high">
+              <figcaption><b>1. Simulado</b>Modo prova com cronômetro, como no dia.</figcaption>
+            </figure>
+            <figure class="demo-slide">
+              <img src="img-ingles/03-resultado.jpg" alt="Resultado com nota 7.5 e gabarito comentado" width="600" height="1327">
+              <figcaption><b>2. Nota de 0 a 9</b>Gabarito comentado, em português.</figcaption>
+            </figure>
+            <figure class="demo-slide">
+              <img src="img-ingles/04-curso.jpg" alt="Curso Rumo ao 6.5 com a lista de módulos" width="600" height="1327">
+              <figcaption><b>3. Curso Rumo ao 6.5</b>Uma aula por tipo de questão.</figcaption>
+            </figure>
+          </div>
+          <div class="demo-pontos" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="fatos" aria-label="O app em números">
+  <div class="wrap">
+    <div class="fatos-grid">
+      <div class="fato"><b>8 simulados</b><span>completos, nas 4 habilidades</span></div>
+      <div class="fato"><b>0 a 9</b><span>nota em cada habilidade</span></div>
+      <div class="fato"><b>48 módulos</b><span>no curso "Rumo ao 6.5"</span></div>
+      <div class="fato"><b>Offline</b><span>estude sem internet</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faixa-preta">
+  <div class="wrap">
+    <span class="kicker">Por que a prova importa</span>
+    <h2>Saber inglês sem a nota da prova é lutar bem sem faixa preta</h2>
+    <p class="lead">Ninguém vira professor de luta só porque luta bem: precisa da faixa preta. Com inglês é parecido. Terminar o curso, ter o diploma da escola e até conversar bem não provam o seu nível para quem decide. Vagas no exterior, mestrados, intercâmbios e muitos processos de visto pedem a nota numa prova de proficiência.</p>
+    <p class="nota">O Inglês Offline prepara para o formato da prova. Ele não emite certificado de proficiência e não garante aprovação. As exigências variam por empresa, universidade e tipo de visto.</p>
+  </div>
+</section>
+
+<section class="alt" id="para-quem">
+  <div class="wrap">
+    <span class="kicker">Para quem é</span>
+    <h2>Seja qual for o seu plano, a nota abre a porta</h2>
+    <div class="publicos">
+      <article class="pub" id="trabalho">
+        <h3 tabindex="-1"><span class="emo" aria-hidden="true">💼</span>Trabalhar fora</h3>
+        <span class="nivel">General Training</span>
+        <p>Muitos processos de visto de trabalho e de residência pedem a nota de inglês. Treine a versão General Training, com cartas, textos do dia a dia e do trabalho.</p>
+        <a class="ir" data-cta href="https://apps.apple.com/app/id6842266007">Treinar para trabalhar fora, grátis</a>
+      </article>
+      <article class="pub" id="estudo">
+        <h3 tabindex="-1"><span class="emo" aria-hidden="true">🎓</span>Mestrado e intercâmbio</h3>
+        <span class="nivel">Academic</span>
+        <p>Universidades costumam pedir uma nota mínima, muitas vezes 6.5. Treine a versão Academic, com gráficos, tabelas e processos da Tarefa 1 desenhados no app.</p>
+        <a class="ir" data-cta href="https://apps.apple.com/app/id6842266007">Treinar para estudar fora, grátis</a>
+      </article>
+      <article class="pub" id="prova">
+        <h3 tabindex="-1"><span class="emo" aria-hidden="true">📝</span>Já marcou a prova</h3>
+        <span class="nivel">8 simulados</span>
+        <p>Faça os simulados no modo prova, com cronômetro e áudio tocado uma vez só, e veja a sua nota de 0 a 9 em cada habilidade.</p>
+        <a class="ir" data-cta href="https://apps.apple.com/app/id6842266007">Fazer o Simulado 1 grátis</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="simulados">
+  <div class="wrap sim-grid">
+    <div>
+      <span class="kicker">Simulados</span>
+      <h2>8 simulados completos, no formato da prova</h2>
+      <p class="lead">Listening, Reading, Writing e Speaking, com as mesmas partes, tempos e tipos de questão. Áudios com sotaques britânico, australiano, americano, canadense e neozelandês. Faça o Simulado 1 inteiro de graça.</p>
+      <div class="modos">
+        <div class="modo"><h3>Modo prova</h3><p>Cronômetro, áudio tocado uma vez só e gabarito só no fim. Para sentir a pressão do dia.</p></div>
+        <div class="modo"><h3>Modo treino</h3><p>Correção e explicação em português na hora, questão por questão. Para entender cada erro.</p></div>
+      </div>
+      <div class="cta-box">
+        <a class="btn azul" data-cta href="https://apps.apple.com/app/id6842266007">Fazer o Simulado 1 grátis</a>
+      </div>
+    </div>
+    <div class="sim-fone"><div class="fone"><img src="img-ingles/03-resultado.jpg" alt="Resultado de Reading com nota 7.5" width="600" height="1327" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section class="alt" id="por-dentro">
+  <div class="wrap">
+    <span class="kicker">O que tem dentro</span>
+    <h2>Telas reais do app</h2>
+    <p class="dica-arrastar">Arraste para o lado para ver mais.</p>
+    <div class="galeria">
+      <figure><div class="fone"><img src="img-ingles/04-curso.jpg" alt="Curso Rumo ao 6.5" width="600" height="1327" loading="lazy"></div>
+        <figcaption><b>Curso "Rumo ao 6.5"</b><span>48 módulos, uma aula por tipo de questão e os erros típicos de brasileiros.</span></figcaption></figure>
+      <figure><div class="fone"><img src="img-ingles/06-exercicio.jpg" alt="Exercício com correção" width="600" height="1327" loading="lazy"></div>
+        <figcaption><b>Correção na hora</b><span>Você sabe se acertou e por quê, em português.</span></figcaption></figure>
+      <figure><div class="fone"><img src="img-ingles/08-simulados.jpg" alt="Lista dos 8 simulados" width="600" height="1327" loading="lazy"></div>
+        <figcaption><b>8 simulados</b><span>Academic ou General Training: troque quando quiser.</span></figcaption></figure>
+      <figure><div class="fone"><img src="img-ingles/07-desempenho.jpg" alt="Painel de desempenho" width="600" height="1327" loading="lazy"></div>
+        <figcaption><b>Painel de progresso</b><span>Sua nota-meta, tempo de estudo e dias seguidos.</span></figcaption></figure>
+      <figure><div class="fone"><img src="img-ingles/01-inicio.jpg" alt="Tela inicial com a meta" width="600" height="1327" loading="lazy"></div>
+        <figcaption><b>Sua meta na tela inicial</b><span>O próximo passo sempre à vista.</span></figcaption></figure>
+    </div>
+    <p class="nota">Speaking com cronômetro da Parte 2 (1 minuto para preparar e 2 para falar) e gravação da sua voz, que fica só no seu aparelho.</p>
+  </div>
+</section>
+
+<section id="gratis-premium">
+  <div class="wrap">
+    <span class="kicker">Grátis x Premium</span>
+    <h2>Comece grátis. Assine quando quiser ir até o fim.</h2>
+    <table class="tabela">
+      <thead><tr><th scope="col">O que você recebe</th><th scope="col">Grátis</th><th scope="col">Premium</th></tr></thead>
+      <tbody>
+        <tr><td>Simulado 1 completo (4 habilidades)</td><td class="sim">Sim</td><td class="sim">Sim</td></tr>
+        <tr><td>3 primeiros módulos do curso</td><td class="sim">Sim</td><td class="sim">Sim</td></tr>
+        <tr><td>Todos os 8 simulados, modo prova e treino</td><td class="nao">1 de 8</td><td class="sim">8 de 8</td></tr>
+        <tr><td>Curso completo "Rumo ao 6.5": 48 módulos</td><td class="nao">3 de 48</td><td class="sim">48 de 48</td></tr>
+        <tr><td>Avaliação final e certificado de conclusão do app</td><td class="nao">Não</td><td class="sim">Sim</td></tr>
+        <tr><td>Funciona offline, sem cadastro</td><td class="sim">Sim</td><td class="sim">Sim</td></tr>
+      </tbody>
+    </table>
+    <p class="nota">Planos mensal e anual, com 7 dias grátis para quem assina pela primeira vez. A cobrança é feita pela Apple, e você cancela quando quiser em Ajustes, seu nome, Assinaturas.</p>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <span class="kicker">Perguntas frequentes</span>
+    <h2>Dúvidas comuns</h2>
+    <div class="faq">
+      <details><summary>Preciso de internet para estudar?</summary>
+        <p>Não. Depois de baixar o app, simulados, áudios e aulas funcionam 100% offline. Você só precisa de internet para baixar o app e para assinar.</p></details>
+      <details><summary>Funciona no Android?</summary>
+        <p>Ainda não. Por enquanto o app existe só para iPhone e iPad.</p></details>
+      <details><summary>O app dá certificado oficial?</summary>
+        <p>Não. Ao terminar o curso com a avaliação final, você recebe um certificado de conclusão do app, em PDF, que não é um certificado de proficiência. Para visto, universidade ou empresa, você precisa fazer a prova em um centro aplicador. O app ajuda você a se preparar.</p></details>
+      <details><summary>A nota do app é a mesma da prova?</summary>
+        <p>É uma estimativa para treino, calculada pela mesma escala de 0 a 9. No Writing e no Speaking, você se autoavalia comparando com respostas-modelo. O app não tem ligação com as instituições que aplicam as provas.</p></details>
+      <details><summary>Como funciona o teste grátis de 7 dias?</summary>
+        <p>Quem assina pela primeira vez usa o Premium por 7 dias sem pagar. Se não cancelar antes do fim do período, a Apple cobra o plano escolhido (mensal ou anual).</p></details>
+      <details><summary>O que vocês fazem com os meus dados?</summary>
+        <p>Nada, porque o app não coleta dados. Não existe cadastro, e o seu progresso e as gravações da sua voz ficam só no seu aparelho. Detalhes na <a href="https://joaoassuncao19869.github.io/sprachwerk-apps/ingles-offline/privacidade.html">política de privacidade</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="baixar">
+  <div class="wrap">
+    <img class="ic" src="img-ingles/icone.png" alt="" width="84" height="84" loading="lazy">
+    <h2>Seu primeiro simulado pode ser hoje</h2>
+    <p class="lead">Baixe grátis e faça o Simulado 1 inteiro sem pagar nada. Veja a sua nota e onde precisa melhorar.</p>
+    <div class="cta-box">
+      <a class="btn" data-cta href="https://apps.apple.com/app/id6842266007">Baixar grátis na App Store</a>
+      <p class="sob-btn">Para iPhone e iPad. Sem cadastro. Funciona sem internet.</p>
+      <p class="aviso-android so-android">Por enquanto o app é só para iPhone e iPad. Abra esta página num iPhone ou iPad para baixar.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Links do site">
+      <a href="https://joaoassuncao19869.github.io/sprachwerk-apps/ingles-offline/">Site</a>
+      <a href="https://joaoassuncao19869.github.io/sprachwerk-apps/ingles-offline/privacidade.html">Privacidade</a>
+      <a href="https://joaoassuncao19869.github.io/sprachwerk-apps/ingles-offline/termos.html">Termos de uso</a>
+      <a href="https://joaoassuncao19869.github.io/sprachwerk-apps/ingles-offline/suporte.html">Suporte</a>
+      <a href="mailto:kaufwelt.europe@gmail.com">kaufwelt.europe@gmail.com</a>
+    </nav>
+    <p>O Inglês Offline é um app independente de preparação. Ele não é oficial e não tem ligação com as instituições que aplicam provas de inglês, não é aprovado por elas e não emite certificados de proficiência. Todo o conteúdo é original: o app reproduz apenas o formato da prova.</p>
+    <p>App Store é marca da Apple Inc. A disponibilidade muda de país para país.</p>
+    <p>© 2026 Sprachwerk Apps</p>
+  </div>
+</footer>
+
+<div class="fixa" id="fixa" aria-hidden="true">
+  <div class="txt"><b>Inglês Offline</b>Simulado 1 grátis</div>
+  <a class="btn" data-cta href="https://apps.apple.com/app/id6842266007" tabindex="-1">Baixar grátis</a>
+</div>
+
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var VARIACOES = {
+    prova:    {t:"Treine para a prova de inglês com 8 simulados completos", s:"Listening, Reading, Writing e Speaking com cronômetro, como no dia da prova, nota de 0 a 9 e correção em português no modo treino. O Simulado 1 é grátis."},
+    trabalho: {t:"Vai trabalhar fora? Treine para a prova de inglês", s:"Muitos vistos de trabalho pedem a nota de inglês. Treine a versão General Training com explicações em português, sem internet."},
+    estudo:   {t:"Mestrado ou intercâmbio? Chegue à nota que a universidade pede", s:"Treine a versão Academic com 8 simulados completos e o curso Rumo ao 6.5, explicados em português e sem internet."}
+  };
+  var p = (q.get("p") || "").toLowerCase();
+  var html = document.documentElement;
+  var lang = (navigator.language || "").toLowerCase();
+  var ext = q.get("r") === "ext" || lang.indexOf("pt-br") !== 0;
+  if (ext) html.classList.add("ext");
+
+  if (/Android/i.test(navigator.userAgent || "")) {
+    html.classList.add("android");
+    var cp = document.getElementById("copiar-link");
+    if (cp) cp.addEventListener("click", function(){
+      var url = location.href;
+      function ok(){ cp.textContent = "Link copiado"; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(ok, function(){ window.prompt("Copie o link:", url); });
+      } else { window.prompt("Copie o link:", url); }
+    });
+  }
+
+  if (VARIACOES[p]) {
+    document.getElementById("titulo-heroi").textContent = VARIACOES[p].t;
+    document.getElementById("sub-heroi").textContent = VARIACOES[p].s;
+  }
+
+  /* Link da App Store com ct= (campanha), pt= (provedor) e ppid= (página personalizada) */
+  function limpa(v){ return (v || "").replace(/[^A-Za-z0-9_.\-]/g, "").slice(0, 40); }
+  var ctUrl = limpa(q.get("ct"));
+  var pt = limpa(q.get("pt")) || limpa(PROVIDER_TOKEN);
+  var link = LINK_APP_STORE;
+  try {
+    var u = new URL(LINK_APP_STORE);
+    if (pt) u.searchParams.set("pt", pt);
+    u.searchParams.set("ct", ctUrl || (VARIACOES[p] ? "lp_" + p : "lp_direto"));
+    if (pt) u.searchParams.set("mt", "8");
+    var pp = (PPID && PPID[p]) ? String(PPID[p]).replace(/[^A-Za-z0-9\-]/g, "") : "";
+    if (pp) u.searchParams.set("ppid", pp);
+    link = u.toString();
+  } catch (e) {}
+  document.querySelectorAll("[data-cta]").forEach(function(a){ a.href = link; });
+
+  /* Barra fixa no celular: aparece depois do topo, some no CTA final */
+  var fixa = document.getElementById("fixa");
+  if ("IntersectionObserver" in window) {
+    var vis = {};
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ vis[e.target.id] = e.isIntersecting; });
+      var on = !vis.topo && !vis.baixar;
+      fixa.classList.toggle("on", on);
+      fixa.setAttribute("aria-hidden", on ? "false" : "true");
+    });
+    io.observe(document.getElementById("topo"));
+    io.observe(document.getElementById("baixar"));
+  }
+})();
+</script>
+</body>
+</html>
