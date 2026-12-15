@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script>
+/* =========================================================
+   TROQUE AQUI O LINK DO APP (único lugar)
+   Troque SEU_ID pelo "ID da Apple" do app (10 dígitos),
+   que fica em App Store Connect > Apps > Alemão Offline >
+   Informações do app. Exemplo: https://apps.apple.com/app/id1234567890
+   O link fica SEM o "/br/": assim a Apple abre a loja do país da
+   pessoa (Brasil, Portugal, Angola...), com o preço na moeda dela.
+   ========================================================= */
+const LINK_APP_STORE = "https://apps.apple.com/app/idSEU_ID";
+/* Opcional: o número pt= que aparece no link de campanha gerado no
+   App Store Connect (App Analytics > Gerar link de campanha). Deixe "" se não tiver. */
+const PROVIDER_TOKEN = "";
+/* Opcional: Páginas de produto personalizadas da App Store (uma por ângulo).
+   Cole entre as aspas o ID da página (App Store Connect > o app >
+   Páginas de produto personalizadas > abra a página > copie o código que
+   aparece no link depois de "ppid=", algo como 1a2b3c4d-...).
+   Quando o endereço desta página tiver ?p= com o mesmo nome (ex.: ?p=prova),
+   o botão leva para a página personalizada daquele ângulo.
+   Deixe "" (vazio) para não enviar nada: o botão abre a página normal do app.
+   O quiz do topo usa o mesmo objeto quando a pessoa escolhe a meta. */
+const PPID = { iniciante:"", prova:"", enfermagem:"" };
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alemão Offline: do zero ao B2, em português e sem internet</title>
+<meta name="description" content="Curso de alemão completo do A1 ao B2 para brasileiros, com explicações em português, áudio em alemão, exercícios com correção na hora e 8 simulados no formato B2. Funciona sem internet. App para iPhone e iPad.">
+<meta name="theme-color" content="#1F4E79">
+<!-- Banner nativo do Safari no iPhone: troque SEU_ID pelo mesmo número do LINK_APP_STORE (só os dígitos). -->
+<meta name="apple-itunes-app" content="app-id=SEU_ID">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Alemão do zero ao B2, explicado em português, sem internet">
+<meta property="og:description" content="Curso completo A1 ao B2 no iPhone e iPad, com simulados no formato B2. Comece grátis.">
+<meta property="og:image" content="https://joaoassuncao19869.github.io/sprachwerk-apps/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://joaoassuncao19869.github.io/sprachwerk-apps/alemao.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<style>
+:root{
+  --azul:#1F4E79;--azul-esc:#163a5b;--ouro:#F2B705;--ouro-suave:#FFF4CC;--verm:#C8102E;
+  --texto:#1b1f24;--suave:#5a6470;--fundo:#ffffff;--fundo2:#f3f6fa;--borda:#dfe5ec;--card:#ffffff;
+  --link:#1F4E79;--raio:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{--texto:#e9edf2;--suave:#a7b1bd;--fundo:#0f1318;--fundo2:#161c23;--borda:#2a333d;--card:#1a2129;--link:#9cc3ec;--ouro-suave:#3a3112}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.55;font-size:17px}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;scroll-margin-top:12px}
+section.alt{background:var(--fundo2)}
+h1,h2,h3{line-height:1.2;margin:0 0 12px}
+h1{font-size:clamp(30px,7.6vw,52px);letter-spacing:-.02em}
+h2{font-size:clamp(25px,5.6vw,36px);letter-spacing:-.01em}
+h3{font-size:19px}
+p{margin:0 0 14px}
+.lead{font-size:clamp(17px,4.4vw,20px);color:var(--suave)}
+.kicker{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--azul);margin-bottom:8px}
+@media (prefers-color-scheme: dark){.kicker{color:var(--ouro)}}
+.bandeira{display:flex;width:64px;height:5px;border-radius:3px;overflow:hidden;margin:0 0 18px}
+.bandeira i{flex:1}.bandeira i:nth-child(1){background:#111}.bandeira i:nth-child(2){background:var(--verm)}.bandeira i:nth-child(3){background:var(--ouro)}
+
+/* Topo */
+.topo{display:flex;align-items:center;gap:10px;padding:14px 0}
+.topo img{width:40px;height:40px;border-radius:10px}
+.topo strong{font-size:17px}
+.topo .mini{margin-left:auto;font-size:15px;font-weight:700;text-decoration:none;padding:9px 14px;border-radius:999px;background:var(--azul);color:#fff}
+
+/* Herói */
+.heroi{background:linear-gradient(180deg,var(--azul) 0%,var(--azul-esc) 100%);color:#fff;padding:28px 0 0;overflow:hidden}
+.heroi .topo strong{color:#fff}
+.heroi .topo .mini{background:#fff;color:var(--azul)}
+.heroi-grid{display:grid;gap:28px;align-items:end}
+.heroi h1{color:#fff}
+.heroi .lead{color:#d8e4f0}
+.selo{display:inline-flex;align-items:center;gap:8px;background:var(--ouro);color:#2a2100;font-weight:800;font-size:15px;padding:7px 14px;border-radius:999px;margin-bottom:16px}
+.checks{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:8px}
+.checks li{padding-left:30px;position:relative}
+.checks li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--ouro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%232a2100' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.heroi-fone{justify-self:center;width:min(78vw,320px);margin-bottom:-60px}
+.fone{border-radius:28px;border:8px solid #0d1117;background:#0d1117;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden}
+.fone img{border-radius:20px}
+
+/* Botões */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:14px 22px;border-radius:14px;font-size:19px;font-weight:800;text-decoration:none;background:var(--ouro);color:#231b00;box-shadow:0 6px 18px rgba(242,183,5,.35);transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.azul{background:var(--azul);color:#fff;box-shadow:0 6px 18px rgba(31,78,121,.3)}
+@media (prefers-color-scheme: dark){.btn.azul{background:var(--ouro);color:#231b00}}
+.sob-btn{font-size:14px;color:#cfdceb;margin:10px 0 0;text-align:center}
+.sob-btn.esc{color:var(--suave)}
+.cta-box{max-width:440px}
+
+/* Barra de fatos */
+.fatos{padding:84px 0 34px}
+.fatos-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fato{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:16px}
+.fato b{display:block;font-size:22px;color:var(--azul)}
+@media (prefers-color-scheme: dark){.fato b{color:var(--ouro)}}
+.fato span{font-size:15px;color:var(--suave)}
+
+/* Públicos */
+.publicos{display:grid;gap:16px;margin-top:24px}
+.pub{background:var(--card);border:1px solid var(--borda);border-left:6px solid var(--azul);border-radius:var(--raio);padding:20px;scroll-margin-top:16px}
+.pub:target{border-left-color:var(--ouro);box-shadow:0 0 0 3px var(--ouro)}
+.pub h3{display:flex;gap:10px;align-items:center}
+.pub .emo{font-size:24px}
+.pub .nivel{display:inline-block;background:var(--ouro-suave);border-radius:8px;padding:3px 10px;font-weight:700;font-size:15px;margin-bottom:10px}
+.pub p{margin-bottom:8px}
+.pub a.ir{font-weight:700}
+.nota{font-size:13.5px;color:var(--suave)}
+
+/* Passos */
+.passos{display:grid;gap:16px;counter-reset:p;margin-top:24px}
+.passo{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:20px 20px 18px 74px;position:relative}
+.passo::before{counter-increment:p;content:counter(p);position:absolute;left:20px;top:20px;width:40px;height:40px;border-radius:50%;background:var(--azul);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+
+/* Galeria */
+.galeria{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 18px;margin:24px -20px 0;padding-left:20px;padding-right:20px;-webkit-overflow-scrolling:touch}
+.galeria figure{flex:0 0 72%;max-width:280px;margin:0;scroll-snap-align:center}
+.galeria figcaption{margin-top:12px}
+.galeria figcaption b{display:block}
+.galeria figcaption span{font-size:15px;color:var(--suave)}
+.dica-arrastar{font-size:14px;color:var(--suave)}
+
+/* Simulados */
+.sim-grid{display:grid;gap:28px;align-items:center}
+.sim-fone{width:min(72vw,300px);justify-self:center}
+.modos{display:grid;gap:12px;margin:18px 0}
+.modo{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:16px}
+.modo h3{margin-bottom:6px}
+
+/* Grátis x Premium */
+.tabela{width:100%;border-collapse:separate;border-spacing:0;margin-top:20px;background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);overflow:hidden;font-size:15.5px}
+.tabela th,.tabela td{padding:12px 10px;border-bottom:1px solid var(--borda);text-align:left;vertical-align:top}
+.tabela tr:last-child td{border-bottom:0}
+.tabela th{background:var(--azul);color:#fff;font-size:15px}
+.tabela td:nth-child(2),.tabela td:nth-child(3),.tabela th:nth-child(2),.tabela th:nth-child(3){text-align:center;width:24%}
+.sim{color:#1d7a3a;font-weight:800}
+@media (prefers-color-scheme: dark){.sim{color:#6fd391}}
+.nao{color:var(--suave)}
+
+/* Preços */
+.planos{display:grid;gap:16px;margin-top:24px}
+.plano{background:var(--card);border:2px solid var(--borda);border-radius:var(--raio);padding:22px;position:relative}
+.plano.destaque{border-color:var(--ouro);box-shadow:0 10px 30px rgba(242,183,5,.18)}
+.plano .tag{position:absolute;top:-13px;left:20px;background:var(--ouro);color:#231b00;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
+.preco{font-size:34px;font-weight:800;color:var(--azul);margin:4px 0}
+@media (prefers-color-scheme: dark){.preco{color:#fff}}
+.preco small{font-size:16px;font-weight:600;color:var(--suave)}
+.plano ul{padding-left:20px;margin:10px 0 0}
+
+/* FAQ */
+.faq{margin-top:20px;display:grid;gap:10px}
+.faq details{background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:0 18px}
+.faq summary{cursor:pointer;font-weight:700;padding:16px 28px 16px 0;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:12px;font-size:24px;color:var(--azul)}
+@media (prefers-color-scheme: dark){.faq summary::after{color:var(--ouro)}}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding-bottom:6px}
+
+/* CTA final */
+.final{background:linear-gradient(180deg,var(--azul),var(--azul-esc));color:#fff;text-align:center}
+.final h2{color:#fff}
+.final .lead{color:#d8e4f0}
+.final .cta-box{margin:24px auto 0}
+.final img.ic{width:84px;height:84px;border-radius:20px;margin:0 auto 18px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+
+footer{padding:36px 0 110px;font-size:14px;color:var(--suave)}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:14px}
+footer nav a{font-weight:600}
+
+/* Barra fixa no celular */
+.fixa{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--borda);transform:translateY(110%);transition:transform .25s;z-index:20;display:flex;gap:12px;align-items:center}
+@media (prefers-color-scheme: dark){.fixa{background:rgba(15,19,24,.96)}}
+.fixa.on{transform:none}
+.fixa .txt{font-size:13px;line-height:1.3;color:var(--suave);flex:0 0 auto}
+.fixa .txt b{display:block;color:var(--texto);font-size:15px}
+.fixa .btn{min-height:50px;font-size:17px;padding:10px 14px}
+
+/* Demo animado (carrossel em CSS, 3 telas reais) */
+.demo{position:relative}
+.demo-tag{display:block;text-align:center;font-size:13px;font-weight:700;letter-spacing:.04em;color:#cfdceb;margin:0 0 10px}
+.demo .fone{position:relative;display:grid}
+.demo-slide{grid-area:1/1;margin:0;position:relative;opacity:0;animation:demo 12s infinite}
+.demo-slide:nth-child(1){opacity:1;animation-delay:0s}
+.demo-slide:nth-child(2){animation-delay:-8s}
+.demo-slide:nth-child(3){animation-delay:-4s}
+.demo-slide img{border-radius:20px}
+.demo-slide figcaption{position:absolute;left:10px;right:10px;bottom:72px;background:rgba(13,17,23,.88);color:#fff;border-radius:14px;padding:10px 12px;font-size:14.5px;line-height:1.35}
+.demo-slide figcaption b{display:block;color:var(--ouro);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.demo:hover .demo-slide,.demo:focus-within .demo-slide{animation-play-state:paused}
+.demo-pontos{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.demo-pontos i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);animation:ponto 12s infinite}
+.demo-pontos i:nth-child(1){background:#fff;animation-delay:0s}
+.demo-pontos i:nth-child(2){animation-delay:-8s}
+.demo-pontos i:nth-child(3){animation-delay:-4s}
+@keyframes demo{0%,30%{opacity:1;visibility:visible}33.33%,97%{opacity:0;visibility:hidden}100%{opacity:1;visibility:visible}}
+@keyframes ponto{0%,30%{background:#fff}33.33%,97%{background:rgba(255,255,255,.35)}100%{background:#fff}}
+.demo-fixo{display:none}
+@media (prefers-reduced-motion:reduce){
+  .demo-slide,.demo-pontos i{animation:none}
+  .demo-slide:nth-child(n+2){display:none}
+  .demo-pontos{display:none}
+  .demo-fixo{display:block}
+}
+
+/* Quiz de 1 pergunta */
+.quiz{margin:22px 0 0;max-width:520px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:var(--raio);padding:16px}
+.quiz[hidden]{display:none}
+.quiz h2{font-size:18px;color:#fff;margin:0 0 10px}
+.quiz-ops{display:flex;flex-wrap:wrap;gap:8px}
+.quiz-ops button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;cursor:pointer}
+.quiz-ops button:hover{background:rgba(255,255,255,.12)}
+.quiz-ops button:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.quiz-ops button[aria-pressed="true"]{background:var(--ouro);border-color:var(--ouro);color:#231b00}
+.quiz-status{font-size:14px;color:#cfdceb;margin:10px 0 0;min-height:1em}
+.quiz-passo{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ouro);margin:0 0 4px}
+.quiz-voltar{font:inherit;font-size:14px;background:none;border:0;color:#cfdceb;text-decoration:underline;cursor:pointer;padding:8px 0;margin-top:6px;min-height:36px}
+.quiz-res[hidden],.quiz-q[hidden]{display:none}
+.quiz-res .caminho{font-size:22px;font-weight:800;color:#fff;margin:2px 0 8px;line-height:1.3}
+.quiz-res p{font-size:15px;color:#d8e4f0;margin:0 0 10px}
+.quiz-res .btn{min-height:52px;font-size:17px;margin-top:6px}
+.quiz-res a.ir2{display:inline-block;color:#fff;font-weight:700;margin-top:12px;font-size:15px}
+.quiz-res .nota-q{font-size:13px;color:#b9cadb}
+.pub.escolhido{border-left-color:var(--ouro);box-shadow:0 0 0 3px var(--ouro)}
+
+/* Comparação por categoria */
+.comp-wrap{margin-top:22px;background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);overflow:hidden}
+.comp{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.comp th,.comp td{padding:10px 6px;border-bottom:1px solid var(--borda);text-align:center;vertical-align:middle;overflow-wrap:break-word;hyphens:auto}
+.comp thead th{font-size:12.5px;line-height:1.25;background:var(--fundo2);font-weight:800}
+.comp th[scope=row]{text-align:left;font-weight:600;width:31%;font-size:13.5px;line-height:1.3}
+.comp td.nosso{background:var(--ouro-suave);font-weight:800}
+.comp thead th.nosso{background:var(--ouro);color:#231b00}
+.comp tr:last-child th,.comp tr:last-child td{border-bottom:0}
+.comp .s{color:#1d7a3a;font-weight:800}
+@media (prefers-color-scheme: dark){.comp .s{color:#6fd391}}
+.comp .n{color:var(--suave)}
+.comp small{display:block;font-size:11.5px;color:var(--suave);font-weight:500;line-height:1.25}
+html.ext .comp tr.so-br{display:none}
+@media (max-width:619px){
+  .comp,.comp tbody,.comp tr,.comp th,.comp td{display:block;width:auto}
+  .comp thead{display:none}
+  .comp tr{border-bottom:1px solid var(--borda);padding:10px 0 8px}
+  .comp tr:last-child{border-bottom:0}
+  .comp th[scope=row]{width:auto;font-size:16px;font-weight:800;padding:2px 14px 6px;border:0}
+  .comp td{display:flex;justify-content:space-between;gap:12px;text-align:right;border:0;padding:5px 14px;font-size:14.5px}
+  .comp td::before{content:attr(data-l);text-align:left;font-weight:600;color:var(--texto);flex:0 0 46%}
+  .comp td small{display:inline;font-size:12.5px}
+  .comp th,.comp td{hyphens:manual}
+  .comp td>span{text-align:right}
+  .comp td small::before{content:" ("}.comp td small::after{content:")"}
+  .comp td.nosso{border-radius:8px;margin:2px 8px 0;padding:6px 6px}
+  .comp td.nosso::before{font-weight:800}
+  html.ext .comp tr.so-br{display:none}
+}
+
+/* Âncora de preço e dicas */
+.ancora{background:var(--card);border:1px solid var(--borda);border-left:6px solid var(--ouro);border-radius:var(--raio);padding:16px 18px;margin-top:18px;max-width:820px}
+.ancora p{margin:0 0 8px}.ancora p:last-child{margin:0}
+.dica{background:var(--ouro-suave);border-radius:14px;padding:14px 16px;margin-top:16px;max-width:820px;font-size:16px}
+
+/* Desafio de Ano Novo */
+.desafio{background:linear-gradient(160deg,#163a5b,#1F4E79);color:#fff}
+.desafio h2{color:#fff}.desafio .lead{color:#d8e4f0}
+.desafio .kicker{color:var(--ouro)}
+.desafio-datas{display:inline-block;background:var(--ouro);color:#231b00;font-weight:800;border-radius:999px;padding:6px 14px;margin-bottom:14px;font-size:15px}
+.desafio ul{padding-left:20px;margin:0 0 18px}
+.desafio .nota{color:#b9cadb}
+.desafio[hidden]{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pub h3:focus{outline:none}
+
+/* Objeções e teste */
+.objecoes{display:grid;gap:14px;margin-top:24px}
+.obj{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:18px 20px}
+.obj h3{margin-bottom:8px}
+.obj h3 q{quotes:"\201C" "\201D"}
+.obj p{margin:0}
+.teste{display:grid;gap:12px;margin:22px 0 24px;padding:0;list-style:none;counter-reset:t}
+.teste li{background:var(--card);border:2px solid var(--ouro);border-radius:var(--raio);padding:16px 18px 16px 62px;position:relative}
+.teste li::before{counter-increment:t;content:counter(t);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--ouro);color:#231b00;font-weight:800;display:grid;place-items:center}
+.teste li b{display:block}
+
+/* Internacional e Android */
+.so-ext{display:none}
+html.ext .so-br{display:none}
+html.ext .so-ext{display:block}
+.nota-preco{font-size:14px;color:var(--suave);margin:14px 0 0}
+.preco-ext{background:var(--card);border:2px solid var(--ouro);border-radius:var(--raio);padding:22px;margin-top:24px;max-width:820px;font-size:19px;font-weight:700}
+.faixa-android{display:none;background:var(--ouro);color:#231b00;padding:12px 20px;font-weight:700;text-align:center;font-size:16px}
+.faixa-android button{font:inherit;font-size:14px;margin-left:8px;padding:6px 12px;border-radius:999px;border:2px solid #231b00;background:transparent;color:#231b00;cursor:pointer;min-height:36px}
+.so-android{display:none}
+html.android .faixa-android{display:block}
+html.android .so-android{display:block}
+html.android [data-cta],html.android .fixa{display:none!important}
+.aviso-android{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:14px 16px;color:#fff;font-weight:700}
+.aviso-android.esc{background:var(--card);border-color:var(--borda);color:var(--texto)}
+
+@media (min-width:820px){
+  body{font-size:18px}
+  .objecoes{grid-template-columns:1fr 1fr}
+  .demo-slide figcaption{bottom:102px}
+  .heroi-grid{align-items:center}
+  .heroi-fone{align-self:end}
+  .teste{grid-template-columns:repeat(3,1fr)}
+  section{padding:80px 0}
+  .heroi{padding-top:20px}
+  .heroi-grid{grid-template-columns:1.15fr .85fr;gap:48px;padding-top:30px}
+  .heroi-fone{margin-bottom:-90px;width:330px}
+  .heroi-grid>div:first-child{padding-bottom:48px}
+  .fatos{padding:120px 0 40px}
+  .fatos-grid{grid-template-columns:repeat(4,1fr)}
+  .publicos{grid-template-columns:repeat(2,1fr)}
+  .passos{grid-template-columns:repeat(3,1fr)}
+  .galeria{flex-wrap:nowrap;margin:24px 0 0;padding-left:4px;padding-right:4px}
+  .galeria figure{flex:0 0 250px}
+  .sim-grid{grid-template-columns:.8fr 1.2fr;gap:56px}
+  .sim-grid .sim-fone{order:-1}
+  .planos{grid-template-columns:1fr 1fr;max-width:820px}
+  .fixa{display:none}
+  footer{padding-bottom:40px}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fixa,.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="faixa-android" role="status">Por enquanto o app é só para iPhone e iPad. <button type="button" id="copiar-link">Copiar o link para abrir no iPhone</button></div>
+
+<header class="heroi" id="topo">
+  <div class="wrap">
+    <div class="topo">
+      <img src="img/icone.png" alt="" width="40" height="40">
+      <strong>Alemão Offline</strong>
+      <a class="mini" data-cta href="https://apps.apple.com/app/idSEU_ID">Baixar grátis</a>
+    </div>
+    <div class="heroi-grid">
+      <div>
+        <span class="selo">7 dias grátis no Premium</span>
+        <h1 id="titulo-heroi">Alemão do zero ao B2, explicado em português, sem internet</h1>
+        <p class="lead" id="sub-heroi">Curso completo A1, A2, B1 e B2 no iPhone e iPad, <span data-ext="explicado em português">feito para brasileiros</span>. Aulas curtas de até 15 minutos, áudio em alemão e 8 simulados no formato da prova B2.</p>
+        <ul class="checks">
+          <li>Explicações em português, do primeiro "Hallo" ao B2</li>
+          <li>Funciona 100% offline: no ônibus, no avião, sem 4G</li>
+          <li>Sem cadastro e sem coleta de dados</li>
+        </ul>
+        <div class="cta-box">
+          <a class="btn" data-cta href="https://apps.apple.com/app/idSEU_ID">Baixar grátis na App Store</a>
+          <p class="sob-btn">Grátis para baixar. Primeiro módulo de cada nível e um simulado B2 completo liberados. Para iPhone e iPad.</p>
+          <p class="aviso-android so-android">Por enquanto o app é só para iPhone e iPad. Abra esta página num iPhone ou iPad para baixar.</p>
+        </div>
+        <div class="quiz" id="quiz" hidden role="group" aria-labelledby="quiz-titulo">
+          <p class="quiz-passo" id="quiz-passo">Monte o seu caminho em 3 toques</p>
+          <div class="quiz-q" data-q="meta">
+            <h2 id="quiz-titulo">1. Qual é a sua meta com o alemão?</h2>
+            <div class="quiz-ops">
+              <button type="button" aria-pressed="false" data-v="iniciante">Começar do zero</button>
+              <button type="button" aria-pressed="false" data-v="prova">Prova B1 ou B2</button>
+              <button type="button" aria-pressed="false" data-v="enfermagem">Enfermagem ou saúde</button>
+              <button type="button" aria-pressed="false" data-v="ausbildung">Ausbildung ou Chancenkarte</button>
+              <button type="button" aria-pressed="false" data-v="morar">Morar fora (Alemanha, Áustria, Suíça)</button>
+            </div>
+          </div>
+          <div class="quiz-q" data-q="nivel" hidden>
+            <h2>2. Quanto alemão você já sabe?</h2>
+            <div class="quiz-ops">
+              <button type="button" aria-pressed="false" data-v="A1">Nada, vou começar</button>
+              <button type="button" aria-pressed="false" data-v="A2">O básico (A1)</button>
+              <button type="button" aria-pressed="false" data-v="B1">Já passei do A2</button>
+              <button type="button" aria-pressed="false" data-v="B2">Já tenho B1</button>
+            </div>
+          </div>
+          <div class="quiz-q" data-q="prazo" hidden>
+            <h2>3. Para quando é a sua meta?</h2>
+            <div class="quiz-ops">
+              <button type="button" aria-pressed="false" data-v="curto">Em até 3 meses</button>
+              <button type="button" aria-pressed="false" data-v="medio">Em 3 a 12 meses</button>
+              <button type="button" aria-pressed="false" data-v="longo">Mais de 1 ano ou sem prazo</button>
+            </div>
+          </div>
+          <div class="quiz-res" id="quiz-res" hidden>
+            <p class="caminho" id="quiz-caminho" tabindex="-1"></p>
+            <p id="quiz-txt"></p>
+            <a class="btn" data-cta href="https://apps.apple.com/app/idSEU_ID">Começar grátis na App Store</a>
+            <p class="aviso-android so-android">Por enquanto o app é só para iPhone e iPad.</p>
+            <a class="ir2" id="quiz-ir" href="#para-quem">Ver o trecho do seu objetivo</a>
+            <p class="nota-q">O tempo de estudo muda de pessoa para pessoa. O app mostra o caminho e o seu progresso; ele não promete prazo nem resultado.</p>
+          </div>
+          <button type="button" class="quiz-voltar" id="quiz-voltar" hidden>Voltar uma pergunta</button>
+          <p class="quiz-status sr" id="quiz-status" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="heroi-fone">
+        <div class="demo" aria-label="Demonstração com 3 telas reais do app" role="region">
+          <span class="demo-tag">Telas reais do app</span>
+          <div class="fone">
+            <figure class="demo-slide">
+              <img src="img/02-aula.jpg" alt="Aula da série Neu in Leipzig, com diálogo em alemão" width="600" height="1332" fetchpriority="high">
+              <figcaption><b>1. Aula</b>Diálogo em alemão com explicação em português.</figcaption>
+            </figure>
+            <figure class="demo-slide">
+              <img src="img/03-exercicio.jpg" alt="Exercício de múltipla escolha com a resposta certa marcada e a explicação" width="600" height="1332">
+              <figcaption><b>2. Exercício corrigido</b>Correção na hora, com o porquê em português.</figcaption>
+            </figure>
+            <figure class="demo-slide">
+              <img src="img/05-prova.jpg" alt="Simulado de leitura no modo prova, com cronômetro" width="600" height="1332">
+              <figcaption><b>3. Simulado B2</b>Modo prova com cronômetro, como no dia.</figcaption>
+            </figure>
+          </div>
+          <div class="demo-pontos" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="demo-fixo sob-btn">Mais telas logo abaixo, em "Telas reais do app".</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="fatos" aria-label="O app em números">
+  <div class="wrap">
+    <div class="fatos-grid">
+      <div class="fato"><b>A1 ao B2</b><span>4 níveis completos</span></div>
+      <div class="fato"><b>1.500</b><span>horas-aula de conteúdo</span></div>
+      <div class="fato"><b>8 simulados</b><span>no formato da prova B2</span></div>
+      <div class="fato"><b>Offline</b><span>estude sem internet</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="desafio" id="desafio" aria-labelledby="desafio-titulo">
+  <div class="wrap">
+    <span class="kicker">Desafio de Ano Novo</span>
+    <h2 id="desafio-titulo">Desafio de Ano Novo: 30 dias de alemão</h2>
+    <span class="desafio-datas">De 1 a 31 de janeiro de 2027, dentro do app</span>
+    <p class="lead">Uma meta pequena para começar o ano: uma aula curta por dia, durante 30 dias, para criar o hábito.</p>
+    <ul>
+      <li>Na primeira abertura, 3 perguntas rápidas montam o seu plano de estudo.</li>
+      <li>A tela inicial mostra o desafio de 30 dias e marca cada dia estudado.</li>
+      <li>Aulas de até 15 minutos, que funcionam sem internet.</li>
+      <li>Dá para começar grátis, com o primeiro módulo de cada nível.</li>
+    </ul>
+    <div class="cta-box">
+      <a class="btn" data-cta href="https://apps.apple.com/app/idSEU_ID">Baixar grátis e entrar no desafio</a>
+      <p class="aviso-android so-android">Por enquanto o app é só para iPhone e iPad.</p>
+    </div>
+    <p class="nota" style="margin-top:14px">O desafio ajuda a manter a rotina. Ele não promete um nível em 30 dias: o tempo para chegar a cada nível muda de pessoa para pessoa. Disponível na versão mais recente do app.</p>
+  </div>
+</section>
+
+<section id="para-quem">
+  <div class="wrap">
+    <div class="bandeira"><i></i><i></i><i></i></div>
+    <span class="kicker">Para quem é</span>
+    <h2>Seja qual for o seu plano, o caminho passa pelo alemão</h2>
+    <p class="lead">Veja o nível que costuma ser pedido para cada objetivo. O app leva você do A1 até o B2, passo a passo.</p>
+
+    <div class="publicos">
+      <article class="pub" id="iniciante">
+        <h3 tabindex="-1"><span class="emo" aria-hidden="true">🌱</span>Nunca estudou alemão</h3>
+        <span class="nivel">Comece no A1</span>
+        <p>Tudo explicado em português, sem pular etapas. Aulas de até 15 minutos para encaixar no seu dia, e você pode estudar sem internet onde estiver.</p>
+        <a class="ir" data-cta href="https://apps.apple.com/app/idSEU_ID">Começar do zero, grátis</a>
+      </article>
+
+      <article class="pub" id="enfermagem">
+        <h3 tabindex="-1"><span class="emo" aria-hidden="true">🩺</span>Enfermagem e saúde</h3>
+        <span class="nivel">Costuma pedir B1 antes de ir e B2 para o reconhecimento</span>
+        <p>O reconhecimento do diploma de enfermagem na Alemanha costuma exigir alemão B2 (o estado de Baden-Württemberg, por exemplo, exige B2). Programas de recrutamento costumam pedir B1 antes do embarque e B2 depois. Desde 2024 o programa público de recrutamento de enfermeiros brasileiros está com novas seleções suspensas, então quem vai agora costuma estudar o alemão por conta própria.</p>
+        <p>Na série "Neu in Leipzig", você acompanha o Rafael, um enfermeiro brasileiro recém-chegado à Alemanha.</p>
+        <a class="ir" data-cta href="https://apps.apple.com/app/idSEU_ID">Estudar para o B2, grátis</a>
+      </article>
+
+      <article class="pub" id="ausbildung">
+        <h3 tabindex="-1"><span class="emo" aria-hidden="true">🛠️</span>Ausbildung (formação profissional)</h3>
+        <span class="nivel">Normalmente pede B1</span>
+        <p>O visto para formação profissional na Alemanha normalmente pede alemão nível B1. Com o app você estuda A1, A2 e B1 em português e chega preparado para a entrevista e para as aulas.</p>
+        <a class="ir" data-cta href="https://apps.apple.com/app/idSEU_ID">Chegar ao B1, começar grátis</a>
+      </article>
+
+      <article class="pub" id="chancenkarte">
+        <h3 tabindex="-1"><span class="emo" aria-hidden="true">🎯</span>Chancenkarte (cartão de oportunidade)</h3>
+        <span class="nivel">Pede A1 e dá pontos a partir do A2</span>
+        <p>A Chancenkarte pede alemão A1 (ou inglês B2) e dá pontos extras pelo alemão: A2 vale 1 ponto, B1 vale 2 e B2 vale 3. Cada nível a mais pode fazer diferença na sua pontuação.</p>
+        <a class="ir" data-cta href="https://apps.apple.com/app/idSEU_ID">Somar pontos com o alemão</a>
+      </article>
+
+      <article class="pub" id="morar">
+        <h3 tabindex="-1"><span class="emo" aria-hidden="true">🏠</span>Morar na Alemanha, na Áustria ou na Suíça</h3>
+        <span class="nivel">Na Alemanha, residência permanente e naturalização pedem B1</span>
+        <p>Dá para chegar sem falar alemão, mas para ficar e crescer na carreira ele faz falta. Na Alemanha, a residência permanente e a naturalização pedem B1. Treine situações do dia a dia, como trabalho, moradia e saúde.</p>
+        <p class="nota">Suíça: no dia a dia se fala o dialeto suíço (Schweizerdeutsch), que soa bem diferente. O app ensina o alemão padrão, que é o da escola, do trabalho, dos documentos e das provas, e é a base para entender o dialeto depois. O app não ensina o dialeto. Na Áustria também se usa o alemão padrão, com sotaque e algumas palavras próprias.</p>
+        <a class="ir" data-cta href="https://apps.apple.com/app/idSEU_ID">Preparar a mudança, grátis</a>
+      </article>
+
+      <article class="pub" id="prova">
+        <h3 tabindex="-1"><span class="emo" aria-hidden="true">📝</span>Vai fazer prova B1 ou B2</h3>
+        <span class="nivel">8 simulados completos no formato B2</span>
+        <p>Treine Lesen, Hören, Schreiben e Sprechen com cronômetro, como no dia da prova. O Simulado B2 nº 1 completo é grátis: teste antes de assinar. Faculdade em alemão costuma pedir TestDaF ou DSH, e o B2 é a base.</p>
+        <a class="ir" href="#simulados">Ver como são os simulados</a>
+      </article>
+    </div>
+    <p class="nota" style="margin-top:18px">Fontes: portal oficial do governo alemão <a href="https://www.make-it-in-germany.com/pt/" rel="noopener">Make it in Germany</a> (Ausbildung, Chancenkarte, residência) e órgãos de reconhecimento profissional dos estados alemães (enfermagem). Suspensão das seleções de enfermeiros: reportagem da <a href="https://istoedinheiro.com.br/busca-por-enfermeiros-gera-atrito-entre-alemanha-e-brasil" rel="noopener">IstoÉ Dinheiro com a DW</a> (27/5/2024). As exigências podem mudar e variam por estado e programa: confirme sempre na fonte oficial do seu caso. O app ajuda você a estudar e chegar ao nível; ele não emite certificado oficial e não garante visto nem emprego.</p>
+  </div>
+</section>
+
+<section class="alt" id="como-funciona">
+  <div class="wrap">
+    <span class="kicker">Como funciona</span>
+    <h2>Três passos, 15 minutos por dia</h2>
+    <div class="passos">
+      <div class="passo"><h3>Baixe e abra</h3><p>Sem cadastro, sem e-mail, sem senha. O conteúdo fica no aparelho e funciona sem internet.</p></div>
+      <div class="passo"><h3>Estude no seu nível</h3><p>Escolha A1, A2, B1 ou B2. Faça aulas curtas com áudio em alemão e explicação em português, e exercícios com correção na hora.</p></div>
+      <div class="passo"><h3>Acompanhe e teste</h3><p>Veja quanto falta para a meta no painel de progresso, faça a avaliação final de cada nível e treine com os simulados B2.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="objecoes">
+  <div class="wrap">
+    <span class="kicker">Por que este e não outro app</span>
+    <h2>As 5 dúvidas mais comuns, respondidas</h2>
+    <div class="objecoes">
+      <div class="obj">
+        <h3><q>App de idioma não funciona comigo</q></h3>
+        <p>Muita gente trava quando acerta o exercício sem entender por quê. Aqui cada regra (der, die, das, verbo no fim da frase) é explicada em português, num curso em ordem do A1 ao B2, com áudio em alemão, correção na hora e as quatro habilidades: ouvir, ler, escrever e falar. E você testa grátis antes de pagar.</p>
+      </div>
+      <div class="obj">
+        <h3><q>Não tenho tempo</q></h3>
+        <p>As aulas têm até 15 minutos. O app funciona sem internet, então dá para estudar no ônibus, no metrô, no intervalo do trabalho ou no avião. O painel mostra quanto você já estudou e quanto falta.</p>
+      </div>
+      <div class="obj">
+        <h3><q>É caro</q></h3>
+        <p data-ext="Começa grátis: o primeiro módulo de cada nível e o Simulado B2 nº 1 completo não custam nada. Para o curso inteiro, são 7 dias grátis no Premium, depois plano mensal ou anual no preço da sua loja.">Começa grátis: o primeiro módulo de cada nível e o Simulado B2 nº 1 completo não custam nada. Para o curso inteiro, são 7 dias grátis no Premium. No Brasil, o plano anual sai por cerca de R$ 16,66 por mês.</p>
+      </div>
+      <div class="obj">
+        <h3><q>Meu caso é diferente</q></h3>
+        <p>O curso vai do zero ao B2, então serve para vários planos: <a href="#iniciante">começar do zero</a>, <a href="#prova">prova B1 ou B2</a>, <a href="#enfermagem">enfermagem</a>, <a href="#ausbildung">Ausbildung</a>, <a href="#chancenkarte">Chancenkarte</a> e <a href="#morar">morar fora</a>. Veja acima o nível que costuma ser pedido em cada caso.</p>
+      </div>
+      <div class="obj">
+        <h3><q>Tem de graça no YouTube</q></h3>
+        <p>Vídeo grátis ajuda, e vale usar. Mas ele é solto, sem ordem, e muitas vezes explicado em inglês ou só em alemão. Aqui é um caminho só, do A1 ao B2, em português, com exercício corrigido na hora, avaliação no fim de cada nível e simulados no formato da prova B2. E funciona sem internet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="comparar" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker">Comparado com</span>
+    <h2>Onde o Alemão Offline se encaixa</h2>
+    <p class="lead">Comparação por tipo de curso, não por marca. Cada tipo tem pontos fortes; esta tabela mostra o que muda para quem quer chegar ao B2 estudando em português.</p>
+    <div class="comp-wrap">
+      <table class="comp">
+        <thead><tr>
+          <th scope="col"><span class="sr">Item</span></th>
+          <th scope="col">App de joguinho</th>
+          <th scope="col">Curso em inglês para prova</th>
+          <th scope="col">Escola online</th>
+          <th scope="col" class="nosso">Alemão Offline</th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row">Gramática explicada em português</th><td data-l="App de joguinho" class="n"><span>Pouco<small>mais por exemplos</small></span></td><td data-l="Curso em inglês para prova" class="n"><span>Não<small>quase todos em inglês</small></span></td><td data-l="Escola online" class="s"><span>Sim</span></td><td data-l="Alemão Offline" class="nosso s"><span>Sim</span></td></tr>
+          <tr><th scope="row">Do zero ao B2 num caminho só</th><td data-l="App de joguinho" class="n"><span>Varia<small>alguns já vão ao B2</small></span></td><td data-l="Curso em inglês para prova" class="n"><span>Não<small>treina a prova</small></span></td><td data-l="Escola online" class="s"><span>Sim</span></td><td data-l="Alemão Offline" class="nosso s"><span>Sim</span></td></tr>
+          <tr><th scope="row">Simulados com explicação em português</th><td data-l="App de joguinho" class="n"><span>Não</span></td><td data-l="Curso em inglês para prova" class="n"><span>Simulado sim, em inglês</span></td><td data-l="Escola online" class="s"><span>Em geral</span></td><td data-l="Alemão Offline" class="nosso s"><span>8 no formato B2</span></td></tr>
+          <tr><th scope="row">Funciona sem internet</th><td data-l="App de joguinho" class="n"><span>Varia</span></td><td data-l="Curso em inglês para prova" class="n"><span>Varia</span></td><td data-l="Escola online" class="n"><span>Não</span></td><td data-l="Alemão Offline" class="nosso s"><span>Sim, 100%</span></td></tr>
+          <tr><th scope="row">Sem cadastro</th><td data-l="App de joguinho" class="n"><span>Pede conta</span></td><td data-l="Curso em inglês para prova" class="n"><span>Varia</span></td><td data-l="Escola online" class="n"><span>Pede matrícula</span></td><td data-l="Alemão Offline" class="nosso s"><span>Sim</span></td></tr>
+          <tr><th scope="row">No seu horário</th><td data-l="App de joguinho" class="s"><span>Sim</span></td><td data-l="Curso em inglês para prova" class="s"><span>Sim</span></td><td data-l="Escola online" class="n"><span>Depende das aulas ao vivo</span></td><td data-l="Alemão Offline" class="nosso s"><span>Sim</span></td></tr>
+          <tr><th scope="row">Conversa com professor ou IA</th><td data-l="App de joguinho" class="n"><span>Em alguns planos pagos</span></td><td data-l="Curso em inglês para prova" class="n"><span>Não</span></td><td data-l="Escola online" class="s"><span>Sim, professor</span></td><td data-l="Alemão Offline" class="nosso n"><span>Não<small>a fala é treinada em exercícios</small></span></td></tr>
+          <tr class="so-br"><th scope="row">Preço aproximado no Brasil</th><td data-l="App de joguinho" class="n"><span>Grátis ou cerca de R$ 180 a R$ 270 por ano¹</span></td><td data-l="Curso em inglês para prova" class="n"><span>Cerca de US$ 7 a 35 por ano²</span></td><td data-l="Escola online" class="n"><span>Ex.: R$ 1.960 por um programa³</span></td><td data-l="Alemão Offline" class="nosso"><span>Grátis para começar; R$ 199,90 por ano</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota so-br" style="margin-top:12px">¹ Planos anuais de apps grandes de idioma na App Store do Brasil, consulta de dezembro de 2026. ² Apps de preparação para prova na App Store, preços em dólar, consulta de dezembro de 2026. ³ Preço à vista divulgado por uma escola brasileira online de alemão em dezembro de 2026. Preços mudam com o tempo; confira na fonte.</p>
+    <p class="nota">Comparação feita com as páginas oficiais e as lojas de apps em dezembro de 2026. "Varia" quer dizer que depende do app ou da escola.</p>
+  </div>
+</section>
+
+<section class="alt" id="por-dentro">
+  <div class="wrap">
+    <span class="kicker">O que tem dentro</span>
+    <h2>Telas reais do app</h2>
+    <p class="lead">Ouvir, ler, escrever e falar: as quatro habilidades, do A1 ao B2.</p>
+    <p class="dica-arrastar">Arraste para o lado para ver mais.</p>
+    <div class="galeria">
+      <figure><div class="fone"><img src="img/04-curso.jpg" alt="Lista de módulos do curso, níveis A1 a B2" width="600" height="1332" loading="lazy"></div>
+        <figcaption><b>Curso completo do A1 ao B2</b><span>Módulos de até 60 minutos, em ordem, com avaliação no fim.</span></figcaption></figure>
+      <figure><div class="fone"><img src="img/02-aula.jpg" alt="Aula da série Neu in Leipzig" width="600" height="1332" loading="lazy"></div>
+        <figcaption><b>Série "Neu in Leipzig"</b><span>Diálogos com alunos estrangeiros vivendo na Alemanha.</span></figcaption></figure>
+      <figure><div class="fone"><img src="img/03-exercicio.jpg" alt="Exercício de múltipla escolha com correção" width="600" height="1332" loading="lazy"></div>
+        <figcaption><b>Exercícios com correção na hora</b><span>Você sabe na hora se acertou, com a explicação em português.</span></figcaption></figure>
+      <figure><div class="fone"><img src="img/07-desempenho.jpg" alt="Painel de desempenho com horas de estudo" width="600" height="1332" loading="lazy"></div>
+        <figcaption><b>Painel de progresso</b><span>Horas estudadas, sequência de dias e quanto falta para a meta.</span></figcaption></figure>
+      <figure><div class="fone"><img src="img/01-inicio.jpg" alt="Tela inicial do app com a meta e o próximo simulado" width="600" height="1332" loading="lazy"></div>
+        <figcaption><b>Sua meta na tela inicial</b><span>O próximo passo sempre à vista.</span></figcaption></figure>
+    </div>
+    <p class="nota">Ao concluir cada nível com nota 7 ou mais na avaliação final, você recebe um certificado de conclusão do app em PDF. Ele mostra o seu estudo, mas não é um certificado oficial de proficiência.</p>
+  </div>
+</section>
+
+<section id="simulados">
+  <div class="wrap sim-grid">
+    <div>
+      <span class="kicker">Simulados B2</span>
+      <h2>8 simulados completos, no formato da prova B2</h2>
+      <p class="lead">As quatro partes: Lesen (leitura), Hören (audição), Schreiben (escrita) e Sprechen (fala). Faça o Simulado nº 1 inteiro de graça.</p>
+      <div class="modos">
+        <div class="modo"><h3>Modo prova</h3><p>Cronômetro, áudio com número limitado de execuções e gabarito só no fim. Para sentir a pressão do dia.</p></div>
+        <div class="modo"><h3>Modo treino</h3><p>Correção e explicação em português na hora, questão por questão. Para entender cada erro.</p></div>
+      </div>
+      <div class="cta-box">
+        <a class="btn azul" data-cta href="https://apps.apple.com/app/idSEU_ID">Fazer o Simulado nº 1 grátis</a>
+      </div>
+    </div>
+    <div class="sim-fone"><div class="fone"><img src="img/05-prova.jpg" alt="Simulado de leitura com cronômetro" width="600" height="1332" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section class="alt" id="gratis-premium">
+  <div class="wrap">
+    <span class="kicker">Grátis x Premium</span>
+    <h2>Comece grátis. Assine quando quiser ir além.</h2>
+    <table class="tabela">
+      <thead><tr><th scope="col">O que você recebe</th><th scope="col">Grátis</th><th scope="col">Premium</th></tr></thead>
+      <tbody>
+        <tr><td>Primeiro módulo de cada nível (A1, A2, B1, B2)</td><td class="sim">Sim</td><td class="sim">Sim</td></tr>
+        <tr><td>Simulado B2 nº 1 completo</td><td class="sim">Sim</td><td class="sim">Sim</td></tr>
+        <tr><td>Curso inteiro: 1.500 horas-aula, A1 ao B2</td><td class="nao">Não</td><td class="sim">Sim</td></tr>
+        <tr><td>Todos os 8 simulados B2, modo prova e treino</td><td class="nao">1 de 8</td><td class="sim">8 de 8</td></tr>
+        <tr><td>Avaliação final e certificado de conclusão do app de cada nível</td><td class="nao">Não</td><td class="sim">Sim</td></tr>
+        <tr><td>Funciona offline, sem cadastro</td><td class="sim">Sim</td><td class="sim">Sim</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="teste-antes">
+  <div class="wrap">
+    <span class="kicker">Sem risco</span>
+    <h2>Teste antes de pagar</h2>
+    <p class="lead">Não pedimos que você acredite na nossa palavra. Experimente o app e decida depois.</p>
+    <ol class="teste">
+      <li><b>Grátis para sempre</b>O primeiro módulo de cada nível (A1, A2, B1 e B2) e o Simulado B2 nº 1 completo.</li>
+      <li><b>7 dias grátis no Premium</b>Na primeira assinatura, você usa o curso inteiro e os 8 simulados sem pagar.</li>
+      <li><b>Cancela quando quiser</b>A cobrança é feita pela Apple. Para cancelar: Ajustes do iPhone, seu nome, Assinaturas. Dica: coloque um lembrete para o 5º dia do teste.</li>
+    </ol>
+    <div class="cta-box">
+      <a class="btn azul" data-cta href="https://apps.apple.com/app/idSEU_ID">Começar grátis</a>
+      <p class="aviso-android esc so-android">Por enquanto o app é só para iPhone e iPad.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="precos">
+  <div class="wrap">
+    <span class="kicker">Preços do Premium</span>
+    <h2>7 dias grátis para experimentar tudo</h2>
+    <p class="lead">Na primeira assinatura você usa o Premium completo por 7 dias sem pagar. A cobrança é feita pela Apple e você cancela quando quiser nos ajustes da sua conta Apple.</p>
+    <div class="planos so-br">
+      <div class="plano destaque">
+        <span class="tag">Melhor custo</span>
+        <h3>Anual</h3>
+        <div class="preco">R$ 199,90 <small>por ano</small></div>
+        <p>Equivale a cerca de <b>R$ 16,66 por mês</b>. Você paga R$ 158,90 a menos por ano do que no plano mensal.</p>
+        <ul><li>7 dias grátis na primeira assinatura</li><li>Tempo para ir do A1 ao B2 com calma</li></ul>
+      </div>
+      <div class="plano">
+        <h3>Mensal</h3>
+        <div class="preco">R$ 29,90 <small>por mês</small></div>
+        <p>Para quem quer começar com um compromisso menor.</p>
+        <ul><li>7 dias grátis na primeira assinatura</li><li>Cancele quando quiser</li></ul>
+      </div>
+    </div>
+    <p class="nota-preco so-br">Preços no Brasil. Em outros países, a App Store mostra o preço na sua moeda.</p>
+    <div class="ancora so-br">
+      <p><b>Para comparar:</b> o plano anual sai por menos de R$ 17 por mês. Só a taxa de uma prova de proficiência de alemão de nível B1 ou B2 no Brasil passa de R$ 1.300.¹ Treinar antes, com simulados, ajuda a chegar ao dia da prova sabendo o formato.</p>
+      <p class="nota">¹ Taxas divulgadas pelo Goethe-Institut em São Paulo (prova B2, R$ 1.660) e em Porto Alegre (prova B1, R$ 1.335), consulta de 9/12/2026. Os valores mudam; confira na instituição. O app Alemão Offline não tem ligação com o Goethe-Institut nem com outras instituições que aplicam provas, e não substitui a prova oficial.</p>
+    </div>
+    <p class="preco-ext so-ext">7 dias grátis, depois plano mensal ou anual no preço da sua loja.</p>
+    <div class="cta-box" style="margin-top:24px">
+      <a class="btn" data-cta href="https://apps.apple.com/app/idSEU_ID">Baixar grátis e testar 7 dias</a>
+      <p class="aviso-android esc so-android">Por enquanto o app é só para iPhone e iPad.</p>
+      <p class="sob-btn esc">A assinatura é feita dentro do app. Se você não cancelar até o fim dos 7 dias, a Apple cobra o plano escolhido.</p>
+    </div>
+    <p class="dica"><b>Dica:</b> ao começar o teste grátis, coloque um lembrete no celular para o 5º dia. Assim você decide com calma se continua, antes de qualquer cobrança.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <span class="kicker">Perguntas frequentes</span>
+    <h2>Dúvidas comuns</h2>
+    <div class="faq">
+      <details><summary>Preciso de internet para estudar?</summary>
+        <p>Não. Depois de baixar o app, todas as aulas, áudios, exercícios e simulados funcionam 100% offline. Você só precisa de internet para baixar o app e para assinar.</p></details>
+      <details><summary>Funciona no Android?</summary>
+        <p>Ainda não. Por enquanto o app existe só para iPhone e iPad.</p></details>
+      <details><summary>Eu nunca estudei alemão. Consigo acompanhar?</summary>
+        <p>Sim. O curso começa do zero no A1 e todas as explicações são em português. O áudio é em alemão, para você acostumar o ouvido desde o início.</p></details>
+      <details><summary>O app dá certificado oficial?</summary>
+        <p>Não. Ao terminar cada nível com nota 7 ou mais na avaliação final, você recebe um certificado de conclusão do app, em PDF. Ele não substitui um certificado oficial de proficiência. Para visto, reconhecimento de diploma ou universidade, você precisa fazer a prova em uma instituição aplicadora reconhecida. O app ajuda você a se preparar, com os simulados no formato da prova B2.</p></details>
+      <details><summary>Os simulados são iguais à prova real?</summary>
+        <p>Eles seguem o formato das provas de proficiência B2, com as partes Lesen, Hören, Schreiben e Sprechen. O app não tem ligação com as instituições que aplicam as provas.</p></details>
+      <details><summary>Como funciona o teste grátis de 7 dias?</summary>
+        <p>Quem assina pela primeira vez usa o Premium por 7 dias sem pagar. Se não cancelar antes do fim do período, a Apple cobra o plano escolhido (mensal ou anual).</p></details>
+      <details><summary>Como cancelo a assinatura?</summary>
+        <p>No iPhone, abra Ajustes, toque no seu nome, depois em Assinaturas, escolha Alemão Offline e toque em Cancelar assinatura. Você continua com o Premium até o fim do período já pago.</p></details>
+      <details><summary>O que vocês fazem com os meus dados?</summary>
+        <p>Nada, porque o app não coleta dados. Não existe cadastro, e o seu progresso fica salvo só no seu aparelho. Esta página também não usa cookies nem rastreadores. Detalhes na <a href="https://joaoassuncao19869.github.io/sprachwerk-apps/privacidade.html">política de privacidade</a>.</p></details>
+      <details><summary>Posso usar no iPhone e no iPad?</summary>
+        <p>Sim, o app funciona nos dois.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="baixar">
+  <div class="wrap">
+    <img class="ic" src="img/icone.png" alt="" width="84" height="84" loading="lazy">
+    <h2>Sua primeira aula de alemão pode ser hoje</h2>
+    <p class="lead">Baixe grátis, faça o primeiro módulo e o Simulado B2 nº 1 sem pagar nada. Quando quiser o curso completo, são 7 dias grátis no Premium.</p>
+    <div class="cta-box">
+      <a class="btn" data-cta href="https://apps.apple.com/app/idSEU_ID">Baixar grátis na App Store</a>
+      <p class="sob-btn">Para iPhone e iPad. Sem cadastro. Funciona sem internet.</p>
+      <p class="aviso-android so-android">Por enquanto o app é só para iPhone e iPad. Abra esta página num iPhone ou iPad para baixar.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Links do site">
+      <a href="https://joaoassuncao19869.github.io/sprachwerk-apps/">Site</a>
+      <a href="https://joaoassuncao19869.github.io/sprachwerk-apps/privacidade.html">Privacidade</a>
+      <a href="https://joaoassuncao19869.github.io/sprachwerk-apps/termos.html">Termos de uso</a>
+      <a href="https://joaoassuncao19869.github.io/sprachwerk-apps/suporte.html">Suporte</a>
+      <a href="mailto:kaufwelt.europe@gmail.com">kaufwelt.europe@gmail.com</a>
+    </nav>
+    <p>Goethe-Institut, telc, TestDaF e ÖSD são marcas de seus respectivos donos. O app Alemão Offline não tem ligação com essas instituições, não é aprovado por elas e não emite certificados oficiais. Os simulados seguem o formato público das provas de nível B2.</p>
+    <p>App Store é marca da Apple Inc. A disponibilidade muda de país para país: se o app não aparecer na App Store do seu país, ele ainda não chegou aí.</p>
+    <p>© 2026 Sprachwerk Apps</p>
+  </div>
+</footer>
+
+<div class="fixa" id="fixa" aria-hidden="true">
+  <div class="txt"><b>Alemão Offline</b>7 dias grátis no Premium</div>
+  <a class="btn" data-cta href="https://apps.apple.com/app/idSEU_ID" tabindex="-1">Baixar grátis</a>
+</div>
+
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+
+  /* Variações do título por público: alemao.html?p=enfermagem */
+  var VARIACOES = {
+    enfermagem: {t:"Alemão para enfermagem: do zero ao B2, explicado em português", s:"O reconhecimento do diploma na Alemanha costuma pedir B2. Estude A1, A2, B1 e B2 no iPhone, com aulas curtas, áudio em alemão e simulados no formato B2, sem internet."},
+    ausbildung: {t:"Chegue ao B1 para a Ausbildung, estudando em português", s:"O visto de formação profissional normalmente pede B1. Curso completo do zero, com aulas de até 15 minutos que funcionam sem internet."},
+    chancenkarte:{t:"Mais pontos na Chancenkarte com o seu alemão", s:"A Chancenkarte pede A1 e dá pontos pelo A2, B1 e B2. Estude do zero ao B2, explicado em português e sem internet."},
+    morar:      {t:"Vai morar fora? Aprenda alemão do zero ao B2", s:"Alemanha, Áustria ou Suíça: trabalho, moradia e saúde em alemão padrão, explicados em português. Na Alemanha, residência permanente e naturalização pedem B1."},
+    prova:      {t:"Prepare-se para a prova B2 com 8 simulados completos", s:"Lesen, Hören, Schreiben e Sprechen com cronômetro, como no dia da prova, e correção em português no modo treino. O Simulado nº 1 é grátis."},
+    iniciante:  {t:"Aprenda alemão do zero, explicado em português", s:"15 minutos por dia, sem internet e sem cadastro. Do primeiro \"Hallo\" até o B2."}
+  };
+  var p = (q.get("p") || "").toLowerCase();
+  var html = document.documentElement;
+
+  /* Versão internacional: quem não usa o navegador em pt-BR, ou chega
+     com ?r=ext (anúncios do exterior), não vê preços em R$. */
+  var lang = (navigator.language || "").toLowerCase();
+  var ext = q.get("r") === "ext" || lang.indexOf("pt-br") !== 0;
+  if (ext) {
+    html.classList.add("ext");
+    document.querySelectorAll("[data-ext]").forEach(function(el){ el.textContent = el.getAttribute("data-ext"); });
+  }
+
+  /* Android: o app ainda não existe para Android. Mostra a faixa de aviso
+     e esconde os botões da App Store (para ninguém cair numa página quebrada). */
+  if (/Android/i.test(navigator.userAgent || "")) {
+    html.classList.add("android");
+    var cp = document.getElementById("copiar-link");
+    if (cp) cp.addEventListener("click", function(){
+      var url = location.href;
+      function ok(){ cp.textContent = "Link copiado"; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(ok, function(){ window.prompt("Copie o link:", url); });
+      } else { window.prompt("Copie o link:", url); }
+    });
+  }
+
+  if (VARIACOES[p]) {
+    document.getElementById("titulo-heroi").textContent = VARIACOES[p].t;
+    document.getElementById("sub-heroi").textContent = VARIACOES[p].s;
+  }
+
+  /* Monta o link da App Store com ct= (campanha), pt= (provedor) e
+     ppid= (página de produto personalizada, só se estiver preenchida no PPID) */
+  function limpa(v){ return (v || "").replace(/[^A-Za-z0-9_.\-]/g, "").slice(0, 40); }
+  var ctUrl = limpa(q.get("ct"));
+  var pt = limpa(q.get("pt")) || limpa(PROVIDER_TOKEN);
+  function monta(ct, publico){
+    var link = LINK_APP_STORE;
+    try {
+      var u = new URL(LINK_APP_STORE);
+      if (pt) u.searchParams.set("pt", pt);
+      u.searchParams.set("ct", ct);
+      if (pt) u.searchParams.set("mt", "8");
+      var pp = (typeof PPID === "object" && PPID && PPID[publico]) ? String(PPID[publico]).replace(/[^A-Za-z0-9\-]/g, "") : "";
+      if (pp) u.searchParams.set("ppid", pp);
+      link = u.toString();
+    } catch (e) {}
+    document.querySelectorAll("[data-cta]").forEach(function(a){ a.href = link; });
+  }
+  monta(ctUrl || (VARIACOES[p] ? "lp_" + p : "lp_direto"), p);
+
+  /* Quiz de 3 perguntas (meta, nível atual, prazo). Mostra "Seu caminho: A1 → B1"
+     usando só os níveis reais do curso (A1, A2, B1, B2) e leva ao trecho certo.
+     A meta muda o ct para lp_quiz_<meta> (ou <ct>_q_<meta> se o endereço já tinha ct=)
+     e escolhe a página personalizada (PPID) daquela meta. Se o endereço tem ?p=,
+     a meta já vem marcada e o quiz começa na pergunta 2. Não usa cookies nem guarda nada. */
+  var quiz = document.getElementById("quiz");
+  if (quiz) {
+    quiz.hidden = false;
+    var NIV = ["A1","A2","B1","B2"];
+    var META = {
+      iniciante: {alvo:"A2", sec:"iniciante", nome:"começar do zero",
+        txt:"Comece pelo módulo 1, que é grátis. Aulas de até 15 minutos, tudo explicado em português. Depois do A2, o curso segue em ordem até o B2."},
+      prova: {alvo:"B2", sec:"simulados", destaque:"prova", nome:"prova B1 ou B2",
+        txt:"Os 8 simulados seguem o formato da prova B2 (Lesen, Hören, Schreiben, Sprechen). Faça o Simulado nº 1 inteiro grátis para ver onde você está."},
+      enfermagem: {alvo:"B2", sec:"enfermagem", nome:"enfermagem e saúde",
+        txt:"O reconhecimento do diploma de enfermagem na Alemanha costuma pedir B2, e programas costumam pedir B1 antes de ir."},
+      ausbildung: {alvo:"B1", sec:"ausbildung", destaque:"ausbildung chancenkarte", nome:"Ausbildung e Chancenkarte",
+        txt:"O visto de Ausbildung normalmente pede B1. Na Chancenkarte, A2, B1 e B2 somam pontos."},
+      morar: {alvo:"B1", sec:"morar", nome:"morar fora",
+        txt:"Na Alemanha, residência permanente e naturalização pedem B1. O app ensina o alemão padrão, usado no trabalho, nos documentos e nas provas."}
+    };
+    var PRAZO = {
+      curto:"Com prazo curto, o melhor é começar hoje e estudar um pouco todo dia. O painel de progresso mostra quanto falta.",
+      medio:"Uma aula curta por dia já cria o ritmo. O painel de progresso mostra quanto falta para a meta.",
+      longo:"Sem pressa: siga o curso em ordem, no seu ritmo, e acompanhe tudo no painel."
+    };
+    var DE_P = {iniciante:"iniciante", prova:"prova", enfermagem:"enfermagem", ausbildung:"ausbildung", chancenkarte:"ausbildung", morar:"morar"};
+    var resp = {}, ordem = ["meta","nivel","prazo"];
+    var passos = quiz.querySelectorAll(".quiz-q");
+    var res = document.getElementById("quiz-res");
+    var voltar = document.getElementById("quiz-voltar");
+    var status = document.getElementById("quiz-status");
+    var passoTxt = document.getElementById("quiz-passo");
+    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var atual = 0, inicio = 0;
+
+    function marcaCt(meta){
+      if (ctUrl) { monta(DE_P[p] === meta ? ctUrl : limpa(ctUrl + "_q_" + meta), meta); }
+      else { monta("lp_quiz_" + meta, meta); }
+    }
+    function mostra(i, foco){
+      atual = i;
+      passos.forEach(function(q, k){ q.hidden = k !== i; });
+      res.hidden = i < 3;
+      voltar.hidden = i <= inicio;
+      if (i < 3) {
+        passoTxt.textContent = (i === 1 && inicio === 1 ? "Objetivo: " + META[resp.meta].nome + ". " : "") + "Pergunta " + (i + 1) + " de 3";
+        var h = passos[i].querySelector("h2");
+        if (foco && h) { h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+      } else {
+        passoTxt.textContent = "Seu resultado";
+        resultado();
+        if (foco) document.getElementById("quiz-caminho").focus({preventScroll:true});
+      }
+    }
+    function resultado(){
+      var m = META[resp.meta], ini = NIV.indexOf(resp.nivel), fim = NIV.indexOf(m.alvo);
+      if (ini < 0) ini = 0;
+      if (fim <= ini) fim = Math.min(ini + 1, 3);
+      if (ini === 3) fim = 3;
+      var cam = NIV.slice(ini, fim + 1).join(" → ");
+      document.getElementById("quiz-caminho").textContent = "Seu caminho: " + cam;
+      var extra = (fim < 3) ? " Se quiser, continue até o B2 no mesmo app." : "";
+      document.getElementById("quiz-txt").textContent = m.txt + " " + PRAZO[resp.prazo] + extra;
+      var ir = document.getElementById("quiz-ir");
+      ir.href = "#" + m.sec;
+      ir.textContent = "Ver o trecho de " + m.nome;
+      document.querySelectorAll(".pub.escolhido").forEach(function(x){ x.classList.remove("escolhido"); });
+      (m.destaque || m.sec).split(" ").forEach(function(id){ var el = document.getElementById(id); if (el && el.classList.contains("pub")) el.classList.add("escolhido"); });
+      if (status) status.textContent = "Pronto. " + document.getElementById("quiz-caminho").textContent + ".";
+    }
+    passos.forEach(function(q, k){
+      q.querySelectorAll("button[data-v]").forEach(function(b){
+        b.addEventListener("click", function(){
+          var chave = ordem[k];
+          resp[chave] = b.getAttribute("data-v");
+          q.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          if (chave === "meta") marcaCt(resp.meta);
+          mostra(k + 1, true);
+        });
+      });
+    });
+    voltar.addEventListener("click", function(){ if (atual > inicio) mostra(atual - 1, true); });
+    document.getElementById("quiz-ir").addEventListener("click", function(e){
+      var id = this.getAttribute("href").slice(1), el = document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({behavior: calmo ? "auto" : "smooth", block: "start"});
+      var h = el.querySelector("h3, h2");
+      if (h) { h.setAttribute("tabindex","-1"); h.focus({preventScroll: true}); }
+    });
+    if (DE_P[p]) {
+      resp.meta = DE_P[p];
+      var bm = passos[0].querySelector('button[data-v="' + resp.meta + '"]');
+      if (bm) bm.setAttribute("aria-pressed","true");
+      inicio = 1;
+      mostra(1, false);
+    } else {
+      mostra(0, false);
+    }
+  }
+
+  /* Desafio de Ano Novo: some sozinho a partir de 1/2/2027 */
+  var desafio = document.getElementById("desafio");
+  if (desafio && Date.now() >= new Date(2027, 1, 1).getTime()) desafio.hidden = true;
+
+  /* Barra fixa no celular: aparece depois do herói, some no CTA final */
+  var fixa = document.getElementById("fixa");
+  if ("IntersectionObserver" in window) {
+    var vis = {};
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ vis[e.target.id] = e.isIntersecting; });
+      var on = !vis.topo && !vis.baixar;
+      fixa.classList.toggle("on", on);
+      fixa.setAttribute("aria-hidden", on ? "false" : "true");
+    });
+    io.observe(document.getElementById("topo"));
+    io.observe(document.getElementById("baixar"));
+  }
+})();
+</script>
+</body>
+</html>
