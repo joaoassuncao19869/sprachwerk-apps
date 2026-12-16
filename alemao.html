@@ -40,6 +40,10 @@ const PPID = { iniciante:"", prova:"", enfermagem:"" };
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://joaoassuncao19869.github.io/sprachwerk-apps/alemao.html">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://joaoassuncao19869.github.io/sprachwerk-apps/alemao.html">
+<link rel="alternate" hreflang="pt" href="https://joaoassuncao19869.github.io/sprachwerk-apps/alemao.html">
+<link rel="alternate" hreflang="en" href="https://joaoassuncao19869.github.io/sprachwerk-apps/en/german.html">
+<link rel="alternate" hreflang="x-default" href="https://joaoassuncao19869.github.io/sprachwerk-apps/en/german.html">
 <link rel="icon" href="img/icone.png">
 <link rel="apple-touch-icon" href="img/icone.png">
 <style>
@@ -303,6 +307,16 @@ html.ext .so-ext{display:block}
 .faixa-android{display:none;background:var(--ouro);color:#231b00;padding:12px 20px;font-weight:700;text-align:center;font-size:16px}
 .faixa-android button{font:inherit;font-size:14px;margin-left:8px;padding:6px 12px;border-radius:999px;border:2px solid #231b00;background:transparent;color:#231b00;cursor:pointer;min-height:36px}
 .so-android{display:none}
+.faixa-en{display:none;background:var(--azul-esc);color:#fff;padding:10px 20px;text-align:center;font-size:15px}
+.faixa-en a{color:var(--ouro);font-weight:700}
+html.nao-pt .faixa-en{display:block}
+.ritmo{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.ritmo li{background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:16px 18px 14px 70px;position:relative}
+.ritmo li b{display:block;font-size:17px;margin-bottom:2px}
+.ritmo li i{position:absolute;left:18px;top:16px;width:38px;height:38px;border-radius:10px;background:var(--azul);color:#fff;font-style:normal;font-weight:800;font-size:20px;display:grid;place-items:center}
+.modulo0{margin-top:22px;background:var(--ouro-suave);border-radius:var(--raio);padding:20px}
+.modulo0 h3{margin-bottom:6px}
+@media (min-width:860px){.ritmo{grid-template-columns:repeat(5,1fr)}.ritmo li{padding:62px 16px 16px}.ritmo li i{top:14px;left:16px}}
 html.android .faixa-android{display:block}
 html.android .so-android{display:block}
 html.android [data-cta],html.android .fixa{display:none!important}
@@ -454,6 +468,14 @@ html.android [data-cta],html.android .fixa{display:none!important}
    },
    {
     "@type": "Question",
+    "name": "Dá para estudar com as explicações em inglês?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Sim. O curso inteiro, do A1 ao B2, e os simulados também têm explicações em inglês. Dá para trocar entre português e inglês quando quiser, dentro do app. Para quem não fala português, existe a página em inglês."
+    }
+   },
+   {
+    "@type": "Question",
     "name": "Posso usar no iPhone e no iPad?",
     "acceptedAnswer": {
      "@type": "Answer",
@@ -468,6 +490,8 @@ html.android [data-cta],html.android .fixa{display:none!important}
 <body>
 
 <div class="faixa-android" role="status">Por enquanto o app é só para iPhone e iPad. <button type="button" id="copiar-link">Copiar o link para abrir no iPhone</button></div>
+
+<div class="faixa-en" lang="en">German Offline also teaches German with explanations in English. <a href="en/german.html">See the English page</a></div>
 
 <header class="heroi" id="topo">
   <div class="wrap">
@@ -488,7 +512,7 @@ html.android [data-cta],html.android .fixa{display:none!important}
         </ul>
         <div class="cta-box">
           <a class="btn" data-cta href="https://apps.apple.com/app/id6842768637">Baixar grátis na App Store</a>
-          <p class="sob-btn">Grátis para baixar. Primeiro módulo de cada nível e um simulado B2 completo liberados. Para iPhone e iPad.</p>
+          <p class="sob-btn">Grátis para baixar. Módulo 0 do método, primeiro módulo de cada nível e um simulado B2 completo liberados. Para iPhone e iPad.</p>
           <p class="aviso-android so-android">Por enquanto o app é só para iPhone e iPad. Abra esta página num iPhone ou iPad para baixar.</p>
         </div>
         <div class="quiz" id="quiz" hidden role="group" aria-labelledby="quiz-titulo">
@@ -657,6 +681,28 @@ html.android [data-cta],html.android .fixa{display:none!important}
   </div>
 </section>
 
+<section id="metodo" aria-labelledby="metodo-titulo">
+  <div class="wrap">
+    <span class="kicker">O método do app</span>
+    <h2 id="metodo-titulo">Protocolo Aprovado: o método para não parar no meio do caminho</h2>
+    <p class="lead">Quem aprende um idioma é quem mantém o ritmo, não quem tem talento. Por isso cada aula segue o ciclo RITMO, e o app ajuda você a organizar a semana.</p>
+    <ol class="ritmo">
+      <li><i aria-hidden="true">R</i><b>Recuperar</b>Tente lembrar antes de ver a resposta. As palavras voltam na hora certa, com revisão espaçada.</li>
+      <li><i aria-hidden="true">I</i><b>Input</b>Ouça e leia no seu nível, com áudio em alemão.</li>
+      <li><i aria-hidden="true">T</i><b>Treinar a forma</b>Uma regra por vez, explicada em português, com o erro típico de quem fala português.</li>
+      <li><i aria-hidden="true">M</i><b>Me expressar</b>Fale e escreva, e compare com o modelo.</li>
+      <li><i aria-hidden="true">O</i><b>Organizar</b>Dias e horário de estudo, lembretes no celular e simulados marcados na agenda.</li>
+    </ol>
+    <div class="modulo0">
+      <h3>Comece pelo Módulo 0, grátis</h3>
+      <p>Cinco aulas curtas de "Aprenda a aprender". Elas montam a sua trilha (objetivo, nível, minutos por dia e data da prova) e a sua semana de estudo, com lembretes.</p>
+      <a class="btn azul" data-cta href="https://apps.apple.com/app/id6842768637">Fazer o Módulo 0 grátis</a>
+      <p class="aviso-android esc so-android">Por enquanto o app é só para iPhone e iPad.</p>
+    </div>
+    <p class="nota">Disponível na versão mais recente do app. O método ajuda a manter a rotina; ele não promete prazo nem aprovação.</p>
+  </div>
+</section>
+
 <section id="objecoes">
   <div class="wrap">
     <span class="kicker">Por que este e não outro app</span>
@@ -764,6 +810,7 @@ html.android [data-cta],html.android .fixa{display:none!important}
     <table class="tabela">
       <thead><tr><th scope="col">O que você recebe</th><th scope="col">Grátis</th><th scope="col">Premium</th></tr></thead>
       <tbody>
+        <tr><td>Módulo 0 do Protocolo Aprovado (5 aulas de "Aprenda a aprender")</td><td class="sim">Sim</td><td class="sim">Sim</td></tr>
         <tr><td>Primeiro módulo de cada nível (A1, A2, B1, B2)</td><td class="sim">Sim</td><td class="sim">Sim</td></tr>
         <tr><td>Simulado B2 nº 1 completo</td><td class="sim">Sim</td><td class="sim">Sim</td></tr>
         <tr><td>Curso inteiro: 1.500 horas-aula, A1 ao B2</td><td class="nao">Não</td><td class="sim">Sim</td></tr>
@@ -781,7 +828,7 @@ html.android [data-cta],html.android .fixa{display:none!important}
     <h2>Teste antes de pagar</h2>
     <p class="lead">Não pedimos que você acredite na nossa palavra. Experimente o app e decida depois.</p>
     <ol class="teste">
-      <li><b>Grátis para sempre</b>O primeiro módulo de cada nível (A1, A2, B1 e B2) e o Simulado B2 nº 1 completo.</li>
+      <li><b>Grátis para sempre</b>O Módulo 0 do método, o primeiro módulo de cada nível (A1, A2, B1 e B2) e o Simulado B2 nº 1 completo.</li>
       <li><b>7 dias grátis no Premium</b>Na primeira assinatura, você usa o curso inteiro e os 8 simulados sem pagar.</li>
       <li><b>Cancela quando quiser</b>A cobrança é feita pela Apple. Para cancelar: Ajustes do iPhone, seu nome, Assinaturas. Dica: coloque um lembrete para o 5º dia do teste.</li>
     </ol>
@@ -848,6 +895,8 @@ html.android [data-cta],html.android .fixa{display:none!important}
         <p>No iPhone, abra Ajustes, toque no seu nome, depois em Assinaturas, escolha Alemão Offline e toque em Cancelar assinatura. Você continua com o Premium até o fim do período já pago.</p></details>
       <details><summary>O que vocês fazem com os meus dados?</summary>
         <p>Nada, porque o app não coleta dados. Não existe cadastro, e o seu progresso fica salvo só no seu aparelho. Esta página também não usa cookies nem rastreadores. Detalhes na <a href="https://joaoassuncao19869.github.io/sprachwerk-apps/privacidade.html">política de privacidade</a>.</p></details>
+      <details><summary>Dá para estudar com as explicações em inglês?</summary>
+        <p>Sim. O curso inteiro, do A1 ao B2, e os simulados também têm explicações em inglês. Dá para trocar entre português e inglês quando quiser, dentro do app. Para quem não fala português, existe a <a href="en/german.html" lang="en">página em inglês</a>.</p></details>
       <details><summary>Posso usar no iPhone e no iPad?</summary>
         <p>Sim, o app funciona nos dois.</p></details>
     </div>
@@ -878,6 +927,7 @@ html.android [data-cta],html.android .fixa{display:none!important}
       <a href="https://joaoassuncao19869.github.io/sprachwerk-apps/privacidade.html">Privacidade</a>
       <a href="https://joaoassuncao19869.github.io/sprachwerk-apps/termos.html">Termos de uso</a>
       <a href="https://joaoassuncao19869.github.io/sprachwerk-apps/suporte.html">Suporte</a>
+      <a href="https://joaoassuncao19869.github.io/sprachwerk-apps/en/german.html" lang="en" hreflang="en">English</a>
       <a href="mailto:kaufwelt.europe@gmail.com">kaufwelt.europe@gmail.com</a>
     </nav>
     <p>Goethe-Institut, telc, TestDaF e ÖSD são marcas de seus respectivos donos. O app Alemão Offline não tem ligação com essas instituições, não é aprovado por elas e não emite certificados oficiais. Os simulados seguem o formato público das provas de nível B2.</p>
@@ -911,6 +961,7 @@ html.android [data-cta],html.android .fixa{display:none!important}
      com ?r=ext (anúncios do exterior), não vê preços em R$. */
   var lang = (navigator.language || "").toLowerCase();
   var ext = q.get("r") === "ext" || lang.indexOf("pt-br") !== 0;
+  if (lang && lang.indexOf("pt") !== 0) html.classList.add("nao-pt");
   if (ext) {
     html.classList.add("ext");
     document.querySelectorAll("[data-ext]").forEach(function(el){ el.textContent = el.getAttribute("data-ext"); });
