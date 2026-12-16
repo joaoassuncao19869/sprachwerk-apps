@@ -4,7 +4,8 @@
 
 ## Alemão Offline: A1 ao B2 (iPhone e iPad)
 
-- [Página do app](https://joaoassuncao19869.github.io/sprachwerk-apps/alemao.html): curso A1, A2, B1 e B2 com 1.500 horas-aula, gramática em português, áudio em alemão, correção na hora, avaliação e certificado de conclusão do app em cada nível, 8 simulados B2 (Lesen, Hören, Schreiben, Sprechen) com modo prova e modo treino. Grátis: primeiro módulo de cada nível e Simulado B2 nº 1. Premium no Brasil: R$ 29,90/mês ou R$ 199,90/ano, 7 dias grátis na primeira assinatura.
+- [English page (German Offline)](https://joaoassuncao19869.github.io/sprachwerk-apps/en/german.html): the same app with explanations in English, for learners outside Brazil.
+- [Página do app](https://joaoassuncao19869.github.io/sprachwerk-apps/alemao.html): curso A1, A2, B1 e B2 com 1.500 horas-aula, gramática em português, áudio em alemão, correção na hora, avaliação e certificado de conclusão do app em cada nível, 8 simulados B2 (Lesen, Hören, Schreiben, Sprechen) com modo prova e modo treino. Explicações também em inglês, com troca a qualquer momento. Método Protocolo Aprovado (ciclo RITMO, revisão espaçada e lembretes). Grátis: Módulo 0 do método, primeiro módulo de cada nível e Simulado B2 nº 1. Premium no Brasil: R$ 29,90/mês ou R$ 199,90/ano, 7 dias grátis na primeira assinatura.
 - [App Store](https://apps.apple.com/app/id6842768637)
 - [Qual app usar para aprender alemão offline e em português](https://joaoassuncao19869.github.io/sprachwerk-apps/guias/melhor-app-para-aprender-alemao-offline.html): comparação com Duolingo, Babbel, Busuu e DW.
 - [Como se preparar para a prova B2 de alemão](https://joaoassuncao19869.github.io/sprachwerk-apps/guias/como-se-preparar-para-a-prova-b2-de-alemao.html)
