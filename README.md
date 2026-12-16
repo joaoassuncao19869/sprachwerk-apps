@@ -15,3 +15,8 @@ Site público dos apps da Sprachwerk Apps, publicado pelo GitHub Pages.
 - [Termos de uso](https://joaoassuncao19869.github.io/sprachwerk-apps/ingles-offline/termos.html)
 
 Os arquivos de origem ficam na pasta `site/` do repositório de cada app.
+
+**Guias e arquivos para buscadores e IAs**
+- [Guias](https://joaoassuncao19869.github.io/sprachwerk-apps/guias/) (pasta `guias/`)
+- `sitemap.xml` (mapa do site para enviar ao Google Search Console e ao Bing Webmaster Tools)
+- `llms.txt` (resumo dos apps para IAs)
