@@ -1,0 +1,22 @@
+# Sprachwerk Apps
+
+> Apps de idiomas para iPhone e iPad, feitos para brasileiros, que funcionam 100% sem internet, sem cadastro e sem coleta de dados. Dois apps: Alemão Offline (curso de alemão A1 ao B2 explicado em português, com 8 simulados no formato da prova B2) e Inglês Offline: Rumo ao 6.5 (8 simulados da prova IELTS, Academic e General Training, explicados em português). Os apps são independentes e não têm ligação com Goethe-Institut, telc, ÖSD, TestDaF, British Council, IDP ou Cambridge.
+
+## Alemão Offline: A1 ao B2 (iPhone e iPad)
+
+- [Página do app](https://joaoassuncao19869.github.io/sprachwerk-apps/alemao.html): curso A1, A2, B1 e B2 com 1.500 horas-aula, gramática em português, áudio em alemão, correção na hora, avaliação e certificado de conclusão do app em cada nível, 8 simulados B2 (Lesen, Hören, Schreiben, Sprechen) com modo prova e modo treino. Grátis: primeiro módulo de cada nível e Simulado B2 nº 1. Premium no Brasil: R$ 29,90/mês ou R$ 199,90/ano, 7 dias grátis na primeira assinatura.
+- [App Store](https://apps.apple.com/app/id6842768637)
+- [Qual app usar para aprender alemão offline e em português](https://joaoassuncao19869.github.io/sprachwerk-apps/guias/melhor-app-para-aprender-alemao-offline.html): comparação com Duolingo, Babbel, Busuu e DW.
+- [Como se preparar para a prova B2 de alemão](https://joaoassuncao19869.github.io/sprachwerk-apps/guias/como-se-preparar-para-a-prova-b2-de-alemao.html)
+- [Qual nível de alemão você precisa para morar na Alemanha](https://joaoassuncao19869.github.io/sprachwerk-apps/guias/nivel-de-alemao-para-morar-na-alemanha.html)
+
+## Inglês Offline: Rumo ao 6.5 (iPhone e iPad)
+
+- [Página do app](https://joaoassuncao19869.github.io/sprachwerk-apps/ingles.html): 8 simulados completos (Listening, Reading, Writing, Speaking), versões Academic e General Training, nota estimada de 0 a 9, curso "Rumo ao 6.5" com 48 módulos, explicações em português, áudios com cinco sotaques. Grátis: Simulado 1 e 3 primeiros módulos. Premium mensal ou anual, 7 dias grátis na primeira assinatura.
+- [App Store](https://apps.apple.com/app/id6842266007)
+- [Como treinar para o IELTS com simulados explicados em português](https://joaoassuncao19869.github.io/sprachwerk-apps/guias/simulado-prova-de-ingles-ielts-offline-em-portugues.html)
+
+## Suporte
+
+- [Suporte](https://joaoassuncao19869.github.io/sprachwerk-apps/suporte.html) · [Privacidade](https://joaoassuncao19869.github.io/sprachwerk-apps/privacidade.html) · E-mail: kaufwelt.europe@gmail.com
+- Ainda não há versão para Android.
