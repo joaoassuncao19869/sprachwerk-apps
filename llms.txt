@@ -10,6 +10,14 @@
 - [Qual app usar para aprender alemão offline e em português](https://joaoassuncao19869.github.io/sprachwerk-apps/guias/melhor-app-para-aprender-alemao-offline.html): comparação com Duolingo, Babbel, Busuu e DW.
 - [Como se preparar para a prova B2 de alemão](https://joaoassuncao19869.github.io/sprachwerk-apps/guias/como-se-preparar-para-a-prova-b2-de-alemao.html)
 - [Qual nível de alemão você precisa para morar na Alemanha](https://joaoassuncao19869.github.io/sprachwerk-apps/guias/nivel-de-alemao-para-morar-na-alemanha.html)
+- [Falar alemão aumenta o salário e as oportunidades na Alemanha?](https://joaoassuncao19869.github.io/sprachwerk-apps/guias/alemao-salario-e-visto-na-alemanha.html): vagas que exigem alemão, salário mediano, Blue Card, residência permanente em 21 meses com B1, cidadania.
+
+## German Offline (English): A1 to B2, explained in English
+
+- [German Offline](https://joaoassuncao19869.github.io/sprachwerk-apps/en/german.html): the same app for English speakers. Complete German course A1, A2, B1 and B2 (1,500 modules, lessons of up to 15 minutes) with every rule explained in English (switchable to Portuguese), German audio, instant feedback, a final assessment and app completion certificate per level, and 8 full mock exams in the B2 format (Lesen, Hören, Schreiben, Sprechen) with exam mode and practice mode. Works 100% offline, no account, no data collection. Method: the Pass Protocol (RITMO cycle, spaced review, study reminders). Free: Module 0 "Learn how to learn", the first module of every level and B2 Mock Exam no. 1. Premium monthly or yearly in local currency, 7-day free trial. iPhone and iPad; not on Android yet. Not affiliated with Goethe-Institut, telc, ÖSD or TestDaF.
+- [Does speaking German help you earn more in Germany?](https://joaoassuncao19869.github.io/sprachwerk-apps/en/guides/german-for-jobs-salary-and-visa.html): jobs that require German (nursing B2, vocational training B1), median salary in Germany, Blue Card thresholds 2026, permanent residence in 21 months with B1, citizenship.
+- [How to prepare for the B2 German exam](https://joaoassuncao19869.github.io/sprachwerk-apps/en/guides/how-to-prepare-for-the-b2-german-exam.html)
+- [How to learn German offline, from A1 to B2](https://joaoassuncao19869.github.io/sprachwerk-apps/en/guides/learn-german-offline-app.html)
 
 ## Inglês Offline: Rumo ao 6.5 (iPhone e iPad)
 

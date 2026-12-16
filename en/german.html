@@ -11,7 +11,7 @@ const LINK_APP_STORE = "https://apps.apple.com/app/id6842768637";
 const PROVIDER_TOKEN = "";
 /* Optional: custom product page IDs (ppid) per audience, used when the
    page address has ?p= with the same name (e.g. ?p=exam). */
-const PPID = { beginner:"", exam:"", work:"", moving:"" };
+const PPID = { beginner:"", exam:"", work:"", moving:"", salary:"" };
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -418,6 +418,19 @@ html.android [data-cta],html.android .fixa{display:none!important}
   </div>
 </section>
 
+<section id="worth-it" aria-labelledby="worth-titulo">
+  <div class="wrap">
+    <span class="kicker">Why German pays off</span>
+    <h2 id="worth-titulo">More jobs, faster residence, better pay</h2>
+    <div class="modos">
+      <div class="modo"><h3>Jobs that require German</h3><p>Nurses need B2 for recognition of their diploma, and the vocational training visa usually asks for B1. Without German, those doors stay closed.</p></div>
+      <div class="modo"><h3>Permanent residence in 21 months</h3><p>EU Blue Card holders with B1 German can get permanent residence after 21 months instead of 27. Citizenship asks for B1.</p></div>
+      <div class="modo"><h3>Higher income</h3><p>A study published by IAB, Germany's Institute for Employment Research, linked good German to about 47% higher labour income for immigrant men.</p></div>
+    </div>
+    <p class="nota">Sources: Make it in Germany and IAB (Schuss, 2018). The study found no significant effect for women. Pay depends on your job, city and experience; the app doesn't promise a raise, a visa or a job. <a href="guides/german-for-jobs-salary-and-visa.html">See the details and sources</a>.</p>
+  </div>
+</section>
+
 <section class="alt" id="como-funciona">
   <div class="wrap">
     <span class="kicker">How it works</span>
@@ -608,6 +621,9 @@ html.android [data-cta],html.android .fixa{display:none!important}
 <footer>
   <div class="wrap">
     <nav aria-label="Site links">
+      <a href="guides/index.html">Guides</a>
+      <a href="guides/german-for-jobs-salary-and-visa.html">German, salary and visa</a>
+      <a href="guides/how-to-prepare-for-the-b2-german-exam.html">B2 exam prep</a>
       <a href="../alemao.html" lang="pt-BR" hreflang="pt-BR">Português</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms of use</a>
@@ -633,6 +649,7 @@ html.android [data-cta],html.android .fixa{display:none!important}
   /* Title variations by audience: german.html?p=exam */
   var VARIANTS = {
     beginner: {t:"Learn German from zero, explained in English", s:"15 minutes a day, offline and without an account. From your first \"Hallo\" all the way to B2."},
+    salary:   {t:"German opens jobs, speeds up your visa and can raise your pay", s:"From zero to B2, explained in English, offline. With B1, Blue Card holders can get permanent residence in 21 months; nurses need B2."},
     exam:     {t:"Get ready for your B2 German exam with 8 full mock exams", s:"Lesen, Hören, Schreiben and Sprechen with a timer, like on exam day, and corrections in English in practice mode. Mock Exam no. 1 is free."},
     work:     {t:"Reach the German level you need to work in Germany", s:"Vocational training usually asks for B1 and the Opportunity Card gives points for A2, B1 and B2. Study from zero to B2, explained in English, offline."},
     moving:   {t:"Moving to Germany? Learn German from zero to B2", s:"Germany, Austria or Switzerland: work, housing and health in standard German, explained in English. In Germany, permanent residence and citizenship ask for B1."}
