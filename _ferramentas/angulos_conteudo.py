@@ -24,6 +24,9 @@ F = {
     "jobboerse": "https://www.arbeitsagentur.de/jobsuche/",
 }
 
+GSP = "https://www.goethe.de/ins/br/pt/sta/sap/prf/gzc1.html"
+TC = "https://techcrunch.com/2026/04/22/duolingo-is-now-giving-free-users-access-to-advanced-learning-content-that-was-previously-reserved-for-paid-subs"
+
 def a(url, txt):
     return '<a href="%s" rel="noopener">%s</a>' % (url, txt)
 
@@ -333,6 +336,32 @@ PT = [
    ("O curso em inglês é o mesmo?", "Sim, o mesmo curso do A1 ao B2, com as explicações em inglês."),
    ("O áudio muda?", "Não. O áudio é sempre em alemão."),
   ]),
+ dict(slug="c1", ct="c1", img="05-prova",
+  titulo="Alemão C1: do B2 ao C1, explicado em português",
+  desc="Já chegou ao B2? Continue até o C1 com aulas explicadas em português e 12 simulados no formato da prova C1, com cronômetro. Funciona sem internet.",
+  kicker="Do B2 ao C1",
+  h1="Você já chegou ao B2. Falta um nível.",
+  lead="O mais difícil já foi. Continue até o C1 com aulas explicadas em português e 12 simulados no formato da prova C1, no iPhone e iPad, sem internet.",
+  checks=["12 simulados no formato C1, com as 4 partes", "Cada erro explicado em português", "Primeiro módulo do C1 grátis"],
+  por_que_t="Por que começar o C1 agora",
+  por_que=[
+   ("As inscrições fecham antes", "Em São Paulo, a próxima prova Goethe-Zertifikat C1 é em 19/4/2027, com inscrição até 19/3/2027 ou até acabarem as vagas. Treinar para o C1 leva semanas."),
+   ("Errar custa caro", "A prova C1 completa custa R$ 2.040 em São Paulo, e refazer uma única parte custa R$ 525. Um ano de Premium custa R$ 199,90."),
+   ("O conteúdo grátis para no B2", "Desde 2026, o conteúdo gratuito dos grandes apps de idioma vai até o B2. Aqui o curso continua até o C1, na mesma ordem e em português."),
+   ("Sem surpresa no dia", "As mesmas 4 partes da prova (Lesen, Hören, Schreiben e Sprechen), com cronômetro, antes de pagar a taxa."),
+  ],
+  fontes="Fontes: " + a(GSP, "Goethe-Institut São Paulo, Goethe-Zertifikat C1") + " (taxas e datas, consulta de 17/12/2026; confira a sua cidade) e " + a(TC, "TechCrunch, 22/4/2026") + ". Os simulados seguem o formato público das provas C1. O app não tem ligação com o Goethe-Institut nem com outras instituições aplicadoras.",
+  como=[
+   ("Curso C1 em ordem", "Módulos do C1 com a gramática avançada explicada em português e áudio em alemão."),
+   ("12 simulados C1", "Modo prova com cronômetro e gabarito no fim. Modo treino com cada erro explicado em português."),
+   ("Plano até a data", "O Módulo 0 marca os simulados na sua agenda, até o dia da prova."),
+  ],
+  aviso="Os simulados são uma preparação. O app não substitui a prova oficial, não emite certificado C1 e não promete aprovação.",
+  faq=[
+   ("O app dá certificado C1?", "Não. Ele prepara para a prova oficial e dá um certificado de conclusão do próprio app, que não é oficial. O certificado C1 vem da instituição que aplica a prova."),
+   ("Preciso começar do A1?", "Não. Escolha o C1 na tela inicial e comece pelo primeiro módulo, que é grátis."),
+   ("Os simulados C1 são iguais à prova real?", "Eles seguem o formato público das provas C1, com Lesen, Hören, Schreiben e Sprechen. O app não tem ligação com as instituições que aplicam as provas."),
+  ]),
 ]
 
 # --------------------------------------------------------------------------
@@ -640,6 +669,32 @@ EN = [
   faq=[
    ("Is the English course the same?", "Yes, the same A1 to B2 course, with explanations in English."),
    ("Does the audio change?", "No. The audio is always in German."),
+  ]),
+ dict(slug="c1", pt="c1", ct="c1", img="05-prova",
+  titulo="German C1: from B2 to C1, explained in English",
+  desc="Already at B2? Keep going to C1 with lessons explained in English and 12 timed mock exams in the C1 exam format. Works offline.",
+  kicker="From B2 to C1",
+  h1="You already reached B2. One level to go.",
+  lead="The hardest part is behind you. Keep going to C1 with lessons explained in English and 12 mock exams in the C1 format, on iPhone and iPad, offline.",
+  checks=["12 C1-format mock exams, all 4 parts", "Every mistake explained in English", "First C1 module free"],
+  por_que_t="Why start C1 now",
+  por_que=[
+   ("Registration closes early", "Exam centres usually close registration weeks before the exam date, and places can run out. Check the dates at your local centre."),
+   ("Retakes are expensive", "A C1 exam fee is often several hundred euros or more, and retaking a single module costs extra. One year of Premium costs a fraction of that."),
+   ("Free content stops at B2", "Since 2026, the free content of the big language apps goes up to B2. Here the course keeps going to C1, in the same order."),
+   ("No surprises on the day", "The same 4 parts as the exam (Lesen, Hören, Schreiben and Sprechen), timed, before you pay the fee."),
+  ],
+  fontes="Source: " + a(TC, "TechCrunch, 22 April 2026") + ". The mock exams follow the public format of C1 exams. The app is not affiliated with the Goethe-Institut or any other exam provider.",
+  como=[
+   ("C1 course in order", "C1 modules with advanced grammar explained in English and audio in German."),
+   ("12 C1 mock exams", "Exam mode with a timer and answers at the end. Practice mode with every mistake explained."),
+   ("A plan to the date", "Module 0 puts the mock exams in your calendar, up to exam day."),
+  ],
+  aviso="The mock exams are preparation. The app does not replace the official exam, does not issue a C1 certificate and does not promise a pass.",
+  faq=[
+   ("Does the app give a C1 certificate?", "No. It prepares you for the official exam and gives the app's own completion certificate, which is not official. The C1 certificate comes from the exam provider."),
+   ("Do I have to start at A1?", "No. Pick C1 on the home screen and start with the first module, which is free."),
+   ("Are the C1 mock exams like the real exam?", "They follow the public format of C1 exams, with Lesen, Hören, Schreiben and Sprechen. The app is not affiliated with any exam provider."),
   ]),
 ]
 
