@@ -6,7 +6,7 @@ Regras que todo texto aqui segue (lojas e anúncios):
 - O app NÃO emite certificado oficial. Ele prepara para a prova oficial e
   emite só um certificado de conclusão do próprio app, que não é oficial.
 - Marcas de provas (Goethe, telc, TestDaF, ÖSD) só no corpo, nunca no título.
-- Níveis: A1 ao B2 (o C1 só entra depois que a versão 1.5.0 for aprovada).
+- Níveis: A1 ao C1 (o C1 só entra depois que a versão 1.5.0 for aprovada).
 - Dados com fonte oficial e data.
 """
 
@@ -24,6 +24,9 @@ F = {
     "jobboerse": "https://www.arbeitsagentur.de/jobsuche/",
 }
 
+GSP = "https://www.goethe.de/ins/br/pt/sta/sap/prf/gzc1.html"
+TC = "https://techcrunch.com/2026/04/22/duolingo-is-now-giving-free-users-access-to-advanced-learning-content-that-was-previously-reserved-for-paid-subs"
+
 def a(url, txt):
     return '<a href="%s" rel="noopener">%s</a>' % (url, txt)
 
@@ -33,11 +36,11 @@ def a(url, txt):
 PT = [
  dict(slug="salario", ct="salario", img="07-desempenho",
   titulo="Alemão e salário: o que o idioma muda na sua renda",
-  desc="O que os dados oficiais dizem sobre alemão e salário na Alemanha, e como estudar do A1 ao B2 em português, sem internet.",
+  desc="O que os dados oficiais dizem sobre alemão e salário na Alemanha, e como estudar do A1 ao C1 em português, sem internet.",
   kicker="Alemão e salário",
   h1="O alemão pode pesar no seu salário",
-  lead="Na Alemanha, falar alemão abre vagas mais bem pagas e ajuda a crescer na carreira. Estude do A1 ao B2, explicado em português, no iPhone e sem internet.",
-  checks=["Do zero ao B2, numa ordem só", "Aulas de até 15 minutos", "Funciona offline, sem cadastro"],
+  lead="Na Alemanha, falar alemão abre vagas mais bem pagas e ajuda a crescer na carreira. Estude do A1 ao C1, explicado em português, no iPhone e sem internet.",
+  checks=["Do zero ao C1, numa ordem só", "Aulas de até 15 minutos", "Funciona offline, sem cadastro"],
   por_que_t="O que os números dizem",
   por_que=[
    ("Renda maior entre imigrantes", "Um estudo publicado pelo IAB, o instituto de pesquisa do emprego da Alemanha, ligou o bom alemão a uma renda do trabalho cerca de 47% maior entre homens imigrantes. Para as mulheres, o estudo não achou efeito significativo."),
@@ -58,10 +61,10 @@ PT = [
 
  dict(slug="oportunidades", ct="oportunidades", img="04-curso",
   titulo="Alemão abre oportunidades: vagas, estudo e formação",
-  desc="Vagas, formação profissional, faculdade e cidadania: veja o nível de alemão que cada oportunidade pede e estude do A1 ao B2 em português.",
+  desc="Vagas, formação profissional, faculdade e cidadania: veja o nível de alemão que cada oportunidade pede e estude do A1 ao C1 em português.",
   kicker="Mais oportunidades",
   h1="Mais portas abertas com o alemão",
-  lead="Trabalho, formação profissional, faculdade e mudança de país: cada oportunidade pede um nível de alemão. O app leva você do zero ao B2, em português e sem internet.",
+  lead="Trabalho, formação profissional, faculdade e mudança de país: cada oportunidade pede um nível de alemão. O app leva você do zero ao C1, em português e sem internet.",
   checks=["Veja o nível que cada caminho pede", "Explicações em português", "Comece grátis no iPhone"],
   por_que_t="O nível que costuma ser pedido",
   por_que=[
@@ -72,7 +75,7 @@ PT = [
   ],
   fontes="Fonte: " + a(F["langpdf"], "Make it in Germany") + " (portal oficial do governo alemão). As regras mudam e variam por estado e programa: confirme no órgão oficial do seu caso.",
   como=[
-   ("Comece de onde você está", "Do A1 ao B2, um nível por vez, com o primeiro módulo de cada nível grátis."),
+   ("Comece de onde você está", "Do A1 ao C1, um nível por vez, com o primeiro módulo de cada nível grátis."),
    ("Quatro habilidades", "Ouvir, ler, escrever e falar em todas as aulas, como a vida e as provas pedem."),
    ("Meta na tela inicial", "Escolha o nível que o seu plano pede e veja quanto falta."),
   ],
@@ -84,11 +87,11 @@ PT = [
 
  dict(slug="visto", ct="visto", img="01-inicio",
   titulo="Alemão para o visto: o nível que cada caminho pede",
-  desc="Chancenkarte, formação profissional, Blue Card e residência permanente: o nível de alemão que cada caminho pede, com fonte oficial. Estude do A1 ao B2 em português.",
+  desc="Chancenkarte, formação profissional, Blue Card e residência permanente: o nível de alemão que cada caminho pede, com fonte oficial. Estude do A1 ao C1 em português.",
   kicker="Alemão e visto",
   h1="Chegue ao nível de alemão que o seu visto pede",
-  lead="Muitos caminhos de visto e residência na Alemanha pedem ou valorizam o alemão. Estude do zero ao B2, explicado em português, no seu ritmo e sem internet.",
-  checks=["A1 ao B2, em ordem", "8 simulados no formato B2", "Funciona offline, sem cadastro"],
+  lead="Muitos caminhos de visto e residência na Alemanha pedem ou valorizam o alemão. Estude do zero ao C1, explicado em português, no seu ritmo e sem internet.",
+  checks=["A1 ao C1, em ordem", "8 simulados no formato B2 e 12 no formato C1", "Funciona offline, sem cadastro"],
   por_que_t="O alemão em cada caminho",
   por_que=[
    ("Chancenkarte", "Pede alemão A1 ou inglês B2 e dá pontos extras pelo alemão: A2 vale 1 ponto, B1 vale 2 e B2 vale 3."),
@@ -97,7 +100,7 @@ PT = [
   ],
   fontes="Fontes: " + a(F["chancen"], "Chancenkarte") + ", " + a(F["langpdf"], "níveis exigidos") + " e " + a(F["settle"], "residência permanente") + ", no portal oficial Make it in Germany. As regras mudam: confirme sempre na fonte oficial.",
   como=[
-   ("Do A1 ao B2", "Cada nível a mais pode somar pontos ou cumprir uma exigência. O curso segue em ordem, sem pular etapas."),
+   ("Do A1 ao C1", "Cada nível a mais pode somar pontos ou cumprir uma exigência. O curso segue em ordem, sem pular etapas."),
    ("Treino no formato da prova", "Para comprovar o nível, você faz a prova oficial. Os simulados ajudam você a chegar ao dia sabendo o formato."),
    ("Plano com data", "O Módulo 0 monta a sua semana de estudo com a data da prova e lembretes."),
   ],
@@ -109,11 +112,11 @@ PT = [
 
  dict(slug="vagas-linkedin", ct="linkedin", img="02-aula",
   titulo="Alemão no LinkedIn: vagas que pedem alemão",
-  desc="Muitas vagas na Alemanha pedem Deutschkenntnisse. Veja como colocar o alemão no seu perfil com honestidade e estude do A1 ao B2 em português.",
+  desc="Muitas vagas na Alemanha pedem Deutschkenntnisse. Veja como colocar o alemão no seu perfil com honestidade e estude do A1 ao C1 em português.",
   kicker="Vagas no LinkedIn",
   h1="Vagas que pedem alemão no LinkedIn? Comece pelo idioma",
   lead="Em vagas na Alemanha, Áustria e Suíça, é comum ver \"Deutschkenntnisse\" ou \"fließend Deutsch\" nos requisitos. Chegue ao nível pedido estudando em português, sem internet.",
-  checks=["Do zero ao B2", "Alemão de entrevista e candidatura no B2", "Comece grátis no iPhone"],
+  checks=["Do zero ao C1", "Alemão de entrevista e candidatura no B2", "Comece grátis no iPhone"],
   por_que_t="Como o alemão aparece nas vagas",
   por_que=[
    ("Deutschkenntnisse", "Quer dizer \"conhecimentos de alemão\". Muitas vagas trazem o nível junto, como B1 ou B2."),
@@ -134,11 +137,11 @@ PT = [
 
  dict(slug="emprego-na-alemanha", ct="emprego", img="02-aula",
   titulo="Emprego na Alemanha: o alemão que as vagas pedem",
-  desc="Profissões em falta, Blue Card, formação profissional e enfermagem: o alemão que o emprego na Alemanha pede. Estude do A1 ao B2 em português, sem internet.",
+  desc="Profissões em falta, Blue Card, formação profissional e enfermagem: o alemão que o emprego na Alemanha pede. Estude do A1 ao C1 em português, sem internet.",
   kicker="Emprego na Alemanha",
   h1="Trabalhar na Alemanha começa pelo alemão",
-  lead="A Alemanha procura profissionais em várias áreas. Em muitas delas, o alemão é exigência, não diferencial. Estude do zero ao B2, em português e sem internet.",
-  checks=["Curso completo A1 ao B2", "Alemão do trabalho e da entrevista", "Funciona offline, sem cadastro"],
+  lead="A Alemanha procura profissionais em várias áreas. Em muitas delas, o alemão é exigência, não diferencial. Estude do zero ao C1, em português e sem internet.",
+  checks=["Curso completo A1 ao C1", "Alemão do trabalho e da entrevista", "Funciona offline, sem cadastro"],
   por_que_t="Onde o alemão entra",
   por_que=[
    ("Enfermagem e saúde", "O reconhecimento do diploma de enfermagem pede pelo menos B2."),
@@ -159,11 +162,11 @@ PT = [
 
  dict(slug="estudar-offline", ct="offline", img="03-exercicio",
   titulo="Estudar alemão offline, onde e quando quiser",
-  desc="Aulas, áudios, exercícios e simulados que funcionam 100% sem internet. Alemão do A1 ao B2, explicado em português, no iPhone e iPad.",
+  desc="Aulas, áudios, exercícios e simulados que funcionam 100% sem internet. Alemão do A1 ao C1, explicado em português, no iPhone e iPad.",
   kicker="100% offline",
   h1="Estude alemão onde e quando quiser, sem internet",
-  lead="No ônibus, no metrô, no avião ou sem sinal: aulas, áudios, exercícios e simulados funcionam offline. Do A1 ao B2, explicado em português.",
-  checks=["Sem 4G e sem Wi-Fi", "Aulas de até 15 minutos", "Sem cadastro e sem coleta de dados"],
+  lead="No ônibus, no metrô, no avião ou sem sinal: aulas, áudios, exercícios e simulados funcionam offline. Do A1 ao C1, explicado em português.",
+  checks=["Sem 4G e sem Wi-Fi", "Aulas de até 15 minutos", "Sem cadastro"],
   por_que_t="Feito para encaixar no seu dia",
   por_que=[
    ("Tudo no aparelho", "Depois de baixar, o conteúdo fica no iPhone ou iPad. Internet só para baixar o app e para assinar."),
@@ -174,7 +177,7 @@ PT = [
   como=[
    ("Áudio offline", "Diálogos com áudio em alemão que tocam sem internet."),
    ("Correção na hora", "Exercícios corrigidos no aparelho, com a explicação em português."),
-   ("Simulados offline", "Os 8 simulados no formato B2 funcionam sem internet, com cronômetro."),
+   ("Simulados offline", "Os 8 simulados no formato B2 e 12 no formato C1 funcionam sem internet, com cronômetro."),
   ],
   aviso="Por enquanto o app é só para iPhone e iPad.",
   faq=[
@@ -209,11 +212,11 @@ PT = [
 
  dict(slug="certificacao-oficial", ct="certificacao", img="05-prova",
   titulo="Certificado oficial de alemão: como se preparar",
-  desc="O certificado de uma prova oficial é o que comprova o seu alemão para visto, diploma e emprego. Prepare-se do A1 ao B2, em português, com simulados no formato B2.",
+  desc="O certificado de uma prova oficial é o que comprova o seu alemão para visto, diploma e emprego. Prepare-se do A1 ao C1, em português, com simulados no formato B2.",
   kicker="Certificação oficial",
   h1="Comprove o seu alemão com um certificado oficial",
-  lead="Para visto, reconhecimento de diploma e muitas vagas, vale o certificado de uma instituição aplicadora reconhecida. O app prepara você para essa prova, do zero ao B2.",
-  checks=["Curso A1 ao B2 em português", "8 simulados no formato B2", "Plano de estudo até a data da prova"],
+  lead="Para visto, reconhecimento de diploma e muitas vagas, vale o certificado de uma instituição aplicadora reconhecida. O app prepara você para essa prova, do zero ao C1.",
+  checks=["Curso A1 ao C1 em português", "8 simulados no formato B2 e 12 no formato C1", "Plano de estudo até a data da prova"],
   por_que_t="Por que o certificado oficial pesa",
   por_que=[
    ("É o que os órgãos pedem", "Visto, reconhecimento profissional e faculdade pedem o nível comprovado por prova, não só o estudo."),
@@ -222,7 +225,7 @@ PT = [
   ],
   fontes="Fonte: " + a(F["langpdf"], "Make it in Germany") + ". Cada órgão define quais certificados aceita: confirme no seu caso.",
   como=[
-   ("Do zero até a prova", "Curso em ordem do A1 ao B2, com avaliação no fim de cada nível."),
+   ("Do zero até a prova", "Curso em ordem do A1 ao C1, com avaliação no fim de cada nível."),
    ("Simulados no formato", "8 simulados com as quatro partes e correção em português."),
    ("Protocolo Aprovado", "O Módulo 0 monta a sua semana e marca os simulados até a data da prova."),
   ],
@@ -234,7 +237,7 @@ PT = [
 
  dict(slug="protocolo-aprovado", ct="protocolo", img="01-inicio",
   titulo="Protocolo Aprovado: o método de estudo do Alemão Offline",
-  desc="O ciclo RITMO em cada aula e o Módulo 0 grátis, que monta a sua semana de estudo com lembretes e simulados marcados. Alemão do A1 ao B2 em português.",
+  desc="O ciclo RITMO em cada aula e o Módulo 0 grátis, que monta a sua semana de estudo com lembretes e simulados marcados. Alemão do A1 ao C1 em português.",
   kicker="O método",
   h1="Protocolo Aprovado: um plano para não parar no meio",
   lead="Quem aprende um idioma é quem mantém o ritmo. O Módulo 0, grátis, monta a sua semana de estudo, e cada aula segue o ciclo RITMO.",
@@ -261,7 +264,7 @@ PT = [
 
  dict(slug="acompanhe-seu-progresso", ct="progresso", img="07-desempenho",
   titulo="Acompanhe o seu progresso no alemão",
-  desc="Painel com horas estudadas, sequência de dias, nota por habilidade e quanto falta para a meta. Alemão do A1 ao B2 em português, sem internet.",
+  desc="Painel com horas estudadas, sequência de dias, nota por habilidade e quanto falta para a meta. Alemão do A1 ao C1 em português, sem internet.",
   kicker="Seu progresso",
   h1="Veja quanto falta para a sua meta de alemão",
   lead="O painel mostra horas estudadas, dias seguidos, notas por habilidade e a distância até o nível que você quer. Tudo no aparelho, sem internet.",
@@ -299,7 +302,7 @@ PT = [
   ],
   fontes="",
   como=[
-   ("Marco de cada etapa", "Um registro do seu estudo em cada nível, do A1 ao B2."),
+   ("Marco de cada etapa", "Um registro do seu estudo em cada nível, do A1 ao C1."),
    ("Próximo passo: a prova oficial", "Para visto, diploma ou emprego, use os simulados e faça a prova numa instituição aplicadora."),
    ("No Premium", "A avaliação final e o certificado de cada nível fazem parte do Premium, com 7 dias grátis."),
   ],
@@ -311,7 +314,7 @@ PT = [
 
  dict(slug="portugues-e-ingles", ct="idiomas", img="02-aula",
   titulo="Alemão explicado em português ou em inglês",
-  desc="O mesmo curso de alemão A1 ao B2, com explicações em português ou em inglês. Troque quando quiser. Funciona sem internet.",
+  desc="O mesmo curso de alemão A1 ao C1, com explicações em português ou em inglês. Troque quando quiser. Funciona sem internet.",
   kicker="Português e inglês",
   h1="Aprenda alemão com explicações em português ou em inglês",
   lead="O app explica cada regra em português e também tem a versão em inglês. Troque quando quiser: para estudar com a família, ou para treinar inglês junto.",
@@ -330,8 +333,34 @@ PT = [
   ],
   aviso="Por enquanto o app é só para iPhone e iPad.",
   faq=[
-   ("O curso em inglês é o mesmo?", "Sim, o mesmo curso do A1 ao B2, com as explicações em inglês."),
+   ("O curso em inglês é o mesmo?", "Sim, o mesmo curso do A1 ao C1, com as explicações em inglês."),
    ("O áudio muda?", "Não. O áudio é sempre em alemão."),
+  ]),
+ dict(slug="c1", ct="c1", img="05-prova",
+  titulo="Alemão C1: do B2 ao C1, explicado em português",
+  desc="Já chegou ao B2? Continue até o C1 com aulas explicadas em português e 12 simulados no formato da prova C1, com cronômetro. Funciona sem internet.",
+  kicker="Do B2 ao C1",
+  h1="Você já chegou ao B2. Falta um nível.",
+  lead="O mais difícil já foi. Continue até o C1 com aulas explicadas em português e 12 simulados no formato da prova C1, no iPhone e iPad, sem internet.",
+  checks=["12 simulados no formato C1, com as 4 partes", "Cada erro explicado em português", "Primeiro módulo do C1 grátis"],
+  por_que_t="Por que começar o C1 agora",
+  por_que=[
+   ("As inscrições fecham antes", "Em São Paulo, a próxima prova Goethe-Zertifikat C1 é em 19/4/2027, com inscrição até 19/3/2027 ou até acabarem as vagas. Treinar para o C1 leva semanas."),
+   ("Errar custa caro", "A prova C1 completa custa R$ 2.040 em São Paulo, e refazer uma única parte custa R$ 525. Um ano de Premium custa R$ 199,90."),
+   ("O conteúdo grátis para no B2", "Desde 2026, o conteúdo gratuito dos grandes apps de idioma vai até o B2. Aqui o curso continua até o C1, na mesma ordem e em português."),
+   ("Sem surpresa no dia", "As mesmas 4 partes da prova (Lesen, Hören, Schreiben e Sprechen), com cronômetro, antes de pagar a taxa."),
+  ],
+  fontes="Fontes: " + a(GSP, "Goethe-Institut São Paulo, Goethe-Zertifikat C1") + " (taxas e datas, consulta de 17/12/2026; confira a sua cidade) e " + a(TC, "TechCrunch, 22/4/2026") + ". Os simulados seguem o formato público das provas C1. O app não tem ligação com o Goethe-Institut nem com outras instituições aplicadoras.",
+  como=[
+   ("Curso C1 em ordem", "Módulos do C1 com a gramática avançada explicada em português e áudio em alemão."),
+   ("12 simulados C1", "Modo prova com cronômetro e gabarito no fim. Modo treino com cada erro explicado em português."),
+   ("Plano até a data", "O Módulo 0 marca os simulados na sua agenda, até o dia da prova."),
+  ],
+  aviso="Os simulados são uma preparação. O app não substitui a prova oficial, não emite certificado C1 e não promete aprovação.",
+  faq=[
+   ("O app dá certificado C1?", "Não. Ele prepara para a prova oficial e dá um certificado de conclusão do próprio app, que não é oficial. O certificado C1 vem da instituição que aplica a prova."),
+   ("Preciso começar do A1?", "Não. Escolha o C1 na tela inicial e comece pelo primeiro módulo, que é grátis."),
+   ("Os simulados C1 são iguais à prova real?", "Eles seguem o formato público das provas C1, com Lesen, Hören, Schreiben e Sprechen. O app não tem ligação com as instituições que aplicam as provas."),
   ]),
 ]
 
@@ -341,10 +370,10 @@ PT = [
 EN = [
  dict(slug="salary", pt="salario", ct="salary", img="07-desempenho",
   titulo="German and salary: what the language changes",
-  desc="What official data says about German skills and pay in Germany, and how to study A1 to B2 offline, explained in English.",
+  desc="What official data says about German skills and pay in Germany, and how to study A1 to C1 offline, explained in English.",
   kicker="German and pay",
   h1="German can make a difference to your pay",
-  lead="In Germany, speaking German opens better-paid jobs and helps you grow in your career. Study A1 to B2, explained in English, on your iPhone and offline.",
+  lead="In Germany, speaking German opens better-paid jobs and helps you grow in your career. Study A1 to C1, explained in English, on your iPhone and offline.",
   checks=["Zero to B2, one clear path", "Lessons of up to 15 minutes", "Works offline, no account"],
   por_que_t="What the numbers say",
   por_que=[
@@ -366,10 +395,10 @@ EN = [
 
  dict(slug="opportunities", pt="oportunidades", ct="opportunities", img="04-curso",
   titulo="German opens opportunities: jobs, study and training",
-  desc="Jobs, vocational training, university and citizenship: the German level each one asks for. Study A1 to B2, explained in English.",
+  desc="Jobs, vocational training, university and citizenship: the German level each one asks for. Study A1 to C1, explained in English.",
   kicker="More opportunities",
   h1="More open doors with German",
-  lead="Work, vocational training, university and moving abroad: each opportunity asks for a German level. The app takes you from zero to B2, in English and offline.",
+  lead="Work, vocational training, university and moving abroad: each opportunity asks for a German level. The app takes you from zero to C1, in English and offline.",
   checks=["See the level each path asks for", "Explanations in English", "Start free on iPhone"],
   por_que_t="The level usually asked for",
   por_que=[
@@ -380,7 +409,7 @@ EN = [
   ],
   fontes="Source: " + a(F["langpdf"], "Make it in Germany") + " (the German government's official portal). Rules change and vary by state and programme: check with the official body for your case.",
   como=[
-   ("Start where you are", "A1 to B2, one level at a time, with the first module of every level free."),
+   ("Start where you are", "A1 to C1, one level at a time, with the first module of every level free."),
    ("All four skills", "Listening, reading, writing and speaking in every lesson."),
    ("Goal on the home screen", "Pick the level your plan needs and see how far you have to go."),
   ],
@@ -392,11 +421,11 @@ EN = [
 
  dict(slug="visa", pt="visto", ct="visa", img="01-inicio",
   titulo="German for your visa: the level each route asks for",
-  desc="Opportunity Card, vocational training, EU Blue Card and permanent residence: the German level each route asks for, with official sources. Study A1 to B2.",
+  desc="Opportunity Card, vocational training, EU Blue Card and permanent residence: the German level each route asks for, with official sources. Study A1 to C1.",
   kicker="German and visas",
   h1="Reach the German level your visa route asks for",
-  lead="Many visa and residence routes in Germany require or reward German. Study from zero to B2, explained in English, at your own pace and offline.",
-  checks=["A1 to B2, in order", "8 mock exams in the B2 format", "Works offline, no account"],
+  lead="Many visa and residence routes in Germany require or reward German. Study from zero to C1, explained in English, at your own pace and offline.",
+  checks=["A1 to C1, in order", "8 mock exams in the B2 format", "Works offline, no account"],
   por_que_t="German on each route",
   por_que=[
    ("Opportunity Card (Chancenkarte)", "Asks for A1 German or B2 English and gives extra points for German: A2 = 1 point, B1 = 2, B2 = 3."),
@@ -405,7 +434,7 @@ EN = [
   ],
   fontes="Sources: " + a(F["chancen"], "Opportunity Card") + ", " + a(F["langpdf"], "required levels") + " and " + a(F["settle"], "permanent residence") + " on the official Make it in Germany portal. Rules change: always check the official source.",
   como=[
-   ("A1 to B2", "Each extra level can add points or meet a requirement. The course goes in order, without skipping steps."),
+   ("A1 to C1", "Each extra level can add points or meet a requirement. The course goes in order, without skipping steps."),
    ("Practice in the exam format", "To prove your level you take the official exam. The mock exams help you arrive knowing the format."),
    ("A plan with a date", "Module 0 sets up your study week with your exam date and reminders."),
   ],
@@ -417,7 +446,7 @@ EN = [
 
  dict(slug="linkedin-jobs", pt="vagas-linkedin", ct="linkedin", img="02-aula",
   titulo="German on LinkedIn: jobs that ask for German",
-  desc="Many jobs in Germany ask for Deutschkenntnisse. See how to list German honestly on your profile and study A1 to B2, explained in English.",
+  desc="Many jobs in Germany ask for Deutschkenntnisse. See how to list German honestly on your profile and study A1 to C1, explained in English.",
   kicker="LinkedIn jobs",
   h1="LinkedIn jobs asking for German? Start with the language",
   lead="In job ads in Germany, Austria and Switzerland you often see \"Deutschkenntnisse\" or \"fließend Deutsch\" under requirements. Reach the level they ask for, explained in English, offline.",
@@ -442,11 +471,11 @@ EN = [
 
  dict(slug="jobs-in-germany", pt="emprego-na-alemanha", ct="jobs", img="02-aula",
   titulo="Jobs in Germany: the German you need",
-  desc="Shortage occupations, EU Blue Card, vocational training and nursing: the German that jobs in Germany ask for. Study A1 to B2 offline, explained in English.",
+  desc="Shortage occupations, EU Blue Card, vocational training and nursing: the German that jobs in Germany ask for. Study A1 to C1 offline, explained in English.",
   kicker="Jobs in Germany",
   h1="Working in Germany starts with German",
-  lead="Germany is looking for skilled workers in many fields. In many of them, German is a requirement, not a bonus. Study from zero to B2, in English and offline.",
-  checks=["Complete A1 to B2 course", "Workplace and interview German", "Works offline, no account"],
+  lead="Germany is looking for skilled workers in many fields. In many of them, German is a requirement, not a bonus. Study from zero to C1, in English and offline.",
+  checks=["Complete A1 to C1 course", "Workplace and interview German", "Works offline, no account"],
   por_que_t="Where German comes in",
   por_que=[
    ("Nursing and healthcare", "Nursing diploma recognition requires at least B2."),
@@ -467,11 +496,11 @@ EN = [
 
  dict(slug="study-offline", pt="estudar-offline", ct="offline", img="03-exercicio",
   titulo="Learn German offline, wherever and whenever you want",
-  desc="Lessons, audio, exercises and mock exams that work 100% offline. German A1 to B2, explained in English, on iPhone and iPad.",
+  desc="Lessons, audio, exercises and mock exams that work 100% offline. German A1 to C1, explained in English, on iPhone and iPad.",
   kicker="100% offline",
   h1="Learn German anywhere, any time, with no internet",
-  lead="On the bus, on a plane or with no signal: lessons, audio, exercises and mock exams all work offline. A1 to B2, explained in English.",
-  checks=["No data, no Wi-Fi needed", "Lessons of up to 15 minutes", "No account, no data collection"],
+  lead="On the bus, on a plane or with no signal: lessons, audio, exercises and mock exams all work offline. A1 to C1, explained in English.",
+  checks=["No data, no Wi-Fi needed", "Lessons of up to 15 minutes", "No account needed"],
   por_que_t="Built to fit your day",
   por_que=[
    ("Everything on your device", "Once downloaded, the content lives on your iPhone or iPad. You only need internet to download and to subscribe."),
@@ -517,11 +546,11 @@ EN = [
 
  dict(slug="official-certification", pt="certificacao-oficial", ct="certification", img="05-prova",
   titulo="Official German certificate: how to prepare",
-  desc="An official exam certificate is what proves your German for visas, diplomas and jobs. Prepare from A1 to B2, explained in English, with B2-format mock exams.",
+  desc="An official exam certificate is what proves your German for visas, diplomas and jobs. Prepare from A1 to C1, explained in English, with B2-format mock exams.",
   kicker="Official certification",
   h1="Prove your German with an official certificate",
-  lead="For visas, diploma recognition and many jobs, what counts is a certificate from a recognised test centre. The app prepares you for that exam, from zero to B2.",
-  checks=["A1 to B2 course in English", "8 mock exams in the B2 format", "A study plan up to your exam date"],
+  lead="For visas, diploma recognition and many jobs, what counts is a certificate from a recognised test centre. The app prepares you for that exam, from zero to C1.",
+  checks=["A1 to C1 course in English", "8 mock exams in the B2 format", "A study plan up to your exam date"],
   por_que_t="Why the official certificate matters",
   por_que=[
    ("It's what authorities ask for", "Visas, professional recognition and universities ask for your level proven by an exam, not just study."),
@@ -530,7 +559,7 @@ EN = [
   ],
   fontes="Source: " + a(F["langpdf"], "Make it in Germany") + ". Each authority decides which certificates it accepts: check for your case.",
   como=[
-   ("From zero to the exam", "A course in order from A1 to B2, with an assessment at the end of every level."),
+   ("From zero to the exam", "A course in order from A1 to C1, with an assessment at the end of every level."),
    ("Mock exams in the format", "8 mock exams with all four parts and explanations in English."),
    ("The Pass Protocol", "Module 0 sets up your week and schedules mock exams up to your exam date."),
   ],
@@ -542,7 +571,7 @@ EN = [
 
  dict(slug="pass-protocol", pt="protocolo-aprovado", ct="protocol", img="01-inicio",
   titulo="The Pass Protocol: German Offline's study method",
-  desc="The RITMO cycle in every lesson and the free Module 0, which sets up your study week with reminders and scheduled mock exams. German A1 to B2.",
+  desc="The RITMO cycle in every lesson and the free Module 0, which sets up your study week with reminders and scheduled mock exams. German A1 to C1.",
   kicker="The method",
   h1="The Pass Protocol: a plan so you don't give up halfway",
   lead="People who learn languages are the ones who keep a rhythm. The free Module 0 sets up your study week, and every lesson follows the RITMO cycle.",
@@ -569,7 +598,7 @@ EN = [
 
  dict(slug="track-your-progress", pt="acompanhe-seu-progresso", ct="progress", img="07-desempenho",
   titulo="Track your German progress",
-  desc="A dashboard with study time, streak, scores by skill and how far you are from your goal. German A1 to B2, explained in English, offline.",
+  desc="A dashboard with study time, streak, scores by skill and how far you are from your goal. German A1 to C1, explained in English, offline.",
   kicker="Your progress",
   h1="See how far you are from your German goal",
   lead="The dashboard shows study time, streak, scores by skill and the distance to the level you want. All on your device, offline.",
@@ -607,7 +636,7 @@ EN = [
   ],
   fontes="",
   como=[
-   ("A milestone at every step", "A record of your study at each level, from A1 to B2."),
+   ("A milestone at every step", "A record of your study at each level, from A1 to C1."),
    ("Next step: the official exam", "For visas, diplomas or jobs, use the mock exams and take the exam at a test centre."),
    ("With Premium", "The final assessment and each level's certificate are part of Premium, with a 7-day free trial."),
   ],
@@ -619,7 +648,7 @@ EN = [
 
  dict(slug="english-and-portuguese", pt="portugues-e-ingles", ct="languages", img="02-aula",
   titulo="German explained in English or Portuguese",
-  desc="The same A1 to B2 German course, with explanations in English or Portuguese. Switch whenever you like. Works offline.",
+  desc="The same A1 to C1 German course, with explanations in English or Portuguese. Switch whenever you like. Works offline.",
   kicker="English and Portuguese",
   h1="Learn German with explanations in English or Portuguese",
   lead="The app explains every rule in English and also has a Portuguese version. Switch whenever you like: to study with family, or to keep both languages fresh.",
@@ -638,8 +667,34 @@ EN = [
   ],
   aviso="For now the app is only for iPhone and iPad.",
   faq=[
-   ("Is the English course the same?", "Yes, the same A1 to B2 course, with explanations in English."),
+   ("Is the English course the same?", "Yes, the same A1 to C1 course, with explanations in English."),
    ("Does the audio change?", "No. The audio is always in German."),
+  ]),
+ dict(slug="c1", pt="c1", ct="c1", img="05-prova",
+  titulo="German C1: from B2 to C1, explained in English",
+  desc="Already at B2? Keep going to C1 with lessons explained in English and 12 timed mock exams in the C1 exam format. Works offline.",
+  kicker="From B2 to C1",
+  h1="You already reached B2. One level to go.",
+  lead="The hardest part is behind you. Keep going to C1 with lessons explained in English and 12 mock exams in the C1 format, on iPhone and iPad, offline.",
+  checks=["12 C1-format mock exams, all 4 parts", "Every mistake explained in English", "First C1 module free"],
+  por_que_t="Why start C1 now",
+  por_que=[
+   ("Registration closes early", "Exam centres usually close registration weeks before the exam date, and places can run out. Check the dates at your local centre."),
+   ("Retakes are expensive", "A C1 exam fee is often several hundred euros or more, and retaking a single module costs extra. One year of Premium costs a fraction of that."),
+   ("Free content stops at B2", "Since 2026, the free content of the big language apps goes up to B2. Here the course keeps going to C1, in the same order."),
+   ("No surprises on the day", "The same 4 parts as the exam (Lesen, Hören, Schreiben and Sprechen), timed, before you pay the fee."),
+  ],
+  fontes="Source: " + a(TC, "TechCrunch, 22 April 2026") + ". The mock exams follow the public format of C1 exams. The app is not affiliated with the Goethe-Institut or any other exam provider.",
+  como=[
+   ("C1 course in order", "C1 modules with advanced grammar explained in English and audio in German."),
+   ("12 C1 mock exams", "Exam mode with a timer and answers at the end. Practice mode with every mistake explained."),
+   ("A plan to the date", "Module 0 puts the mock exams in your calendar, up to exam day."),
+  ],
+  aviso="The mock exams are preparation. The app does not replace the official exam, does not issue a C1 certificate and does not promise a pass.",
+  faq=[
+   ("Does the app give a C1 certificate?", "No. It prepares you for the official exam and gives the app's own completion certificate, which is not official. The C1 certificate comes from the exam provider."),
+   ("Do I have to start at A1?", "No. Pick C1 on the home screen and start with the first module, which is free."),
+   ("Are the C1 mock exams like the real exam?", "They follow the public format of C1 exams, with Lesen, Hören, Schreiben and Sprechen. The app is not affiliated with any exam provider."),
   ]),
 ]
 
