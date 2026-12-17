@@ -16,6 +16,11 @@ Site público dos apps da Sprachwerk Apps, publicado pelo GitHub Pages.
 
 Os arquivos de origem ficam na pasta `site/` do repositório de cada app.
 
+**Páginas por ângulo de venda (para anúncios)**
+- Português: [alemao/](https://joaoassuncao19869.github.io/sprachwerk-apps/alemao/) · Inglês: [en/german/](https://joaoassuncao19869.github.io/sprachwerk-apps/en/german/)
+- Geradas por `python3 _ferramentas/gerar_angulos.py`; os textos ficam em `_ferramentas/angulos_conteudo.py`.
+- Link de anúncio: `.../alemao/visto.html?ct=meta_<nome>` (o `ct` vai para a App Store). Use `&r=ext` nos anúncios do exterior para esconder os preços em reais.
+
 **Guias e arquivos para buscadores e IAs**
 - [Guias](https://joaoassuncao19869.github.io/sprachwerk-apps/guias/) (pasta `guias/`)
 - `sitemap.xml` (mapa do site para enviar ao Google Search Console e ao Bing Webmaster Tools)
