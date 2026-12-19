@@ -20,7 +20,7 @@ from angulos_conteudo import PT, EN  # noqa: E402
 
 BASE = "https://joaoassuncao19869.github.io/sprachwerk-apps/"
 APP = "https://apps.apple.com/app/id6842768637"
-HOJE = "2026-12-17"
+HOJE = "2026-12-19"
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 E = html.escape
@@ -129,17 +129,17 @@ T = {
   android="Por enquanto o app é só para iPhone e iPad. Abra esta página num iPhone ou iPad para baixar.",
   como_t="Como o Alemão Offline ajuda", precos_k="Grátis x Premium", precos_t="Comece grátis. Assine quando quiser ir além.",
   gratis=("Grátis para sempre", "Módulo 0 do Protocolo Aprovado, primeiro módulo de cada nível (A1, A2, B1, B2 e C1) e o Simulado B2 nº 1 completo."),
-  anual=("Premium anual", "R$ 199,90 por ano", "Cerca de R$ 16,66 por mês. 7 dias grátis na primeira assinatura."),
-  mensal=("Premium mensal", "R$ 29,90 por mês", "7 dias grátis na primeira assinatura. Cancele quando quiser."),
-  ext="Premium com 7 dias grátis na primeira assinatura, depois plano mensal ou anual no preço da sua loja.",
-  cobra="A cobrança é feita pela Apple. Se não cancelar até o fim dos 7 dias, a Apple cobra o plano escolhido. Preços no Brasil; em outros países, a App Store mostra o preço na sua moeda.",
+  anual=("Premium anual", "R$ 199,90 por ano", "Cerca de R$ 16,66 por mês (economize 44%). 7 dias grátis na primeira assinatura."),
+  mensal=("Premium mensal", "R$ 29,90 por mês", "Sem teste grátis. Cancele quando quiser."),
+  ext="Plano anual com 7 dias grátis na primeira assinatura, ou plano mensal, no preço da sua loja.",
+  cobra="A cobrança é feita pela Apple. No teste do plano anual, o app avisa 2 dias antes da cobrança; se não cancelar até o fim dos 7 dias, a Apple cobra o plano. Preços no Brasil; em outros países, a App Store mostra o preço na sua moeda.",
   faq_t="Perguntas frequentes", mais_t="Veja também", final_t="Comece hoje, de graça",
   final_p="Do A1 ao C1, explicado em português, sem internet.",
   ver_tudo="Ver tudo sobre o app", ver_url="../alemao.html",
   rodape="Goethe-Institut, telc, TestDaF e ÖSD são marcas de seus respectivos donos. O Alemão Offline é independente, não tem ligação com essas instituições e não emite certificados oficiais. O app não garante visto, emprego, aumento nem aprovação. App Store é marca da Apple Inc.",
-  links='<a href="../suporte.html">Suporte</a> · <a href="../privacidade.html">Privacidade</a> · <a href="../termos.html">Termos</a> · <a href="../guias/index.html">Guias</a>',
-  faq_comum=[("Funciona no Android?", "Ainda não. Por enquanto o app existe só para iPhone e iPad."),
-             ("Como funciona o teste grátis de 7 dias?", "Quem assina pela primeira vez usa o Premium por 7 dias sem pagar. Para cancelar: Ajustes do iPhone, seu nome, Assinaturas.")],
+  links='<a href="../suporte.html">Suporte</a> · <a href="../privacidade.html">Privacidade</a> · <a href="../termos.html">Termos</a> · <a href="../guias/index.html">Guias</a> · <a href="https://www.youtube.com/@alemaoofflineapp">YouTube</a>',
+  faq_comum=[("Funciona no Android?", "Não. O app é feito para iPhone e iPad."),
+             ("Como funciona o teste grátis de 7 dias?", "O teste vale no plano anual, para quem assina pela primeira vez: 7 dias de Premium sem pagar, e o app avisa 2 dias antes da cobrança. O plano mensal não tem teste grátis. Para cancelar: Ajustes do iPhone, seu nome, Assinaturas.")],
   indice_t="Alemão Offline: escolha o seu objetivo", indice_d="Páginas do Alemão Offline por objetivo: salário, oportunidades, visto, vagas, estudo offline, formato da prova, certificação, método e progresso.",
   img="../img/", icone="../img/icone.png", og_img=BASE + "img/og.png", pasta="alemao/", ct_pref="lp_",
  ),
@@ -150,15 +150,15 @@ T = {
   como_t="How German Offline helps", precos_k="Free vs Premium", precos_t="Start free. Subscribe when you want to go further.",
   gratis=("Free forever", "Module 0 of the Pass Protocol, the first module of every level (A1, A2, B1, B2 and C1) and the full B2 Mock Exam no. 1."),
   anual=None, mensal=None,
-  ext="Premium with a 7-day free trial on your first subscription, then a monthly or yearly plan at your App Store's local price.",
-  cobra="Billing is handled by Apple. If you don't cancel before the 7 days end, Apple charges the plan you chose.",
+  ext="Yearly plan with a 7-day free trial on your first subscription, or a monthly plan, at your App Store's local price.",
+  cobra="Billing is handled by Apple. During the yearly plan's trial, the app reminds you 2 days before billing; if you don't cancel before the 7 days end, Apple charges the plan.",
   faq_t="FAQ", mais_t="See also", final_t="Start today, for free",
   final_p="A1 to C1, explained in English, offline.",
   ver_tudo="See everything about the app", ver_url="../german.html",
   rodape="Goethe-Institut, telc, TestDaF and ÖSD are trademarks of their respective owners. German Offline is independent, not affiliated with those institutions and does not issue official certificates. The app doesn't guarantee a visa, a job, a raise or a pass. App Store is a trademark of Apple Inc.",
-  links='<a href="../support.html">Support</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../guides/index.html">Guides</a>',
-  faq_comum=[("Does it work on Android?", "Not yet. For now the app is only for iPhone and iPad."),
-             ("How does the 7-day free trial work?", "On your first subscription you use Premium for 7 days without paying. To cancel: iPhone Settings, your name, Subscriptions.")],
+  links='<a href="../support.html">Support</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../guides/index.html">Guides</a> · <a href="https://www.youtube.com/@alemaoofflineapp">YouTube</a>',
+  faq_comum=[("Does it work on Android?", "No. The app is made for iPhone and iPad."),
+             ("How does the 7-day free trial work?", "The trial comes with the yearly plan on your first subscription: 7 days of Premium without paying, and the app reminds you 2 days before billing. The monthly plan has no free trial. To cancel: iPhone Settings, your name, Subscriptions.")],
   indice_t="German Offline: pick your goal", indice_d="German Offline pages by goal: salary, opportunities, visas, jobs, offline study, exam format, certification, method and progress.",
   img="../../img-en/", icone="../../img/icone.png", og_img=BASE + "img-en/og.png", pasta="en/german/", ct_pref="lp_en_",
  ),
