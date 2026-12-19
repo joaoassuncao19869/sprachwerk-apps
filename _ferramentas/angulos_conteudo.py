@@ -304,7 +304,7 @@ PT = [
   como=[
    ("Marco de cada etapa", "Um registro do seu estudo em cada nível, do A1 ao C1."),
    ("Próximo passo: a prova oficial", "Para visto, diploma ou emprego, use os simulados e faça a prova numa instituição aplicadora."),
-   ("No Premium", "A avaliação final e o certificado de cada nível fazem parte do Premium, com 7 dias grátis."),
+   ("No Premium", "A avaliação final e o certificado de cada nível fazem parte do Premium (plano anual com 7 dias grátis)."),
   ],
   aviso="Este certificado atesta a conclusão do curso no app. Ele NÃO substitui nem equivale a certificações oficiais de proficiência, como o Goethe-Zertifikat, telc ou TestDaF, e não é reconhecido por essas instituições.",
   faq=[
@@ -638,7 +638,7 @@ EN = [
   como=[
    ("A milestone at every step", "A record of your study at each level, from A1 to C1."),
    ("Next step: the official exam", "For visas, diplomas or jobs, use the mock exams and take the exam at a test centre."),
-   ("With Premium", "The final assessment and each level's certificate are part of Premium, with a 7-day free trial."),
+   ("With Premium", "The final assessment and each level's certificate are part of Premium (the yearly plan has a 7-day free trial)."),
   ],
   aviso="This certificate confirms completion of the course in the app. It does NOT replace and is NOT equivalent to official proficiency certificates such as the Goethe-Zertifikat, telc or TestDaF, and it is not recognised by those institutions.",
   faq=[
