@@ -12,6 +12,9 @@ Regras que todo texto aqui segue (lojas e anúncios):
 
 MIIG = "https://www.make-it-in-germany.com/en/"
 F = {
+    "spouse": "https://service.berlin.de/dienstleistung/305289/",
+    "study": "https://www.make-it-in-germany.com/en/living-in-germany/learn-german/knowledge",
+    "doctors": "https://rp.baden-wuerttemberg.de/themen/bildung/ausbildung/seiten/faq-akad-heilberufe/sprachkenntnisse/",
     "nursing": "https://www.make-it-in-germany.com/en/working-in-germany/professions-in-demand/nursing",
     "langpdf": "https://make-it-in-germany.com/pdf-required-german-language-skills",
     "chancen": "https://www.make-it-in-germany.com/en/advice-support/newsletter/the-new-opportunity-card-what-do-i-need-to-know",
@@ -56,7 +59,7 @@ PT = [
   aviso="Nenhum curso pode prometer aumento de salário. O app ajuda você a estudar e chegar ao nível; ele não promete aumento, emprego nem visto.",
   faq=[
    ("Falar alemão aumenta o salário?", "Pode aumentar. Um estudo publicado pelo IAB ligou o bom alemão a uma renda cerca de 47% maior entre homens imigrantes, sem efeito significativo para as mulheres. Salário depende da profissão, da cidade e da experiência."),
-   ("Qual nível buscar?", "B1 já abre a formação profissional e a residência mais rápida. B2 é o nível pedido em enfermagem e em muitas vagas que exigem alemão no dia a dia."),
+   ("Qual nível buscar?", "B1 já abre a formação profissional e a residência mais rápida. B2 é pedido em muitas vagas que exigem alemão no dia a dia, e a enfermagem pede B1 ou B2, conforme o estado que exigem alemão no dia a dia."),
   ]),
 
  dict(slug="oportunidades", ct="oportunidades", img="04-curso",
@@ -69,7 +72,7 @@ PT = [
   por_que_t="O nível que costuma ser pedido",
   por_que=[
    ("Formação profissional (Ausbildung): B1", "O visto de formação profissional normalmente pede alemão B1."),
-   ("Enfermagem: B2", "O reconhecimento do diploma de enfermagem pede pelo menos B2."),
+   ("Enfermagem: B1 ou B2", "O reconhecimento do diploma de enfermagem pede B1 ou B2, conforme o estado."),
    ("Faculdade em alemão: B2 ou mais", "Cursos em alemão costumam pedir B2 ou mais, com a prova da própria instituição."),
    ("Cidadania: B1", "A naturalização na Alemanha pede alemão B1, em geral depois de 5 anos de residência."),
   ],
@@ -87,7 +90,7 @@ PT = [
 
  dict(slug="visto", ct="visto", img="01-inicio",
   titulo="Alemão para o visto: o nível que cada caminho pede",
-  desc="Chancenkarte, formação profissional, Blue Card e residência permanente: o nível de alemão que cada caminho pede, com fonte oficial. Estude do A1 ao C1 em português.",
+  desc="Chancenkarte, Ausbildung, Blue Card, cônjuge, estudo e saúde: o nível de alemão que cada caminho pede, com fonte oficial. Estude do A1 ao C1 em português.",
   kicker="Alemão e visto",
   h1="Chegue ao nível de alemão que o seu visto pede",
   lead="Muitos caminhos de visto e residência na Alemanha pedem ou valorizam o alemão. Estude do zero ao C1, explicado em português, no seu ritmo e sem internet.",
@@ -97,8 +100,11 @@ PT = [
    ("Chancenkarte", "Pede alemão A1 ou inglês B2 e dá pontos extras pelo alemão: A2 vale 1 ponto, B1 vale 2 e B2 vale 3."),
    ("Formação profissional (Ausbildung)", "O visto normalmente pede alemão B1."),
    ("Blue Card e residência permanente", "A Blue Card não exige alemão. Mas, com B1, quem tem Blue Card pode pedir a residência permanente depois de 21 meses, em vez de 27."),
+   ("Reunião com cônjuge", "Em regra, pede alemão A1 antes de ir. Há exceções, por exemplo quando o parceiro tem Blue Card."),
+   ("Estudar em alemão", "O visto de estudo em geral pede B2, conforme o curso. Muitas faculdades pedem nível alto, como TestDaF, DSH ou C1."),
+   ("Enfermagem e medicina", "Enfermagem pede B1 ou B2, conforme o estado. Médicos costumam precisar de B2 geral e C1 de linguagem médica."),
   ],
-  fontes="Fontes: " + a(F["chancen"], "Chancenkarte") + ", " + a(F["langpdf"], "níveis exigidos") + " e " + a(F["settle"], "residência permanente") + ", no portal oficial Make it in Germany. As regras mudam: confirme sempre na fonte oficial.",
+  fontes="Fontes: " + a(F["chancen"], "Chancenkarte") + ", " + a(F["langpdf"], "níveis exigidos") + " e " + a(F["settle"], "residência permanente") + ", " + a(F["study"], "estudo") + " e " + a(F["nursing"], "enfermagem") + ", no portal oficial Make it in Germany; " + a(F["spouse"], "cônjuge") + " (serviço de Berlim) e " + a(F["doctors"], "médicos") + " (governo de Baden-Württemberg). As regras mudam: confirme sempre na fonte oficial.",
   como=[
    ("Do A1 ao C1", "Cada nível a mais pode somar pontos ou cumprir uma exigência. O curso segue em ordem, sem pular etapas."),
    ("Treino no formato da prova", "Para comprovar o nível, você faz a prova oficial. Os simulados ajudam você a chegar ao dia sabendo o formato."),
@@ -144,7 +150,7 @@ PT = [
   checks=["Curso completo A1 ao C1", "Alemão do trabalho e da entrevista", "Funciona offline, sem cadastro"],
   por_que_t="Onde o alemão entra",
   por_que=[
-   ("Enfermagem e saúde", "O reconhecimento do diploma de enfermagem pede pelo menos B2."),
+   ("Enfermagem e saúde", "O reconhecimento do diploma de enfermagem pede B1 ou B2, conforme o estado."),
    ("Formação profissional", "O visto de Ausbildung normalmente pede B1, e as aulas são em alemão."),
    ("Blue Card", "Não exige alemão para tirar, mas com B1 a residência permanente pode sair em 21 meses, em vez de 27. O piso salarial em 2026 é de 50.700 euros por ano (45.934,20 em profissões em falta)."),
   ],
@@ -379,7 +385,7 @@ EN = [
   por_que=[
    ("Higher income for immigrants", "A study published by IAB, Germany's Institute for Employment Research, linked good German to about 47% higher labour income for immigrant men. It found no significant effect for women."),
    ("Median salary of €54,066", "That was the median gross annual salary of full-time employees in Germany in 2025, including bonuses, according to Destatis."),
-   ("More jobs to choose from", "Nursing needs B2 for diploma recognition and vocational training usually asks for B1. With German, you can apply for jobs that stay closed without it."),
+   ("More jobs to choose from", "Nursing needs B1 or B2 for diploma recognition, depending on the state, and vocational training usually asks for B1. With German, you can apply for jobs that stay closed without it."),
   ],
   fontes="Sources: " + a(F["iab"], "IAB (Schuss, 2018)") + ", " + a(F["destatis"], "Destatis") + " and " + a(F["langpdf"], "Make it in Germany") + ". Pay depends on your job, city and experience.",
   como=[
@@ -390,7 +396,7 @@ EN = [
   aviso="No course can promise a raise. The app helps you study and reach the level; it doesn't promise a raise, a job or a visa.",
   faq=[
    ("Does speaking German increase your salary?", "It can. A study published by IAB linked good German to about 47% higher income for immigrant men, with no significant effect for women. Pay depends on your job, city and experience."),
-   ("Which level should I aim for?", "B1 opens vocational training and faster permanent residence. B2 is what nursing and many jobs with German at work ask for."),
+   ("Which level should I aim for?", "B1 opens vocational training and faster permanent residence. B2 is what many jobs with German at work ask for, and nursing asks for B1 or B2, depending on the state."),
   ]),
 
  dict(slug="opportunities", pt="oportunidades", ct="opportunities", img="04-curso",
@@ -403,7 +409,7 @@ EN = [
   por_que_t="The level usually asked for",
   por_que=[
    ("Vocational training (Ausbildung): B1", "The vocational training visa usually asks for B1 German."),
-   ("Nursing: B2", "Nursing diploma recognition requires at least B2."),
+   ("Nursing: B1 or B2", "Nursing diploma recognition requires B1 or B2, depending on the state."),
    ("University in German: B2 or higher", "Degree courses taught in German usually ask for B2 or higher, plus the university's own test."),
    ("Citizenship: B1", "Naturalisation in Germany asks for B1 German, usually after 5 years of residence."),
   ],
@@ -431,8 +437,11 @@ EN = [
    ("Opportunity Card (Chancenkarte)", "Asks for A1 German or B2 English and gives extra points for German: A2 = 1 point, B1 = 2, B2 = 3."),
    ("Vocational training (Ausbildung)", "The visa usually asks for B1 German."),
    ("EU Blue Card and permanent residence", "The Blue Card doesn't require German. But with B1, Blue Card holders can apply for permanent residence after 21 months instead of 27."),
+   ("Joining your spouse", "As a rule, A1 German before you move. There are exceptions, for example when your partner holds a Blue Card."),
+   ("Studying in German", "The student visa usually asks for B2, depending on the course. Many universities ask for a high level, such as TestDaF, DSH or C1."),
+   ("Nursing and medicine", "Nursing asks for B1 or B2, depending on the state. Doctors usually need general B2 and C1 medical German."),
   ],
-  fontes="Sources: " + a(F["chancen"], "Opportunity Card") + ", " + a(F["langpdf"], "required levels") + " and " + a(F["settle"], "permanent residence") + " on the official Make it in Germany portal. Rules change: always check the official source.",
+  fontes="Sources: " + a(F["chancen"], "Opportunity Card") + ", " + a(F["langpdf"], "required levels") + " and " + a(F["settle"], "permanent residence") + ", " + a(F["study"], "study") + " and " + a(F["nursing"], "nursing") + " on the official Make it in Germany portal; " + a(F["spouse"], "spouse") + " (Berlin service portal) and " + a(F["doctors"], "doctors") + " (Baden-Württemberg government). Rules change: always check the official source.",
   como=[
    ("A1 to C1", "Each extra level can add points or meet a requirement. The course goes in order, without skipping steps."),
    ("Practice in the exam format", "To prove your level you take the official exam. The mock exams help you arrive knowing the format."),
@@ -478,7 +487,7 @@ EN = [
   checks=["Complete A1 to C1 course", "Workplace and interview German", "Works offline, no account"],
   por_que_t="Where German comes in",
   por_que=[
-   ("Nursing and healthcare", "Nursing diploma recognition requires at least B2."),
+   ("Nursing and healthcare", "Nursing diploma recognition requires B1 or B2, depending on the state."),
    ("Vocational training", "The Ausbildung visa usually asks for B1, and classes are in German."),
    ("EU Blue Card", "No German needed to get it, but with B1 permanent residence can come after 21 months instead of 27. The 2026 salary threshold is €50,700 a year (€45,934.20 in shortage occupations)."),
   ],
