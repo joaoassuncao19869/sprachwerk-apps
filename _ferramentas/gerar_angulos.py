@@ -64,6 +64,8 @@ p{margin:0 0 14px}
 .cards{display:grid;gap:14px;margin-top:22px}
 .card{background:var(--card);border:1px solid var(--borda);border-left:6px solid var(--azul);border-radius:var(--raio);padding:18px 20px}
 .card h3{margin-bottom:6px}.card p{margin:0}
+.selos{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.selos li{background:var(--card);border:1px solid var(--borda);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600}
 .fonte{font-size:14px;color:var(--suave);margin-top:16px}
 .aviso{background:var(--ouro-suave);border-radius:14px;padding:14px 16px;margin-top:20px;font-size:15.5px}
 .planos{display:grid;gap:14px;margin-top:20px;max-width:820px}
@@ -133,8 +135,9 @@ T = {
   mensal=("Premium mensal", "R$ 29,90 por mês", "Sem teste grátis. Cancele quando quiser."),
   ext="Plano anual com 7 dias grátis na primeira assinatura, ou plano mensal, no preço da sua loja.",
   cobra="A cobrança é feita pela Apple. No teste do plano anual, o app avisa 2 dias antes da cobrança; se não cancelar até o fim dos 7 dias, a Apple cobra o plano. Preços no Brasil; em outros países, a App Store mostra o preço na sua moeda.",
-  faq_t="Perguntas frequentes", mais_t="Veja também", final_t="Comece hoje, de graça",
-  final_p="Do A1 ao C1, explicado em português, sem internet.",
+  faq_t="Perguntas frequentes", mais_t="Veja também", final_t="Você passaria na prova hoje?",
+  final_p="Faça o Simulado B2 nº 1 grátis, com cronômetro, e descubra. Do A1 ao C1, explicado em português, sem internet.",
+  selos=["Sem energia, sem vidas: erre à vontade", "100% sem internet", "Explicado em português", "Simulados no formato da prova", "Aviso 2 dias antes de cobrar"],
   ver_tudo="Ver tudo sobre o app", ver_url="../alemao.html",
   rodape="Goethe-Institut, telc, TestDaF e ÖSD são marcas de seus respectivos donos. O Alemão Offline é independente, não tem ligação com essas instituições e não emite certificados oficiais. O app não garante visto, emprego, aumento nem aprovação. App Store é marca da Apple Inc.",
   links='<a href="../suporte.html">Suporte</a> · <a href="../privacidade.html">Privacidade</a> · <a href="../termos.html">Termos</a> · <a href="../guias/index.html">Guias</a> · <a href="https://www.youtube.com/@alemaoofflineapp">YouTube</a>',
@@ -152,8 +155,9 @@ T = {
   anual=None, mensal=None,
   ext="Yearly plan with a 7-day free trial on your first subscription, or a monthly plan, at your App Store's local price.",
   cobra="Billing is handled by Apple. During the yearly plan's trial, the app reminds you 2 days before billing; if you don't cancel before the 7 days end, Apple charges the plan.",
-  faq_t="FAQ", mais_t="See also", final_t="Start today, for free",
-  final_p="A1 to C1, explained in English, offline.",
+  faq_t="FAQ", mais_t="See also", final_t="Would you pass the exam today?",
+  final_p="Take Mock Exam no. 1 for free, timed, and find out. A1 to C1, explained in English, offline.",
+  selos=["No energy, no lives: make mistakes freely", "100% offline", "Explained in English", "Mock exams in the exam format", "Reminder 2 days before billing"],
   ver_tudo="See everything about the app", ver_url="../german.html",
   rodape="Goethe-Institut, telc, TestDaF and ÖSD are trademarks of their respective owners. German Offline is independent, not affiliated with those institutions and does not issue official certificates. The app doesn't guarantee a visa, a job, a raise or a pass. App Store is a trademark of Apple Inc.",
   links='<a href="../support.html">Support</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../guides/index.html">Guides</a> · <a href="https://www.youtube.com/@alemaoofflineapp">YouTube</a>',
@@ -200,6 +204,7 @@ def pagina(lg, d, todos, par):
             E(t["gratis"][0]), E(t["gratis"][1]), E(t["ext"]))
 
     cards = "".join('<div class="card"><h3>%s</h3><p>%s</p></div>' % (E(h), E(p)) for h, p in d["por_que"])
+    selos = "".join("<li>%s</li>" % E(x) for x in t["selos"])
     como = "".join('<div class="card"><h3>%s</h3><p>%s</p></div>' % (E(h), p if "<a " in p else E(p)) for h, p in d["como"])
     faqh = "".join('<details><summary>%s</summary><p>%s</p></details>' % (E(q), E(r)) for q, r in faq)
     mais = "".join('<li><a href="%s.html">%s</a></li>' % (o["slug"], E(o["kicker"])) for o in todos if o["slug"] != d["slug"])
@@ -262,6 +267,7 @@ def pagina(lg, d, todos, par):
 <section class="alt"><div class="wrap">
  <h2>{E(t['como_t'])}</h2>
  <div class="cards">{como}</div>
+ <ul class="selos">{selos}</ul>
  <p class="aviso">{E(d['aviso'])}</p>
 </div></section>
 <section><div class="wrap">
