@@ -142,6 +142,14 @@ p{margin:0 0 14px}
 .passo::before{counter-increment:p;content:counter(p);position:absolute;left:20px;top:20px;width:40px;height:40px;border-radius:50%;background:var(--azul);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
 
 /* Galeria */
+.aulas-img{display:grid;gap:28px;align-items:center;margin-top:24px}
+.aulas-img .fone{max-width:280px;margin:0 auto}
+.aulas-img video{display:block;width:100%;height:auto;background:#f6f1e7}
+.aulas-img ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.aulas-img li{padding-left:30px;position:relative}
+.aulas-img li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--ouro)}
+.cores b.m{color:#1f5fbf}.cores b.f{color:#c8203d}.cores b.n{color:#1f8a3c}
+@media (min-width:860px){.aulas-img{grid-template-columns:320px 1fr;gap:48px}}
 .galeria{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 18px;margin:24px -20px 0;padding-left:20px;padding-right:20px;-webkit-overflow-scrolling:touch}
 .galeria figure{flex:0 0 72%;max-width:280px;margin:0;scroll-snap-align:center}
 .galeria figcaption{margin-top:12px}
@@ -837,6 +845,41 @@ html.android [data-cta],html.android .fixa{display:none!important}
   </div>
 </section>
 
+<section id="aulas-imagens" aria-labelledby="aulas-img-titulo">
+  <div class="wrap">
+    <span class="kicker">Novo nas aulas</span>
+    <h2 id="aulas-img-titulo">Aulas com imagens: toque na palavra e ouça</h2>
+    <div class="aulas-img">
+      <div class="fone"><video data-auto muted loop playsinline preload="none" poster="img/aulas/aula-com-imagens-capa.jpg" width="540" height="1174" aria-label="Gravação da tela: aula de vocabulário com imagens dos animais, tocando nas palavras para ouvir"><source src="img/aulas/aula-com-imagens.mp4" type="video/mp4"></video></div>
+      <div>
+        <p class="lead">Mais de 100 aulas do A1 ao B2 agora têm imagens: família, comida, cidade, viagens, trabalho e muito mais.</p>
+        <ul>
+          <li>Toque em qualquer palavra da imagem e ouça a pronúncia em alemão.</li>
+          <li class="cores">O artigo vem em cores: <b class="m">azul é der</b>, <b class="f">vermelho é die</b> e <b class="n">verde é das</b>.</li>
+          <li>As palavras da aula entram na sua revisão, para você não esquecer.</li>
+          <li>Tudo funciona sem internet, como o resto do app.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="dica-arrastar" style="margin-top:22px">Arraste para o lado para ver mais aulas.</p>
+    <div class="galeria">
+      <figure><div class="fone"><picture><source srcset="img/aulas/a1-familia.webp" type="image/webp"><img src="img/aulas/a1-familia.jpg" alt="Aula de vocabulário da família com a árvore genealógica e os nomes em alemão" width="600" height="1304" loading="lazy" decoding="async"></picture></div>
+        <figcaption><b>A1: a família</b><span>Avós, pais, tios e irmãos na árvore da Lena.</span></figcaption></figure>
+      <figure><div class="fone"><picture><source srcset="img/aulas/a1-comida.webp" type="image/webp"><img src="img/aulas/a1-comida.jpg" alt="Aula de vocabulário de comida e bebida com imagens" width="600" height="1304" loading="lazy" decoding="async"></picture></div>
+        <figcaption><b>A1: comer e beber</b><span>Café, pão, frutas e o artigo de cada um.</span></figcaption></figure>
+      <figure><div class="fone"><picture><source srcset="img/aulas/a1-cidade.webp" type="image/webp"><img src="img/aulas/a1-cidade.jpg" alt="Mapa ilustrado do bairro com os nomes dos lugares em alemão" width="600" height="1304" loading="lazy" decoding="async"></picture></div>
+        <figcaption><b>A1: na cidade</b><span>Banco, farmácia, ponto de ônibus e meios de transporte.</span></figcaption></figure>
+      <figure><div class="fone"><picture><source srcset="img/aulas/a2-viagem.webp" type="image/webp"><img src="img/aulas/a2-viagem.jpg" alt="Aula de vocabulário de férias e viagens com imagens" width="600" height="1304" loading="lazy" decoding="async"></picture></div>
+        <figcaption><b>A2: férias e viagens</b><span>Mala, voo, atraso e o mar, com plural.</span></figcaption></figure>
+      <figure><div class="fone"><picture><source srcset="img/aulas/b1-caminhos.webp" type="image/webp"><img src="img/aulas/b1-caminhos.jpg" alt="Aula de vocabulário sobre etapas da vida com imagens" width="600" height="1304" loading="lazy" decoding="async"></picture></div>
+        <figcaption><b>B1: caminhos da vida</b><span>Formar-se, mudar de país, se adaptar.</span></figcaption></figure>
+      <figure><div class="fone"><picture><source srcset="img/aulas/a1-animais.webp" type="image/webp"><img src="img/aulas/a1-animais.jpg" alt="Aula de vocabulário dos animais com imagens" width="600" height="1304" loading="lazy" decoding="async"></picture></div>
+        <figcaption><b>A1: os animais</b><span>12 animais com o artigo em cores.</span></figcaption></figure>
+    </div>
+    <p class="nota">Telas reais do app, versão 1.8.0.</p>
+  </div>
+</section>
+
 <section id="simulados">
   <div class="wrap sim-grid">
     <div>
@@ -1188,6 +1231,14 @@ document.querySelectorAll(".video-aula").forEach(function(b){b.addEventListener(
   f.src="https://www.youtube-nocookie.com/embed/"+b.getAttribute("data-yt")+"?autoplay=1&rel=0&playsinline=1";
   f.title="Aula no YouTube";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;
   b.replaceChildren(f);},{once:true});});
+</script>
+<script>
+(function(){var vs=document.querySelectorAll("video[data-auto]");if(!vs.length)return;
+var reduz=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduz){vs.forEach(function(v){v.controls=true;});return;}
+if(!("IntersectionObserver" in window)){vs.forEach(function(v){v.controls=true;});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});}else{v.pause();}});},{threshold:.35});
+vs.forEach(function(v){io.observe(v);});})();
 </script>
 </body>
 </html>
