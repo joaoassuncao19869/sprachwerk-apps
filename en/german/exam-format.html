@@ -43,6 +43,8 @@ p{margin:0 0 14px}
 .topo .lang{margin-left:auto;color:#fff;font-size:15px;font-weight:700}
 .heroi{background:linear-gradient(180deg,var(--azul),var(--azul-esc));color:#fff;padding:8px 0 0;overflow:hidden}
 .heroi h1{color:#fff}.heroi .lead{color:#d8e4f0}
+.cena-heroi{display:block;margin:4px 0 6px}.cena-heroi img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.cena-legenda{font-size:13px;color:#b9cbe0;margin:0 0 12px}
 .heroi-grid{display:grid;gap:28px;align-items:end;padding-top:12px}
 .checks{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:8px}
 .checks li{padding-left:30px;position:relative}
@@ -147,13 +149,14 @@ html.android [data-cta],html.android .fixa{display:none!important}
   <div class="topo"><img src="../../img/icone.png" alt=""><a class="marca" href="../german.html">German Offline</a><a class="lang" href="../../alemao/formato-da-prova.html" hreflang="pt">Português</a></div>
   <div class="heroi-grid">
    <div>
+    <picture class="cena-heroi"><source srcset="../../img/cenas/heroi-trabalho.webp" type="image/webp"><img src="../../img/cenas/heroi-trabalho.jpg" alt="A nurse, an electrician and an engineer from abroad at work in Germany" width="1200" height="500" fetchpriority="high"></picture><p class="cena-legenda">Illustrated scenes.</p>
     <span class="kicker">Exam format</span>
     <h1>Practise in the B2 exam format before exam day</h1>
     <p class="lead">8 full mock exams with all four parts, a timer and limited audio plays. In practice mode, every mistake is explained in English.</p>
     <ul class="checks"><li>Lesen, Hören, Schreiben and Sprechen</li><li>Exam mode and practice mode</li><li>Mock Exam no. 1 free in full</li></ul>
     <div class="cta-box"><a class="btn" data-cta href="https://apps.apple.com/app/id6842768637?ct=lp_en_format">Start free on the App Store</a><p class="sob-btn">Free to download: Module 0, the first module of every level and Mock Exam no. 1. For iPhone and iPad.</p><p class="so-android sob-btn">For now the app is only for iPhone and iPad. Open this page on an iPhone or iPad to download it.</p></div>
    </div>
-   <div class="fone"><img src="../../img-en/05-prova.jpg" alt="" width="600" height="1300" loading="eager"></div>
+   <div class="fone"><img src="../../img-en/05-prova.jpg" alt="" width="600" height="1300" loading="lazy"></div>
   </div>
  </div>
 </header>

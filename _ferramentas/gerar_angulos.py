@@ -49,6 +49,8 @@ p{margin:0 0 14px}
 .topo .lang{margin-left:auto;color:#fff;font-size:15px;font-weight:700}
 .heroi{background:linear-gradient(180deg,var(--azul),var(--azul-esc));color:#fff;padding:8px 0 0;overflow:hidden}
 .heroi h1{color:#fff}.heroi .lead{color:#d8e4f0}
+.cena-heroi{display:block;margin:4px 0 6px}.cena-heroi img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.cena-legenda{font-size:13px;color:#b9cbe0;margin:0 0 12px}
 .heroi-grid{display:grid;gap:28px;align-items:end;padding-top:12px}
 .checks{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:8px}
 .checks li{padding-left:30px;position:relative}
@@ -144,7 +146,7 @@ T = {
   faq_comum=[("Funciona no Android?", "Não. O app é feito para iPhone e iPad."),
              ("Como funciona o teste grátis de 7 dias?", "O teste vale no plano anual, para quem assina pela primeira vez: 7 dias de Premium sem pagar, e o app avisa 2 dias antes da cobrança. O plano mensal não tem teste grátis. Para cancelar: Ajustes do iPhone, seu nome, Assinaturas.")],
   indice_t="Alemão Offline: escolha o seu objetivo", indice_d="Páginas do Alemão Offline por objetivo: salário, oportunidades, visto, vagas, estudo offline, formato da prova, certificação, método e progresso.",
-  img="../img/", icone="../img/icone.png", og_img=BASE + "img/og.png", pasta="alemao/", ct_pref="lp_",
+  img="../img/", img_cena="../img/", cena_leg="Cenas ilustradas.", icone="../img/icone.png", og_img=BASE + "img/og.png", pasta="alemao/", ct_pref="lp_",
  ),
  "en": dict(
   lang="en", og="en_GB", nome="German Offline", outro="Português", btn="Start free on the App Store",
@@ -164,8 +166,20 @@ T = {
   faq_comum=[("Does it work on Android?", "No. The app is made for iPhone and iPad."),
              ("How does the 7-day free trial work?", "The trial comes with the yearly plan on your first subscription: 7 days of Premium without paying, and the app reminds you 2 days before billing. The monthly plan has no free trial. To cancel: iPhone Settings, your name, Subscriptions.")],
   indice_t="German Offline: pick your goal", indice_d="German Offline pages by goal: salary, opportunities, visas, jobs, offline study, exam format, certification, method and progress.",
-  img="../../img-en/", icone="../../img/icone.png", og_img=BASE + "img-en/og.png", pasta="en/german/", ct_pref="lp_en_",
+  img="../../img-en/", img_cena="../../img/", cena_leg="Illustrated scenes.", icone="../../img/icone.png", og_img=BASE + "img-en/og.png", pasta="en/german/", ct_pref="lp_en_",
  ),
+}
+
+
+CENAS = {
+    "_": ("heroi-trabalho", ("Enfermeira, eletricista e engenheiro estrangeiros trabalhando na Alemanha", "A nurse, an electrician and an engineer from abroad at work in Germany")),
+    "vagas-linkedin": ("chancenkarte", ("Colegas conversam num escritório na Alemanha", "Colleagues talking in an office in Germany")),
+    "salario": ("chancenkarte", ("Colegas conversam num escritório na Alemanha", "Colleagues talking in an office in Germany")),
+    "c1": ("chancenkarte", ("Colegas conversam num escritório na Alemanha", "Colleagues talking in an office in Germany")),
+    "emprego-na-alemanha": ("ausbildung", ("Mestre de obras explica uma regra ao eletricista estrangeiro", "A site foreman explains a rule to an electrician from abroad")),
+    "estudar-offline": ("iniciante", ("Cliente explica ao garçom que a conta do café está errada", "A customer tells the waiter the café bill is wrong")),
+    "portugues-e-ingles": ("iniciante", ("Cliente explica ao garçom que a conta do café está errada", "A customer tells the waiter the café bill is wrong")),
+    "protocolo-aprovado": ("enfermagem", ("Enfermeira e enfermeiro conversam no corredor do hospital", "Two nurses talking in a hospital corridor")),
 }
 
 
@@ -204,6 +218,10 @@ def pagina(lg, d, todos, par):
             E(t["gratis"][0]), E(t["gratis"][1]), E(t["ext"]))
 
     cards = "".join('<div class="card"><h3>%s</h3><p>%s</p></div>' % (E(h), E(p)) for h, p in d["por_que"])
+    cn, calt = CENAS.get(d.get("pt", d["slug"]), CENAS["_"])
+    w, h = (1200, 500) if cn == "heroi-trabalho" else (720, 405)
+    cena = ('<picture class="cena-heroi"><source srcset="%scenas/%s.webp" type="image/webp"><img src="%scenas/%s.jpg" alt="%s" width="%d" height="%d" fetchpriority="high"></picture><p class="cena-legenda">%s</p>'
+            % (t["img_cena"], cn, t["img_cena"], cn, E(calt[0 if lg == "pt" else 1]), w, h, E(t["cena_leg"])))
     selos = "".join("<li>%s</li>" % E(x) for x in t["selos"])
     como = "".join('<div class="card"><h3>%s</h3><p>%s</p></div>' % (E(h), p if "<a " in p else E(p)) for h, p in d["como"])
     faqh = "".join('<details><summary>%s</summary><p>%s</p></details>' % (E(q), E(r)) for q, r in faq)
@@ -248,13 +266,14 @@ def pagina(lg, d, todos, par):
   <div class="topo"><img src="{t['icone']}" alt=""><a class="marca" href="{t['ver_url']}">{t['nome']}</a><a class="lang" href="{outro_href}" hreflang="{'en' if lg == 'pt' else 'pt'}">{t['outro']}</a></div>
   <div class="heroi-grid">
    <div>
+    {cena}
     <span class="kicker">{E(d['kicker'])}</span>
     <h1>{E(d['h1'])}</h1>
     <p class="lead">{E(d['lead'])}</p>
     <ul class="checks">{''.join('<li>%s</li>' % E(x) for x in d['checks'])}</ul>
     {c()}
    </div>
-   <div class="fone"><img src="{t['img']}{d['img']}.jpg" alt="" width="600" height="1300" loading="eager"></div>
+   <div class="fone"><img src="{t['img']}{d['img']}.jpg" alt="" width="600" height="1300" loading="lazy"></div>
   </div>
  </div>
 </header>

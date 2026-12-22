@@ -43,6 +43,8 @@ p{margin:0 0 14px}
 .topo .lang{margin-left:auto;color:#fff;font-size:15px;font-weight:700}
 .heroi{background:linear-gradient(180deg,var(--azul),var(--azul-esc));color:#fff;padding:8px 0 0;overflow:hidden}
 .heroi h1{color:#fff}.heroi .lead{color:#d8e4f0}
+.cena-heroi{display:block;margin:4px 0 6px}.cena-heroi img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.cena-legenda{font-size:13px;color:#b9cbe0;margin:0 0 12px}
 .heroi-grid{display:grid;gap:28px;align-items:end;padding-top:12px}
 .checks{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:8px}
 .checks li{padding-left:30px;position:relative}
@@ -155,13 +157,14 @@ html.android [data-cta],html.android .fixa{display:none!important}
   <div class="topo"><img src="../../img/icone.png" alt=""><a class="marca" href="../german.html">German Offline</a><a class="lang" href="../../alemao/c1.html" hreflang="pt">Português</a></div>
   <div class="heroi-grid">
    <div>
+    <picture class="cena-heroi"><source srcset="../../img/cenas/chancenkarte.webp" type="image/webp"><img src="../../img/cenas/chancenkarte.jpg" alt="Colleagues talking in an office in Germany" width="720" height="405" fetchpriority="high"></picture><p class="cena-legenda">Illustrated scenes.</p>
     <span class="kicker">From B2 to C1</span>
     <h1>You already reached B2. One level to go.</h1>
     <p class="lead">The hardest part is behind you. Keep going to C1 with lessons explained in English and 12 mock exams in the C1 format, on iPhone and iPad, offline.</p>
     <ul class="checks"><li>12 C1-format mock exams, all 4 parts</li><li>Every mistake explained in English</li><li>First C1 module free</li></ul>
     <div class="cta-box"><a class="btn" data-cta href="https://apps.apple.com/app/id6842768637?ct=lp_en_c1">Start free on the App Store</a><p class="sob-btn">Free to download: Module 0, the first module of every level and Mock Exam no. 1. For iPhone and iPad.</p><p class="so-android sob-btn">For now the app is only for iPhone and iPad. Open this page on an iPhone or iPad to download it.</p></div>
    </div>
-   <div class="fone"><img src="../../img-en/05-prova.jpg" alt="" width="600" height="1300" loading="eager"></div>
+   <div class="fone"><img src="../../img-en/05-prova.jpg" alt="" width="600" height="1300" loading="lazy"></div>
   </div>
  </div>
 </header>
