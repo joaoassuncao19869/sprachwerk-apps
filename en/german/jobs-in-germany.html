@@ -43,6 +43,8 @@ p{margin:0 0 14px}
 .topo .lang{margin-left:auto;color:#fff;font-size:15px;font-weight:700}
 .heroi{background:linear-gradient(180deg,var(--azul),var(--azul-esc));color:#fff;padding:8px 0 0;overflow:hidden}
 .heroi h1{color:#fff}.heroi .lead{color:#d8e4f0}
+.cena-heroi{display:block;margin:4px 0 6px}.cena-heroi img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.cena-legenda{font-size:13px;color:#b9cbe0;margin:0 0 12px}
 .heroi-grid{display:grid;gap:28px;align-items:end;padding-top:12px}
 .checks{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:8px}
 .checks li{padding-left:30px;position:relative}
@@ -147,13 +149,14 @@ html.android [data-cta],html.android .fixa{display:none!important}
   <div class="topo"><img src="../../img/icone.png" alt=""><a class="marca" href="../german.html">German Offline</a><a class="lang" href="../../alemao/emprego-na-alemanha.html" hreflang="pt">Português</a></div>
   <div class="heroi-grid">
    <div>
+    <picture class="cena-heroi"><source srcset="../../img/cenas/ausbildung.webp" type="image/webp"><img src="../../img/cenas/ausbildung.jpg" alt="A site foreman explains a rule to an electrician from abroad" width="720" height="405" fetchpriority="high"></picture><p class="cena-legenda">Illustrated scenes.</p>
     <span class="kicker">Jobs in Germany</span>
     <h1>Working in Germany starts with German</h1>
     <p class="lead">Germany is looking for skilled workers in many fields. In many of them, German is a requirement, not a bonus. Study from zero to C1, in English and offline.</p>
     <ul class="checks"><li>Complete A1 to C1 course</li><li>Workplace and interview German</li><li>Works offline, no account</li></ul>
     <div class="cta-box"><a class="btn" data-cta href="https://apps.apple.com/app/id6842768637?ct=lp_en_jobs">Start free on the App Store</a><p class="sob-btn">Free to download: Module 0, the first module of every level and Mock Exam no. 1. For iPhone and iPad.</p><p class="so-android sob-btn">For now the app is only for iPhone and iPad. Open this page on an iPhone or iPad to download it.</p></div>
    </div>
-   <div class="fone"><img src="../../img-en/02-aula.jpg" alt="" width="600" height="1300" loading="eager"></div>
+   <div class="fone"><img src="../../img-en/02-aula.jpg" alt="" width="600" height="1300" loading="lazy"></div>
   </div>
  </div>
 </header>

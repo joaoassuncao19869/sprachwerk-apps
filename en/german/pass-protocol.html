@@ -43,6 +43,8 @@ p{margin:0 0 14px}
 .topo .lang{margin-left:auto;color:#fff;font-size:15px;font-weight:700}
 .heroi{background:linear-gradient(180deg,var(--azul),var(--azul-esc));color:#fff;padding:8px 0 0;overflow:hidden}
 .heroi h1{color:#fff}.heroi .lead{color:#d8e4f0}
+.cena-heroi{display:block;margin:4px 0 6px}.cena-heroi img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.cena-legenda{font-size:13px;color:#b9cbe0;margin:0 0 12px}
 .heroi-grid{display:grid;gap:28px;align-items:end;padding-top:12px}
 .checks{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:8px}
 .checks li{padding-left:30px;position:relative}
@@ -147,13 +149,14 @@ html.android [data-cta],html.android .fixa{display:none!important}
   <div class="topo"><img src="../../img/icone.png" alt=""><a class="marca" href="../german.html">German Offline</a><a class="lang" href="../../alemao/protocolo-aprovado.html" hreflang="pt">Português</a></div>
   <div class="heroi-grid">
    <div>
+    <picture class="cena-heroi"><source srcset="../../img/cenas/enfermagem.webp" type="image/webp"><img src="../../img/cenas/enfermagem.jpg" alt="Two nurses talking in a hospital corridor" width="720" height="405" fetchpriority="high"></picture><p class="cena-legenda">Illustrated scenes.</p>
     <span class="kicker">The method</span>
     <h1>The Pass Protocol: a plan so you don&#x27;t give up halfway</h1>
     <p class="lead">People who learn languages are the ones who keep a rhythm. The free Module 0 sets up your study week, and every lesson follows the RITMO cycle.</p>
     <ul class="checks"><li>Free Module 0: 5 short lessons</li><li>A planned week, with reminders</li><li>Mock exams scheduled up to the exam</li></ul>
     <div class="cta-box"><a class="btn" data-cta href="https://apps.apple.com/app/id6842768637?ct=lp_en_protocol">Start free on the App Store</a><p class="sob-btn">Free to download: Module 0, the first module of every level and Mock Exam no. 1. For iPhone and iPad.</p><p class="so-android sob-btn">For now the app is only for iPhone and iPad. Open this page on an iPhone or iPad to download it.</p></div>
    </div>
-   <div class="fone"><img src="../../img-en/01-inicio.jpg" alt="" width="600" height="1300" loading="eager"></div>
+   <div class="fone"><img src="../../img-en/01-inicio.jpg" alt="" width="600" height="1300" loading="lazy"></div>
   </div>
  </div>
 </header>

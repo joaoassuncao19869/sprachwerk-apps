@@ -43,6 +43,8 @@ p{margin:0 0 14px}
 .topo .lang{margin-left:auto;color:#fff;font-size:15px;font-weight:700}
 .heroi{background:linear-gradient(180deg,var(--azul),var(--azul-esc));color:#fff;padding:8px 0 0;overflow:hidden}
 .heroi h1{color:#fff}.heroi .lead{color:#d8e4f0}
+.cena-heroi{display:block;margin:4px 0 6px}.cena-heroi img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.cena-legenda{font-size:13px;color:#b9cbe0;margin:0 0 12px}
 .heroi-grid{display:grid;gap:28px;align-items:end;padding-top:12px}
 .checks{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:8px}
 .checks li{padding-left:30px;position:relative}
@@ -147,13 +149,14 @@ html.android [data-cta],html.android .fixa{display:none!important}
   <div class="topo"><img src="../img/icone.png" alt=""><a class="marca" href="../alemao.html">Alemão Offline</a><a class="lang" href="../en/german/exam-format.html" hreflang="en">English</a></div>
   <div class="heroi-grid">
    <div>
+    <picture class="cena-heroi"><source srcset="../img/cenas/heroi-trabalho.webp" type="image/webp"><img src="../img/cenas/heroi-trabalho.jpg" alt="Enfermeira, eletricista e engenheiro estrangeiros trabalhando na Alemanha" width="1200" height="500" fetchpriority="high"></picture><p class="cena-legenda">Cenas ilustradas.</p>
     <span class="kicker">Formato da prova</span>
     <h1>Treine no formato da prova B2 antes do dia</h1>
     <p class="lead">8 simulados completos com as quatro partes da prova, cronômetro e áudio com número limitado de execuções. No modo treino, cada erro é explicado em português.</p>
     <ul class="checks"><li>Lesen, Hören, Schreiben e Sprechen</li><li>Modo prova e modo treino</li><li>Simulado nº 1 completo grátis</li></ul>
     <div class="cta-box"><a class="btn" data-cta href="https://apps.apple.com/app/id6842768637?ct=lp_formato">Começar grátis na App Store</a><p class="sob-btn">Grátis para baixar: Módulo 0 do método, primeiro módulo de cada nível e o Simulado B2 nº 1. Para iPhone e iPad.</p><p class="so-android sob-btn">Por enquanto o app é só para iPhone e iPad. Abra esta página num iPhone ou iPad para baixar.</p></div>
    </div>
-   <div class="fone"><img src="../img/05-prova.jpg" alt="" width="600" height="1300" loading="eager"></div>
+   <div class="fone"><img src="../img/05-prova.jpg" alt="" width="600" height="1300" loading="lazy"></div>
   </div>
  </div>
 </header>
