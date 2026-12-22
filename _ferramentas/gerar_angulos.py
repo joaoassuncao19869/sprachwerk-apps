@@ -145,7 +145,8 @@ T = {
   links='<a href="../suporte.html">Suporte</a> · <a href="../privacidade.html">Privacidade</a> · <a href="../termos.html">Termos</a> · <a href="../guias/index.html">Guias</a> · <a href="https://www.youtube.com/@alemaoofflineapp">YouTube</a>',
   faq_comum=[("Funciona no Android?", "Não. O app é feito para iPhone e iPad."),
              ("Como funciona o teste grátis de 7 dias?", "O teste vale no plano anual, para quem assina pela primeira vez: 7 dias de Premium sem pagar, e o app avisa 2 dias antes da cobrança. O plano mensal não tem teste grátis. Para cancelar: Ajustes do iPhone, seu nome, Assinaturas.")],
-  indice_t="Alemão Offline: escolha o seu objetivo", indice_d="Páginas do Alemão Offline por objetivo: salário, oportunidades, visto, vagas, estudo offline, formato da prova, certificação, método e progresso.",
+  indice_h1="Alemão do zero ao C1, em português e sem internet", indice_lead="Para trabalhar, morar ou passar na prova. Aulas curtas, simulados no formato da prova e tudo funciona offline. Comece grátis no iPhone ou iPad.",
+  indice_t="Escolha o seu objetivo", indice_d="Páginas do Alemão Offline por objetivo: salário, oportunidades, visto, vagas, estudo offline, formato da prova, certificação, método e progresso.",
   img="../img/", img_cena="../img/", cena_leg="Cenas ilustradas.", icone="../img/icone.png", og_img=BASE + "img/og.png", pasta="alemao/", ct_pref="lp_",
  ),
  "en": dict(
@@ -165,7 +166,8 @@ T = {
   links='<a href="../support.html">Support</a> · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../guides/index.html">Guides</a> · <a href="https://www.youtube.com/@alemaoofflineapp">YouTube</a>',
   faq_comum=[("Does it work on Android?", "No. The app is made for iPhone and iPad."),
              ("How does the 7-day free trial work?", "The trial comes with the yearly plan on your first subscription: 7 days of Premium without paying, and the app reminds you 2 days before billing. The monthly plan has no free trial. To cancel: iPhone Settings, your name, Subscriptions.")],
-  indice_t="German Offline: pick your goal", indice_d="German Offline pages by goal: salary, opportunities, visas, jobs, offline study, exam format, certification, method and progress.",
+  indice_h1="German from zero to C1, offline", indice_lead="For work, life in Germany or your exam. Short lessons, mock exams in the exam format and everything works offline. Start free on iPhone or iPad.",
+  indice_t="Pick your goal", indice_d="German Offline pages by goal: salary, opportunities, visas, jobs, offline study, exam format, certification, method and progress.",
   img="../../img-en/", img_cena="../../img/", cena_leg="Illustrated scenes.", icone="../../img/icone.png", og_img=BASE + "img-en/og.png", pasta="en/german/", ct_pref="lp_en_",
  ),
 }
@@ -179,6 +181,8 @@ CENAS = {
     "emprego-na-alemanha": ("ausbildung", ("Mestre de obras explica uma regra ao eletricista estrangeiro", "A site foreman explains a rule to an electrician from abroad")),
     "estudar-offline": ("iniciante", ("Cliente explica ao garçom que a conta do café está errada", "A customer tells the waiter the café bill is wrong")),
     "portugues-e-ingles": ("iniciante", ("Cliente explica ao garçom que a conta do café está errada", "A customer tells the waiter the café bill is wrong")),
+    "oportunidades": ("morar", ("Vizinho alemão avisa que no domingo não pode furar a parede", "A German neighbour says drilling is not allowed on Sundays")),
+    "acompanhe-seu-progresso": ("iniciante", ("Cliente explica ao garçom que a conta do café está errada", "A customer tells the waiter the café bill is wrong")),
     "protocolo-aprovado": ("enfermagem", ("Enfermeira e enfermeiro conversam no corredor do hospital", "Two nurses talking in a hospital corridor")),
 }
 
@@ -326,28 +330,63 @@ var PAGINA_PT = {'true' if lg == 'pt' else 'false'};
 
 def indice(lg, todos):
     t = T[lg]
-    itens = "".join('<div class="card"><h3><a href="%s.html">%s</a></h3><p>%s</p></div>' % (d["slug"], E(d["h1"]), E(d["desc"])) for d in todos)
+    ct_padrao = t["ct_pref"] + "objetivos"
+
+    def thumb(slug):
+        cn, calt = CENAS.get(slug, CENAS["_"])
+        return ('<picture class="mini-cena"><source srcset="%scenas/%s.webp" type="image/webp"><img src="%scenas/%s.jpg" alt="" width="720" height="405" loading="lazy" decoding="async"></picture>'
+                % (t["img_cena"], cn, t["img_cena"], cn))
+
+    itens = "".join('<div class="card card-cena">%s<h3><a href="%s.html">%s</a></h3><p>%s</p></div>'
+                    % (thumb(d.get("pt", d["slug"])), d["slug"], E(d["h1"]), E(d["desc"])) for d in todos)
     outro = "../en/german/index.html" if lg == "pt" else "../../alemao/index.html"
+    calt = CENAS["_"][1][0 if lg == "pt" else 1]
+    selos = "".join("<li>%s</li>" % E(x) for x in t["selos"])
     return f"""<!doctype html>
 <html lang="{t['lang']}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(t['indice_t'])}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{E(t['indice_h1'])} | {t['nome']}</title>
 <meta name="description" content="{E(t['indice_d'])}">
+<meta name="theme-color" content="#1F4E79">
+<meta name="apple-itunes-app" content="app-id=6842768637">
 <link rel="canonical" href="{BASE}{t['pasta']}">
 <link rel="alternate" hreflang="pt" href="{BASE}alemao/">
 <link rel="alternate" hreflang="en" href="{BASE}en/german/">
+<meta property="og:image" content="{t['og_img']}">
 <link rel="icon" href="{t['icone']}">
-<style>{CSS}</style>
+<style>{CSS}
+.card-cena{{padding:0;overflow:hidden}}.card-cena .mini-cena img{{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}}
+.card-cena h3,.card-cena p{{padding:0 20px}}.card-cena h3{{margin-top:14px}}.card-cena p{{padding-bottom:18px}}
+</style>
 </head>
 <body>
+<div class="faixa-android">{E(t['android'])}</div>
 <header class="heroi"><div class="wrap">
  <div class="topo"><img src="{t['icone']}" alt=""><a class="marca" href="{t['ver_url']}">{t['nome']}</a><a class="lang" href="{outro}">{t['outro']}</a></div>
- <h1 style="padding:18px 0 40px">{E(t['indice_t'])}</h1>
+ <div style="max-width:720px;padding:6px 0 36px">
+  <picture class="cena-heroi"><source srcset="{t['img_cena']}cenas/heroi-trabalho.webp" type="image/webp"><img src="{t['img_cena']}cenas/heroi-trabalho.jpg" alt="{E(calt)}" width="1200" height="500" fetchpriority="high"></picture>
+  <p class="cena-legenda">{E(t['cena_leg'])}</p>
+  <h1>{E(t['indice_h1'])}</h1>
+  <p class="lead">{E(t['indice_lead'])}</p>
+  <div class="cta-box"><a class="btn" data-cta href="{APP}?ct={ct_padrao}">{E(t['btn'])}</a><p class="sob-btn">{E(t['sob'])}</p></div>
+ </div>
 </div></header>
-<main><section><div class="wrap"><div class="cards c4">{itens}</div></div></section></main>
+<main>
+<section><div class="wrap">
+ <h2>{E(t['indice_t'])}</h2>
+ <ul class="selos">{selos}</ul>
+ <div class="cards c4" style="margin-top:22px">{itens}</div>
+</div></section>
+</main>
 <footer><div class="wrap"><p>{E(t['rodape'])}</p><p>© 2026 Sprachwerk Apps · {t['links']}</p></div></footer>
+<div class="fixa"><a class="btn" data-cta href="{APP}?ct={ct_padrao}">{E(t['btn'])}</a></div>
+<script>
+var LINK_APP_STORE = "{APP}";
+var CT_PADRAO = "{ct_padrao}";
+var PAGINA_PT = {'true' if lg == 'pt' else 'false'};
+{JS}</script>
 </body>
 </html>
 """
