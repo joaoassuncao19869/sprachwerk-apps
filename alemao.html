@@ -115,7 +115,19 @@ p{margin:0 0 14px}
 
 /* Públicos */
 .publicos{display:grid;gap:16px;margin-top:24px}
-.pub{background:var(--card);border:1px solid var(--borda);border-left:6px solid var(--azul);border-radius:var(--raio);padding:20px;scroll-margin-top:16px}
+.heroi .cena-wrap{position:relative;margin:0 0 16px}
+.heroi .cena-heroi{display:block}
+.heroi .cena-wrap .selo{position:absolute;left:10px;bottom:10px;margin:0;font-size:14px;padding:5px 12px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.heroi .cena-heroi img{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.heroi .cena-legenda{font-size:13px;color:#b9cbe0;margin:-8px 0 10px}
+.pub .cena{display:block;margin:-20px -20px 16px -20px}
+.pub .cena img{width:100%;height:auto;display:block;border-radius:0 var(--raio) 0 0}
+.video-aula{position:relative;display:block;width:100%;max-width:720px;aspect-ratio:16/9;border:0;padding:0;border-radius:16px;overflow:hidden;cursor:pointer;background:#000;margin-top:22px}
+.video-aula img{width:100%;height:100%;object-fit:cover;display:block}
+.video-aula .play{position:absolute;left:72%;top:50%;width:76px;height:54px;margin:-27px 0 0 -38px;background:#e00;border-radius:14px}
+.video-aula .play::after{content:"";position:absolute;left:30px;top:15px;border-style:solid;border-width:12px 0 12px 20px;border-color:transparent transparent transparent #fff}
+.video-aula iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pub{background:var(--card);border:1px solid var(--borda);border-left:6px solid var(--azul);border-radius:var(--raio);padding:20px;overflow:hidden;scroll-margin-top:16px}
 .pub:target{border-left-color:var(--ouro);box-shadow:0 0 0 3px var(--ouro)}
 .pub h3{display:flex;gap:10px;align-items:center}
 .pub .emo{font-size:24px}
@@ -328,7 +340,7 @@ html.android [data-cta],html.android .fixa{display:none!important}
   .objecoes{grid-template-columns:1fr 1fr}
   .demo-slide figcaption{bottom:102px}
   .heroi-grid{align-items:center}
-  .heroi-fone{align-self:end}
+  .heroi-fone{align-self:center}
   .teste{grid-template-columns:repeat(3,1fr)}
   section{padding:80px 0}
   .heroi{padding-top:20px}
@@ -502,20 +514,21 @@ html.android [data-cta],html.android .fixa{display:none!important}
     </div>
     <div class="heroi-grid">
       <div>
-        <span class="selo">7 dias grátis no Premium</span>
+        <div class="cena-wrap"><picture class="cena-heroi"><source srcset="img/cenas/heroi-trabalho.webp" type="image/webp"><img src="img/cenas/heroi-trabalho.jpg" alt="Enfermeira, eletricista e engenheiro estrangeiros trabalhando na Alemanha" width="1200" height="500" fetchpriority="high"></picture><span class="selo">7 dias grátis no Premium</span></div>
+        <p class="cena-legenda">Alemão para trabalhar: hospital, obra, escritório. Cenas ilustradas.</p>
         <h1 id="titulo-heroi">Alemão do zero ao C1, explicado em português, sem internet</h1>
         <p class="lead" id="sub-heroi">Curso completo A1, A2, B1, B2 e C1 no iPhone e iPad, <span data-ext="explicado em português">feito para brasileiros</span>. Aulas curtas de até 15 minutos, áudio em alemão e simulados no formato das provas B2 e C1.</p>
+        <div class="cta-box">
+          <a class="btn" data-cta href="https://apps.apple.com/app/id6842768637">Baixar grátis na App Store</a>
+          <p class="sob-btn">Grátis para baixar. Módulo 0 do método, primeiro módulo de cada nível e um simulado B2 completo liberados. Para iPhone e iPad.</p>
+          <p class="aviso-android so-android">Por enquanto o app é só para iPhone e iPad. Abra esta página num iPhone ou iPad para baixar.</p>
+        </div>
         <ul class="checks">
           <li>Explicações em português, do primeiro "Hallo" ao C1</li>
           <li>Funciona 100% offline: no ônibus, no avião, sem 4G</li>
           <li>Sem energia e sem vidas: erre quantas vezes precisar</li>
           <li>Sem cadastro, sem e-mail e sem senha</li>
         </ul>
-        <div class="cta-box">
-          <a class="btn" data-cta href="https://apps.apple.com/app/id6842768637">Baixar grátis na App Store</a>
-          <p class="sob-btn">Grátis para baixar. Módulo 0 do método, primeiro módulo de cada nível e um simulado B2 completo liberados. Para iPhone e iPad.</p>
-          <p class="aviso-android so-android">Por enquanto o app é só para iPhone e iPad. Abra esta página num iPhone ou iPad para baixar.</p>
-        </div>
         <div class="quiz" id="quiz" hidden role="group" aria-labelledby="quiz-titulo">
           <p class="quiz-passo" id="quiz-passo">Monte o seu caminho em 3 toques</p>
           <div class="quiz-q" data-q="meta">
@@ -563,7 +576,7 @@ html.android [data-cta],html.android .fixa{display:none!important}
           <span class="demo-tag">Telas reais do app</span>
           <div class="fone">
             <figure class="demo-slide">
-              <img src="img/02-aula.jpg" alt="Aula da série Neu in Leipzig, com diálogo em alemão" width="600" height="1332" fetchpriority="high">
+              <img src="img/02-aula.jpg" alt="Aula da série Neu in Leipzig, com diálogo em alemão" width="600" height="1332">
               <figcaption><b>1. Aula</b>Diálogo em alemão com explicação em português.</figcaption>
             </figure>
             <figure class="demo-slide">
@@ -637,6 +650,7 @@ html.android [data-cta],html.android .fixa{display:none!important}
 
     <div class="publicos">
       <article class="pub" id="iniciante">
+        <picture class="cena"><source srcset="img/cenas/iniciante.webp" type="image/webp"><img src="img/cenas/iniciante.jpg" alt="Cliente explica ao garçom que a conta do café está errada" width="720" height="405" loading="lazy" decoding="async"></picture>
         <h3 tabindex="-1"><span class="emo" aria-hidden="true">🌱</span>Nunca estudou alemão</h3>
         <span class="nivel">Comece no A1</span>
         <p>Tudo explicado em português, sem pular etapas. Aulas de até 15 minutos para encaixar no seu dia, e você pode estudar sem internet onde estiver.</p>
@@ -644,6 +658,7 @@ html.android [data-cta],html.android .fixa{display:none!important}
       </article>
 
       <article class="pub" id="enfermagem">
+        <picture class="cena"><source srcset="img/cenas/enfermagem.webp" type="image/webp"><img src="img/cenas/enfermagem.jpg" alt="Enfermeira e enfermeiro conversam no corredor do hospital" width="720" height="405" loading="lazy" decoding="async"></picture>
         <h3 tabindex="-1"><span class="emo" aria-hidden="true">🩺</span>Enfermagem e saúde</h3>
         <span class="nivel">B1 ou B2 para o reconhecimento, conforme o estado</span>
         <p>O reconhecimento do diploma de enfermagem na Alemanha pede alemão B1 ou B2, conforme o estado (Baden-Württemberg, por exemplo, exige B2). Programas de recrutamento costumam pedir B1 antes do embarque e B2 depois. Desde 2024 o programa público de recrutamento de enfermeiros brasileiros está com novas seleções suspensas, então quem vai agora costuma estudar o alemão por conta própria.</p>
@@ -652,6 +667,7 @@ html.android [data-cta],html.android .fixa{display:none!important}
       </article>
 
       <article class="pub" id="ausbildung">
+        <picture class="cena"><source srcset="img/cenas/ausbildung.webp" type="image/webp"><img src="img/cenas/ausbildung.jpg" alt="Mestre de obras explica uma regra ao eletricista estrangeiro" width="720" height="405" loading="lazy" decoding="async"></picture>
         <h3 tabindex="-1"><span class="emo" aria-hidden="true">🛠️</span>Ausbildung (formação profissional)</h3>
         <span class="nivel">Normalmente pede B1</span>
         <p>O visto para formação profissional na Alemanha normalmente pede alemão nível B1. Com o app você estuda A1, A2 e B1 em português e chega preparado para a entrevista e para as aulas.</p>
@@ -659,6 +675,7 @@ html.android [data-cta],html.android .fixa{display:none!important}
       </article>
 
       <article class="pub" id="chancenkarte">
+        <picture class="cena"><source srcset="img/cenas/chancenkarte.webp" type="image/webp"><img src="img/cenas/chancenkarte.jpg" alt="Colegas conversam num escritório na Alemanha" width="720" height="405" loading="lazy" decoding="async"></picture>
         <h3 tabindex="-1"><span class="emo" aria-hidden="true">🎯</span>Chancenkarte (cartão de oportunidade)</h3>
         <span class="nivel">Pede A1 e dá pontos a partir do A2</span>
         <p>A Chancenkarte pede alemão A1 (ou inglês B2) e dá pontos extras pelo alemão: A2 vale 1 ponto, B1 vale 2 e B2 vale 3. Cada nível a mais pode fazer diferença na sua pontuação.</p>
@@ -666,6 +683,7 @@ html.android [data-cta],html.android .fixa{display:none!important}
       </article>
 
       <article class="pub" id="morar">
+        <picture class="cena"><source srcset="img/cenas/morar.webp" type="image/webp"><img src="img/cenas/morar.jpg" alt="Vizinho alemão avisa que no domingo não pode furar a parede" width="720" height="405" loading="lazy" decoding="async"></picture>
         <h3 tabindex="-1"><span class="emo" aria-hidden="true">🏠</span>Morar na Alemanha, na Áustria ou na Suíça</h3>
         <span class="nivel">Na Alemanha, residência permanente e naturalização pedem B1</span>
         <p>Dá para chegar sem falar alemão, mas para ficar e crescer na carreira ele faz falta. Na Alemanha, a residência permanente e a naturalização pedem B1. Treine situações do dia a dia, como trabalho, moradia e saúde.</p>
@@ -681,6 +699,19 @@ html.android [data-cta],html.android .fixa{display:none!important}
       </article>
     </div>
     <p class="nota" style="margin-top:18px">Fontes: portal oficial do governo alemão <a href="https://www.make-it-in-germany.com/pt/" rel="noopener">Make it in Germany</a> (Ausbildung, Chancenkarte, residência) e órgãos de reconhecimento profissional dos estados alemães (enfermagem). Suspensão das seleções de enfermeiros: reportagem da <a href="https://istoedinheiro.com.br/busca-por-enfermeiros-gera-atrito-entre-alemanha-e-brasil" rel="noopener">IstoÉ Dinheiro com a DW</a> (27/5/2024). As exigências podem mudar e variam por estado e programa: confirme sempre na fonte oficial do seu caso. O app ajuda você a estudar e chegar ao nível; ele não emite certificado oficial e não garante visto nem emprego.</p>
+  </div>
+</section>
+
+<section id="aula-video" aria-labelledby="video-titulo">
+  <div class="wrap">
+    <span class="kicker">Aula grátis</span>
+    <h2 id="video-titulo">3 diálogos do dia a dia na Alemanha, em 4 minutos</h2>
+    <p class="lead">O vizinho no domingo, a conta errada no café e o pedido de plantão no hospital. Ouça cada frase e repita, com tradução em português.</p>
+    <button type="button" class="video-aula" data-yt="0eromujBJ7k" aria-label="Assistir à aula no YouTube">
+      <picture><source srcset="img/cenas/aula-youtube.webp" type="image/webp"><img src="img/cenas/aula-youtube.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></picture>
+      <span class="play" aria-hidden="true"></span>
+    </button>
+    <p class="nota">O vídeo só carrega quando você toca, e aí vem do YouTube. Cenas ilustradas.</p>
   </div>
 </section>
 
@@ -791,6 +822,8 @@ html.android [data-cta],html.android .fixa{display:none!important}
     <p class="lead">Ouvir, ler, escrever e falar: as quatro habilidades, do A1 ao C1.</p>
     <p class="dica-arrastar">Arraste para o lado para ver mais.</p>
     <div class="galeria">
+      <figure><div class="fone"><img src="img/08-aula-imagens.jpg" alt="Aula de vocabulário com imagens dos animais e o artigo de cada um em cores" width="600" height="1332" loading="lazy"></div>
+        <figcaption><b>Aulas com imagens</b><span>Toque na imagem para ouvir a palavra. O artigo vem em cores: azul der, vermelho die, verde das.</span></figcaption></figure>
       <figure><div class="fone"><img src="img/04-curso.jpg" alt="Lista de módulos do curso, níveis A1 a C1" width="600" height="1332" loading="lazy"></div>
         <figcaption><b>Curso completo do A1 ao C1</b><span>Módulos de até 60 minutos, em ordem, com avaliação no fim.</span></figcaption></figure>
       <figure><div class="fone"><img src="img/02-aula.jpg" alt="Aula da série Neu in Leipzig" width="600" height="1332" loading="lazy"></div>
@@ -1150,6 +1183,13 @@ html.android [data-cta],html.android .fixa{display:none!important}
     io.observe(document.getElementById("baixar"));
   }
 })();
+</script>
+<script>
+document.querySelectorAll(".video-aula").forEach(function(b){b.addEventListener("click",function(){
+  var f=document.createElement("iframe");
+  f.src="https://www.youtube-nocookie.com/embed/"+b.getAttribute("data-yt")+"?autoplay=1&rel=0&playsinline=1";
+  f.title="Aula no YouTube";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;
+  b.replaceChildren(f);},{once:true});});
 </script>
 </body>
 </html>
