@@ -100,7 +100,14 @@ p{margin:0 0 14px}
 
 /* Públicos */
 .publicos{display:grid;gap:16px;margin-top:24px}
-.pub{background:var(--card);border:1px solid var(--borda);border-left:6px solid var(--azul);border-radius:var(--raio);padding:20px;scroll-margin-top:16px}
+.heroi .cena-wrap{position:relative;margin:0 0 16px}
+.heroi .cena-heroi{display:block}
+.heroi .cena-heroi img{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.heroi .cena-wrap .selo{position:absolute;left:10px;bottom:10px;margin:0;font-size:14px;padding:5px 12px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.heroi .cena-legenda{font-size:13px;color:#b9cbe0;margin:-8px 0 10px}
+.pub .cena{display:block;margin:-20px -20px 16px -20px}
+.pub .cena img{width:100%;height:auto;display:block}
+.pub{background:var(--card);border:1px solid var(--borda);border-left:6px solid var(--azul);border-radius:var(--raio);padding:20px;overflow:hidden;scroll-margin-top:16px}
 .pub:target{border-left-color:var(--ouro);box-shadow:0 0 0 3px var(--ouro)}
 .pub h3{display:flex;gap:10px;align-items:center}
 .pub .emo{font-size:24px}
@@ -430,26 +437,27 @@ html.android [data-cta],html.android .fixa{display:none!important}
     </div>
     <div class="heroi-grid">
       <div>
-        <span class="selo">Simulado 1 completo grátis</span>
+        <div class="cena-wrap"><picture class="cena-heroi"><source srcset="img/cenas/heroi-trabalho.webp" type="image/webp"><img src="img/cenas/heroi-trabalho.jpg" alt="Enfermeira, eletricista e engenheiro trabalhando no exterior" width="1200" height="500" fetchpriority="high"></picture><span class="selo">Simulado 1 completo grátis</span></div>
+        <p class="cena-legenda">Inglês para trabalhar e estudar fora. Cenas ilustradas.</p>
         <h1 id="titulo-heroi">Treine para a prova de inglês, explicado em português, sem internet</h1>
         <p class="lead" id="sub-heroi">Vagas no exterior, mestrados, intercâmbios e muitos vistos de trabalho pedem a nota numa prova de proficiência. Treine o formato com 8 simulados completos, nota de 0 a 9 e o curso "Rumo ao 6.5".</p>
-        <ul class="checks">
-          <li>Listening, Reading, Writing e Speaking, com cronômetro</li>
-          <li>Versões Academic e General Training</li>
-          <li>Funciona 100% offline e sem cadastro</li>
-        </ul>
         <div class="cta-box">
           <a class="btn" data-cta href="https://apps.apple.com/app/id6842266007">Baixar grátis na App Store</a>
           <p class="sob-btn">Grátis para baixar. O Simulado 1 completo e os 3 primeiros módulos do curso são liberados. Para iPhone e iPad.</p>
           <p class="aviso-android so-android">Por enquanto o app é só para iPhone e iPad. Abra esta página num iPhone ou iPad para baixar.</p>
         </div>
+        <ul class="checks">
+          <li>Listening, Reading, Writing e Speaking, com cronômetro</li>
+          <li>Versões Academic e General Training</li>
+          <li>Funciona 100% offline e sem cadastro</li>
+        </ul>
       </div>
       <div class="heroi-fone">
         <div class="demo" aria-label="Demonstração com 3 telas reais do app" role="region">
           <span class="demo-tag">Telas reais do app</span>
           <div class="fone">
             <figure class="demo-slide">
-              <img src="img-ingles/02-prova.jpg" alt="Simulado de Reading no modo prova, com cronômetro" width="600" height="1327" fetchpriority="high">
+              <img src="img-ingles/02-prova.jpg" alt="Simulado de Reading no modo prova, com cronômetro" width="600" height="1327">
               <figcaption><b>1. Simulado</b>Modo prova com cronômetro, como no dia.</figcaption>
             </figure>
             <figure class="demo-slide">
@@ -495,18 +503,21 @@ html.android [data-cta],html.android .fixa{display:none!important}
     <h2>Seja qual for o seu plano, a nota abre a porta</h2>
     <div class="publicos">
       <article class="pub" id="trabalho">
+        <picture class="cena"><source srcset="img/cenas/ausbildung.webp" type="image/webp"><img src="img/cenas/ausbildung.jpg" alt="Mestre de obras explica uma regra a um colega estrangeiro" width="720" height="405" loading="lazy" decoding="async"></picture>
         <h3 tabindex="-1"><span class="emo" aria-hidden="true">💼</span>Trabalhar fora</h3>
         <span class="nivel">General Training</span>
         <p>Muitos processos de visto de trabalho e de residência pedem a nota de inglês. Treine a versão General Training, com cartas, textos do dia a dia e do trabalho.</p>
         <a class="ir" data-cta href="https://apps.apple.com/app/id6842266007">Treinar para trabalhar fora, grátis</a>
       </article>
       <article class="pub" id="estudo">
+        <picture class="cena"><source srcset="img/cenas/chancenkarte.webp" type="image/webp"><img src="img/cenas/chancenkarte.jpg" alt="Dois profissionais conversam num escritório" width="720" height="405" loading="lazy" decoding="async"></picture>
         <h3 tabindex="-1"><span class="emo" aria-hidden="true">🎓</span>Mestrado e intercâmbio</h3>
         <span class="nivel">Academic</span>
         <p>Universidades costumam pedir uma nota mínima, muitas vezes 6.5. Treine a versão Academic, com gráficos, tabelas e processos da Tarefa 1 desenhados no app.</p>
         <a class="ir" data-cta href="https://apps.apple.com/app/id6842266007">Treinar para estudar fora, grátis</a>
       </article>
       <article class="pub" id="prova">
+        <picture class="cena"><source srcset="img-ingles/cena-nota.webp" type="image/webp"><img src="img-ingles/cena-nota.jpg" alt="Resultado de um simulado no app: Band 7.5, meta atingida" width="720" height="405" loading="lazy" decoding="async"></picture>
         <h3 tabindex="-1"><span class="emo" aria-hidden="true">📝</span>Já marcou a prova</h3>
         <span class="nivel">8 simulados</span>
         <p>Faça os simulados no modo prova, com cronômetro e áudio tocado uma vez só, e veja a sua nota de 0 a 9 em cada habilidade.</p>
