@@ -175,7 +175,7 @@ PT = [
   checks=["Sem 4G e sem Wi-Fi", "Aulas de até 15 minutos", "Sem cadastro"],
   por_que_t="Feito para encaixar no seu dia",
   por_que=[
-   ("Tudo no aparelho", "Depois de baixar, o conteúdo fica no iPhone ou iPad. Internet só para baixar o app e para assinar."),
+   ("Tudo no aparelho", "Depois de baixar, o conteúdo fica no iPhone ou iPad. Internet só para baixar o app, para assinar e, se quiser, para baixar uma vez os áudios com voz natural."),
    ("Aulas curtas", "Até 15 minutos por aula. Dá para estudar no intervalo do trabalho."),
    ("Seus dados ficam com você", "Sem cadastro, sem e-mail e sem senha. O seu progresso fica gravado no aparelho."),
   ],
@@ -187,7 +187,7 @@ PT = [
   ],
   aviso="Por enquanto o app é só para iPhone e iPad.",
   faq=[
-   ("Preciso de internet para estudar?", "Não. Depois de baixar, aulas, áudios, exercícios e simulados funcionam 100% offline. Internet só para baixar e para assinar."),
+   ("Preciso de internet para estudar?", "Não. Depois de baixar, aulas, áudios, exercícios e simulados funcionam 100% offline. Internet só para baixar o app, para assinar e, se quiser, para baixar uma vez os áudios com voz natural."),
    ("O app pede cadastro?", "Não. Sem e-mail e sem senha. O progresso fica no aparelho."),
   ]),
 
@@ -512,7 +512,7 @@ EN = [
   checks=["No data, no Wi-Fi needed", "Lessons of up to 15 minutes", "No account needed"],
   por_que_t="Built to fit your day",
   por_que=[
-   ("Everything on your device", "Once downloaded, the content lives on your iPhone or iPad. You only need internet to download and to subscribe."),
+   ("Everything on your device", "Once downloaded, the content lives on your iPhone or iPad. You only need internet to download the app, to subscribe and, if you like, to download the natural-voice audio once."),
    ("Short lessons", "Up to 15 minutes each. Study in your lunch break."),
    ("Your data stays with you", "No sign-up, no email, no password. Your progress is saved on the device."),
   ],
@@ -524,7 +524,7 @@ EN = [
   ],
   aviso="For now the app is only for iPhone and iPad.",
   faq=[
-   ("Do I need internet to study?", "No. Once downloaded, lessons, audio, exercises and mock exams work 100% offline. You only need internet to download and to subscribe."),
+   ("Do I need internet to study?", "No. Once downloaded, lessons, audio, exercises and mock exams work 100% offline. You only need internet to download the app, to subscribe and, if you like, to download the natural-voice audio once."),
    ("Do I need an account?", "No. No email and no password. Progress stays on your device."),
   ]),
 
